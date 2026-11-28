@@ -3,13 +3,15 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
-import { validateStyleMin, type ExpressionSpecification } from '@maplibre/maplibre-gl-style-spec';
+import { validateStyleMin, type ExpressionSpecification, type LayerSpecification } from '@maplibre/maplibre-gl-style-spec';
 import { test } from 'node:test';
 import ts from 'typescript';
 import { normalizeMetric, qualityIndex } from '../src/platform/engine.ts';
 import { vectorScoreExpression } from '../src/platform/vector.ts';
-import { DOMAINS, normalizePlatformState } from '../src/platform/state.ts';
+import { DOMAINS, normalizePlatformState, writePlatformState } from '../src/platform/state.ts';
+import * as walking from '../src/platform/walking.ts';
 import { categoryNames, displayName } from '../src/locales.ts';
+import type { Place } from '../src/contracts.ts';
 import type { MapPlatformInstance } from '../src/platform/index.ts';
 import type { PlatformDataset } from '../src/platform/contracts.ts';
 import { platformDatasetSchema, platformSearchIndexSchema } from '../src/platform/contracts.ts';
@@ -31,6 +33,12 @@ class Element {
   hidden = false;
   disabled = false;
   checked = false;
+  clientWidth = 1000;
+  clientHeight = 700;
+  offsetLeft = 0;
+  offsetTop = 50;
+  offsetWidth = 100;
+  offsetHeight = 100;
   private text = '';
   events: Record<string, ((event: unknown) => void)[]> = {};
   constructor(tag: string) { this.tagName = tag; }
@@ -43,7 +51,7 @@ class Element {
   }
   setAttribute(name: string, value: string) { this.attributes[name] = value; }
   addEventListener(name: string, callback: (event: unknown) => void) { (this.events[name] ??= []).push(callback); }
-  dispatch(name: string) { for (const callback of this.events[name] ?? []) callback({ target: this }); }
+  dispatch(name: string, fields: Record<string, unknown> = {}) { for (const callback of this.events[name] ?? []) callback({ target: this, ...fields }); }
   contains(node: Element): boolean { return this === node || this.children.some(child => child.contains(node)); }
   focus() { if (this.ownerDocument) this.ownerDocument.activeElement = this; }
   querySelector(selector: string): Element | undefined {
@@ -74,12 +82,15 @@ function dataset(code: string) {
   return {
     catalog, municipalities,
     manifest: { kind: 'walking_pilot', release_id: `test:${code}`, pilot_codes: [code], limitations: [], attribution: [], artifacts: {} },
-    cells: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[22, 60], [22.01, 60], [22.01, 60.01], [22, 60]]] }, properties: { cell_id: `cell:${code}`, municipality_code: code, land_context: 'residential_mixed', score: 72, category_scores: { groceries: .4 } } }] },
-    details: {}, places: [], context: { type: 'FeatureCollection', features: [] },
+    cells: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[22, 60], [22.01, 60], [22.01, 60.01], [22, 60]]] }, properties: { cell_id: `cell:${code}`, municipality_code: code, land_context: 'residential_mixed', score: 72 as number | null, category_scores: { groceries: .4 } } }] },
+    details: {}, places: [] as Place[], context: { type: 'FeatureCollection', features: [] },
   };
 }
 type Data = ReturnType<typeof dataset>;
 const fixture = () => JSON.parse(readFileSync('public/data/platform/platform.json', 'utf8'));
+const walkingPanelCode = ts.transpileModule(readFileSync('src/platform/walking-panel.ts', 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText;
 
 function harness(options: {
   initial?: Promise<Data>;
@@ -96,47 +107,68 @@ function harness(options: {
     layers = new Map<string, unknown>();
     layout = new Map<string, unknown>();
     paint = new Map<string, unknown>();
-    events: Record<string, (() => void)[]> = {};
+    events: Record<string, ((event: { point: { x: number; y: number } }) => void)[]> = {};
+    layerOrder: string[] = [];
+    renderedFeatures: { layer: { id: string }; properties: { id: string } }[] = [];
+    mapCanvas = { style: { cursor: '' } };
+    cooperative = false;
+    cooperativeGestures = { isEnabled: () => this.cooperative, enable: () => { this.cooperative = true; }, disable: () => { this.cooperative = false; } };
     zoom = 10;
     boundsFits = 0;
+    fitZoom?: number;
+    cameraEaseCalls = 0;
+    cameraJumps: unknown[] = [];
     removed = false;
-    constructor() { maps.push(this); if (options.mapFailure) throw new Error('WebGL unavailable'); }
+    constructor(config: { cooperativeGestures: boolean }) { maps.push(this); this.cooperative = config.cooperativeGestures; if (options.mapFailure) throw new Error('WebGL unavailable'); }
     once(name: string, callback: () => void) { if (name === 'load') setImmediate(callback); }
-    on(name: string, callback: () => void) { (this.events[name] ??= []).push(callback); }
-    emit(name: string) { for (const callback of this.events[name] ?? []) callback(); }
+    on(name: string, callback: (event: { point: { x: number; y: number } }) => void) { (this.events[name] ??= []).push(callback); }
+    emit(name: string, point = { x: 200, y: 200 }) { for (const callback of this.events[name] ?? []) callback({ point }); }
     getZoom() { return this.zoom; }
     addControl() {}
     addSource(id: string, source: { data: unknown }) { const state = { data: source.data, specification: source, setData(value: unknown) { state.data = value; } }; this.sources.set(id, state); }
     getSource(id: string) { return this.sources.get(id); }
     removeSource(id: string) { this.sources.delete(id); }
-    removeLayer(id: string) { this.layers.delete(id); }
-    addLayer(layer: { id: string }) { this.layers.set(layer.id, layer); }
+    removeLayer(id: string) { this.layers.delete(id); this.layerOrder = this.layerOrder.filter(layer => layer !== id); }
+    addLayer(layer: { id: string }) { this.layers.set(layer.id, layer); this.layerOrder.push(layer.id); }
     getLayer(id: string) { return this.layers.get(id); }
     setPaintProperty(id: string, key: string, value: unknown) { this.paint.set(`${id}:${key}`, value); }
     setLayoutProperty(id: string, key: string, value: unknown) { this.layout.set(`${id}:${key}`, value); }
-    moveLayer() {}
-    fitBounds() { this.boundsFits++; }
+    moveLayer(id: string, before?: string) {
+      this.layerOrder = this.layerOrder.filter(layer => layer !== id);
+      const index = before ? this.layerOrder.indexOf(before) : this.layerOrder.length;
+      this.layerOrder.splice(index, 0, id);
+    }
+    fitBounds(_bounds: unknown, fit: { maxZoom: number }) { this.boundsFits++; this.fitZoom = fit.maxZoom; }
     getContainer() { return { getBoundingClientRect: () => ({ width: 1000, height: 700 }) }; }
+    getCanvas() { return this.mapCanvas; }
+    isMoving() { return false; }
     project() { return { x: 300, y: 300 }; }
-    easeTo() {}
-    queryRenderedFeatures() { return []; }
+    easeTo() { this.cameraEaseCalls++; }
+    jumpTo(camera: unknown) { this.cameraJumps.push(camera); }
+    queryRenderedFeatures(_point: unknown, { layers }: { layers: string[] }) {
+      return this.renderedFeatures.filter(feature => layers.includes(feature.layer.id)).sort((left, right) => this.layerOrder.indexOf(right.layer.id) - this.layerOrder.indexOf(left.layer.id));
+    }
     remove() { this.removed = true; }
   }
   const container = new Element('div');
   const body = new Element('body');
+  const documentEvents = new Map<string, (event: unknown) => void>();
   const document = {
     body, activeElement: body,
     baseURI: 'https://test.invalid/',
     createElement: (tag: string): Element => Object.assign(new Element(tag), { ownerDocument: document }),
     createTextNode: (text: string) => { const node = new Element('#text'); node.textContent = text; return node; },
+    addEventListener: (name: string, callback: (event: unknown) => void) => documentEvents.set(name, callback),
+    removeEventListener: (name: string) => documentEvents.delete(name),
   };
   container.ownerDocument = document;
   const mod = { exports: {} as { mountMapPlatform: (options: unknown) => MapPlatformInstance } };
   const code = ts.transpileModule(readFileSync('src/platform/view.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: false } }).outputText;
+  const exported: unknown[] = [];
   vm.runInNewContext(code, {
-    exports: mod.exports, document, AbortController, URL, Intl, console, structuredClone, fetch: options.platformFetcher ?? (() => {}),
+    exports: mod.exports, document, AbortController, URL, Intl, console, structuredClone, setTimeout, clearTimeout, fetch: options.platformFetcher ?? (() => {}),
     require(name: string) {
-      if (name === 'maplibre-gl') return { Map: MockMap, NavigationControl: class {} };
+      if (name === 'maplibre-gl') return { Map: MockMap, NavigationControl: class {}, Point: class { x: number; y: number; constructor(x: number, y: number) { this.x = x; this.y = y; } } };
       if (name.endsWith('.css')) return {};
       if (name === '../contracts.ts') return { CATEGORIES: categories };
       if (name === '../data.ts') return { loadDataset: () => options.initial ?? Promise.resolve(dataset('853')), loadMunicipality: options.loadRegion ?? (async (_: unknown, code: string) => dataset(code)), loadDetailBlock: async () => {}, loadImageArtifact: async () => new Blob() };
@@ -147,12 +179,25 @@ function harness(options: {
       if (name === './data.ts') return options.platformFetcher ? { loadPlatformDataset, loadPlatformMunicipality, loadPlatformRowEvidence: async () => {} } : { loadPlatformDataset: () => options.platform ?? Promise.resolve(fixture()), loadPlatformMunicipality: async (data: unknown) => data, loadPlatformRowEvidence: async () => {} };
       if (name === './engine.ts') return { normalizeMetric, qualityIndex };
       if (name === './vector.ts') return { vectorScoreExpression, acquireVectorProtocol: () => ({ use() {}, destroy() {} }) };
-      if (name === './state.ts') return { DOMAINS, normalizePlatformState };
+      if (name === './state.ts') return { DOMAINS, normalizePlatformState, writePlatformState };
+      if (name === './evidence.ts') return { downloadEvidence: (data: unknown, format: unknown) => exported.push({ data, format }) };
+      if (name === './walking.ts') return walking;
+      if (name === './walking-panel.ts') {
+        const exports = {};
+        vm.runInNewContext(walkingPanelCode, { exports, document, Intl, AbortController, require: (path: string) => {
+          if (path.endsWith('.css')) return {};
+          if (path === './walking.ts') return walking;
+          if (path === '../contracts.ts') return { CATEGORIES: categories };
+          if (path === '../locales.ts') return { categoryNames, displayName };
+          throw new Error(`Unexpected walking import ${path}`);
+        } });
+        return exports;
+      }
       throw new Error(`Unexpected platform import ${name}`);
     },
   });
   const instance = mod.exports.mountMapPlatform({ container, amenityManifestUrl: 'amenity.json', platformDataUrl: options.platformEntry ?? 'platform.json', locale: 'en', initialState: options.initialState });
-  return { instance, container, maps, document };
+  return { instance, container, maps, document, documentEvents, exported };
 }
 
 test('real vector release switches cities and zooms on one renderer with bounded cache and text fallback', async () => {
@@ -182,6 +227,156 @@ test('WebGL startup failure leaves real vector text rows and attribution usable'
   assert.match(container.textContent, /Explore areas using the list/);
   assert.match(container.textContent, /OpenStreetMap/);
   assert.ok(find(container, node => node.className === 'mp-list')!.children.length > 0);
+  instance.destroy();
+});
+
+test('Professional heatmap draws measured scores and uses the layer opacity independently of overlays', async () => {
+  const base = dataset('853');
+  const data = {
+    ...base,
+    manifestUrl: 'https://test.invalid/amenity.json',
+    manifest: { ...base.manifest, artifacts: { surface_access: { url: 'surface.png' } }, surface_coordinates: [[22, 61], [23, 61], [23, 60], [22, 60]] },
+  };
+  data.cells.features.push({ ...data.cells.features[0], properties: { ...data.cells.features[0].properties, cell_id: 'water', land_context: 'water' } });
+  const { instance, maps, container } = harness({ initial: Promise.resolve(data), initialState: { presentation: 'professional', overlays: ['atlas'] } });
+  await instance.ready;
+  const map = maps[0];
+  const source = () => map.getSource('mp-score-heat')!.data as { features: { properties: { score: number } }[] };
+  assert.deepEqual(Array.from(source().features, feature => feature.properties.score), [72], 'Only the measured cell contributes heat');
+  assert.equal(map.layout.get('mp-score-heat:visibility'), 'visible');
+  assert.equal(map.paint.get('mp-score-heat:heatmap-opacity'), .8);
+  assert.deepEqual(validateStyleMin({ version: 8, sources: { 'mp-score-heat': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } }, layers: [map.layers.get('mp-score-heat') as LayerSpecification] }), []);
+  const slider = find(container, node => node.dataset.focusKey === 'opacity-amenity')!;
+  slider.focus(); slider.value = '35'; slider.dispatch('input');
+  assert.equal(map.paint.get('mp-score-heat:heatmap-opacity'), .35);
+  assert.equal(map.paint.get('mp-atlas-fill:fill-opacity'), .28);
+  assert.equal(container.ownerDocument!.activeElement, slider, 'Dragging opacity keeps the slider mounted and focused');
+  instance.setState({ renderMode: 'cells' });
+  assert.equal(map.layout.get('mp-score-heat:visibility'), 'none');
+  assert.equal(map.paint.get('mp-amenity-fill:fill-opacity'), .35);
+  const overlay = find(container, node => node.dataset.focusKey === 'overlay-atlas')!;
+  overlay.checked = false; overlay.dispatch('change');
+  assert.equal(map.layout.get('mp-atlas-fill:visibility'), 'none');
+  assert.equal(map.layout.get('mp-amenity-fill:visibility'), 'visible');
+  instance.setState({ renderMode: 'heatmap', presentation: 'playful' });
+  await waitFor(() => map.layout.get('mp-heat:visibility') === 'visible', 'Playful retains its supplied raster');
+  assert.equal(map.paint.get('mp-heat:raster-opacity'), .35);
+  assert.equal(map.layout.get('mp-score-heat:visibility'), 'none');
+  instance.destroy();
+});
+
+test('hover exposes overlapping layer values and selecting a map hit preserves the camera', async () => {
+  const data = dataset('853');
+  data.places.push({ id: 'shop', names: { en: 'Test grocer' }, coordinates: [22, 60], municipality_code: '853', category: 'groceries', source_id: 'test', public_access: 'yes', operational_status: 'synthetic' });
+  const { instance, maps, container } = harness({ initial: Promise.resolve(data), initialState: { metricId: 'groceries', overlays: ['atlas'], showPlaces: true } });
+  await instance.ready;
+  const map = maps[0], viewportFits = map.boundsFits;
+  map.renderedFeatures = [
+    { layer: { id: 'mp-amenity-fill' }, properties: { id: 'cell:853' } },
+    { layer: { id: 'mp-atlas-fill' }, properties: { id: 'atlas:20100' } },
+    { layer: { id: 'mp-places' }, properties: { id: 'shop' } },
+  ];
+  map.emit('mousemove', { x: 220, y: 200 });
+  const tooltip = find(container, node => node.className === 'mp-map-tooltip')!;
+  assert.equal(tooltip.hidden, false);
+  assert.match(tooltip.textContent, /Test grocer.*Groceries/);
+  assert.match(tooltip.textContent, /cell:853.*Groceries · 40 \/ 100/);
+  assert.match(tooltip.textContent, /20100 Turku centre.*Weighted quality index/);
+  assert.equal((tooltip.style as { top?: string }).top, '262px', 'Hover position includes the in-flow toolbar');
+  assert.equal(instance.getState().featureId, null, 'Hover does not set a selection');
+  map.emit('click');
+  assert.equal(instance.getState().featureId, 'shop', 'Points stack above area layers');
+  assert.equal(instance.getState().metricId, 'groceries');
+  assert.equal(map.boundsFits, viewportFits);
+  assert.equal(map.cameraEaseCalls, 0);
+  assert.equal(tooltip.hidden, true);
+  instance.setState({ showPlaces: false });
+  map.emit('click');
+  assert.equal(instance.getState().featureId, 'cell:853');
+  assert.equal(map.boundsFits, viewportFits);
+  map.emit('mousemove'); map.emit('mouseout');
+  await waitFor(() => tooltip.hidden, 'Hover closes after the pointer leaves the map and preview');
+  instance.destroy();
+});
+
+test('layer order, legend coverage and pinned evidence agree with the map and export', async () => {
+  const data = dataset('853');
+  data.cells.features[0].properties.score = 0;
+  data.cells.features.push({ ...data.cells.features[0], properties: { ...data.cells.features[0].properties, cell_id: 'unsampled', land_context: 'water', score: null } });
+  const { instance, maps, container, documentEvents, exported } = harness({ initial: Promise.resolve(data), initialState: { presentation: 'professional', renderMode: 'cells', overlays: ['atlas'] } });
+  await instance.ready;
+  const map = maps[0];
+  const byKey = (key: string) => find(container, node => node.dataset.focusKey === key)!;
+  const legend = find(container, node => node.className === 'mp-legend')!;
+  assert.match(legend.textContent, /Not measured.*Measured zero/);
+  byKey('order-atlas--1').dispatch('click');
+  assert.ok(map.layerOrder.indexOf('mp-atlas-fill') > map.layerOrder.indexOf('mp-amenity-fill'));
+  byKey('opacity-amenity').value = '0'; byKey('opacity-amenity').dispatch('input');
+  assert.equal(map.layout.get('mp-amenity-fill:visibility'), 'none');
+  assert.doesNotMatch(legend.textContent, /Not measured/);
+  byKey('opacity-amenity').value = '60'; byKey('opacity-amenity').dispatch('input');
+  map.renderedFeatures = [{ layer: { id: 'mp-amenity-fill' }, properties: { id: 'cell:853' } }];
+  map.emit('mousemove');
+  const tooltip = find(container, node => node.className === 'mp-map-tooltip')!;
+  assert.match(tooltip.textContent, /0 \/ 100/);
+  let handled = false;
+  documentEvents.get('keydown')?.({ key: 'Escape', preventDefault() { handled = true; } });
+  assert.equal(handled, true); assert.equal(tooltip.hidden, true);
+  map.emit('mousemove'); assert.equal(tooltip.hidden, true, 'Dismissal persists while on the same area');
+  map.emit('click'); byKey('pin-evidence').dispatch('click');
+  assert.equal(instance.getState().pin?.id, 'cell:853');
+  instance.setState({ domain: 'atlas' });
+  const inspector = find(container, node => node.className === 'mp-inspector')!;
+  assert.match(inspector.textContent, /Pinned evidence.*cell:853.*0 \/ 100/);
+  byKey('geojson-pin').dispatch('click');
+  const result = exported[0] as { format: string; data: { value: number; coverage: string; release_id: string; geometry: { type: string } } };
+  assert.equal(result.format, 'geojson'); assert.equal(result.data.value, 0);
+  assert.equal(result.data.coverage, 'observed'); assert.equal(result.data.release_id, 'test:853'); assert.equal(result.data.geometry.type, 'Polygon');
+  byKey('zoom-pin').dispatch('click'); assert.equal(map.fitZoom, 14);
+  instance.destroy();
+});
+
+test('a map click exposes distinct overlapping amenities in one inspector', async () => {
+  const data = dataset('853');
+  for (const name of ['Alpha', 'Beta']) data.places.push({ id: name, names: { en: name }, coordinates: [22, 60], municipality_code: '853', category: 'groceries', source_id: 'test', public_access: 'yes', operational_status: 'synthetic' });
+  const { instance, maps, container } = harness({ initial: Promise.resolve(data), initialState: { showPlaces: true } });
+  await instance.ready;
+  const map = maps[0], viewportFits = map.boundsFits;
+  map.renderedFeatures = ['Alpha', 'Beta', 'Beta'].map(id => ({ layer: { id: 'mp-places' }, properties: { id } }));
+  map.emit('click');
+  assert.equal(instance.getState().featureId, 'Alpha');
+  const second = find(container, node => node.dataset.focusKey === 'inspect-hit-1')!;
+  assert.match(second.textContent, /Beta/);
+  assert.equal(find(container, node => node.dataset.focusKey === 'inspect-hit-2'), undefined);
+  second.dispatch('click'); assert.equal(instance.getState().featureId, 'Beta');
+  assert.equal(map.boundsFits, viewportFits);
+  instance.destroy();
+});
+
+test('explicit shared camera wins across a municipality load and malformed camera never jumps', async () => {
+  const { instance, maps } = harness(); await instance.ready;
+  const map = maps[0], originalFits = map.boundsFits;
+  const camera: [number, number, number, number, number] = [24.85, 60.2, 10, 25, 8];
+  instance.setState({ municipalityCode: '049', featureId: 'cell:049', camera });
+  await waitFor(() => (map.getSource('mp-amenity')?.data as { features: unknown[] }).features.length > 0, 'Municipality geometry loaded');
+  assert.equal(map.boundsFits, originalFits); assert.equal(map.cameraJumps.length, 1);
+  instance.setState({ camera: [999, 999, 12, 0, 0] });
+  assert.equal(map.cameraJumps.length, 1);
+  assert.deepEqual(Array.from(instance.getState().camera ?? []), camera);
+  instance.destroy();
+});
+
+test('the scroll toggle changes cooperative zoom on the same map', async () => {
+  const { instance, maps, container } = harness();
+  await instance.ready;
+  const map = maps[0], toggle = find(container, node => node.parent?.className === 'mp-wheel' && node.type === 'checkbox')!;
+  assert.equal(map.cooperative, true);
+  toggle.checked = true; toggle.dispatch('change');
+  assert.equal(instance.getState().scrollZoom, true);
+  assert.equal(map.cooperative, false);
+  toggle.checked = false; toggle.dispatch('change');
+  assert.equal(map.cooperative, true);
+  assert.equal(maps.length, 1);
   instance.destroy();
 });
 
@@ -400,7 +595,7 @@ test('official Atlas defaults to population with raw units and no inferred quali
   const details = find(container, node => node.className === 'mp-details')!;
   assert.match(details.textContent, /18,492 persons/);
   assert.doesNotMatch(details.textContent, /Synthetic demo/);
-  assert.equal(find(container, node => node.type === 'range'), undefined, 'Neutral census data must not become preference weights');
+  assert.ok(!find(container, node => node.className === 'mp-weight'), 'Neutral census data must not become preference weights');
   const source = maps[0].getSource('mp-atlas')?.data as { features: { properties: { id: string; score: number | null } }[] };
   assert.equal(typeof source.features.find(feature => feature.properties.id === 'atlas:00100')?.properties.score, 'number');
   assert.ok(!release.requests.some(url => url.endsWith('atlas-853.json')), 'Startup loads only the chosen municipality');
@@ -460,6 +655,10 @@ test('Atlas polygons and real populated H3 cells retain their native geography a
   instance.setPresentation('professional');
   assert.match(attribution.textContent, /National Land Survey of Finland/);
   assert.equal(maps.length, 1);
+  map.zoom = 10; map.emit('zoomend');
+  await waitFor(() => source('livability').features.some(feature => release.h3[0].features.some(original => original.id === feature.id)), 'Zooming out restores resolution8');
+  instance.setState({ featureId: source('livability').features[0].id });
+  assert.equal(map.fitZoom, 11, 'Focusing an r8 area stays in its supported zoom range');
   instance.destroy();
 });
 

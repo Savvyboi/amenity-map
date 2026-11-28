@@ -1,5 +1,5 @@
 import { platformDatasetSchema, platformReleaseSchema, platformReleasePointerSchema, platformSearchIndexSchema, platformVectorIndexSchema } from './contracts.ts';
-import type { DomainCoverage, PlatformDataset, PlatformFeature, PlatformRelease, PlatformSearchIndex, PlatformVectorSource } from './contracts.ts';
+import type { DomainCoverage, PlatformDataset, PlatformDomain, PlatformFeature, PlatformRelease, PlatformSearchIndex, PlatformVectorSource } from './contracts.ts';
 
 const MAX_BYTES = 5_000_000;
 type Artifact = { sha256: string; bytes: number };
@@ -61,11 +61,11 @@ export async function loadPlatformDataset(url: string, signal?: AbortSignal, fet
   return platformDatasetSchema.parse(raw);
 }
 
-export async function loadPlatformMunicipality(data: LoadedPlatformDataset, code: string, signal?: AbortSignal, fetcher: typeof fetch = fetch, resolution: 'h3_r8' | 'h3_r9' = data.loadedResolution ?? 'h3_r8'): Promise<LoadedPlatformDataset> {
-  return data.catalog ? loadCatalog(data.catalog, code, signal, fetcher, resolution) : data;
+export async function loadPlatformMunicipality(data: LoadedPlatformDataset, code: string, signal?: AbortSignal, fetcher: typeof fetch = fetch, resolution: 'h3_r8' | 'h3_r9' = data.loadedResolution ?? 'h3_r8', selectedDomain?: PlatformDomain): Promise<LoadedPlatformDataset> {
+  return data.catalog ? loadCatalog(data.catalog, code, signal, fetcher, resolution, selectedDomain) : data;
 }
 
-async function loadCatalog(catalog: CatalogContext, code: string | null, signal: AbortSignal | undefined, fetcher: typeof fetch, resolution: 'h3_r8' | 'h3_r9'): Promise<LoadedPlatformDataset> {
+async function loadCatalog(catalog: CatalogContext, code: string | null, signal: AbortSignal | undefined, fetcher: typeof fetch, resolution: 'h3_r8' | 'h3_r9', selectedDomain?: PlatformDomain): Promise<LoadedPlatformDataset> {
   if (catalog.manifest.search_index && !catalog.searchIndex) {
     const artifact = catalog.manifest.search_index;
     catalog.searchIndex = platformSearchIndexSchema.parse(await readJson(new URL(artifact.url, catalog.manifestUrl).href, signal, fetcher, artifact));
@@ -79,6 +79,7 @@ async function loadCatalog(catalog: CatalogContext, code: string | null, signal:
   for (const domain of catalog.manifest.domains) {
     domainCoverage[domain.domain] = { publication_state: domain.publication_state, feature_count: domain.feature_count, municipality_codes: domain.municipality_codes, limitations: domain.limitations };
     limitations.push(...domain.limitations);
+    if (selectedDomain && domain.domain !== selectedDomain) continue;
     const vector = domain.vector_tiles?.find(v => v.municipality_code === code);
     if (vector) vectorSources.push({ ...vector, url: new URL(vector.url, catalog.manifestUrl).href, ...(vector.evidence_index ? { evidence_index: Object.fromEntries(Object.entries(vector.evidence_index).map(([key, ref]) => [key, { ...ref, url: new URL(ref.url, catalog.manifestUrl).href }])) } : {}) });
     const selectedArtifacts = vector ? vector.indexes.filter(a => a.spatial_resolution === resolution) : domain.artifacts.filter(a => (!a.municipality_codes || !!code && a.municipality_codes.includes(code)) && (!a.spatial_resolution || a.spatial_resolution === resolution));

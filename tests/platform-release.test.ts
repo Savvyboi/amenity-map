@@ -37,6 +37,16 @@ test('pinned platform releases select municipal artifacts and reuse verified nat
   await loadPlatformMunicipality(next, '853', undefined, fetcher);
   assert.equal(requests.filter(path => path.endsWith('/turku.json')).length, 1);
 });
+test('a map comparison fetches only the requested domain for the other municipality', async () => {
+  const { fetcher, requests } = release();
+  const data = await loadPlatformDataset('https://example.test/current.json', undefined, fetcher, '853');
+  const atlas = await loadPlatformMunicipality(data, '091', undefined, fetcher, 'h3_r8', 'atlas');
+  assert.ok(atlas.features.length > 0);
+  assert.ok(atlas.features.every(feature => feature.domain === 'atlas'));
+  assert.equal(atlas.domainCoverage?.livability?.feature_count, 6);
+  assert.equal(requests.filter(path => path.endsWith('/atlas.json')).length, 1);
+  assert.equal(requests.some(path => path.endsWith('/helsinki.json')), false);
+});
 test('manifest and artifact corruption are rejected before observations can render', async () => {
   for (const target of ['/releases/v1/manifest.json', '/releases/v1/atlas.json']) {
     const { files, fetcher } = release(); files.set(target, files.get(target)!.replace('2026', '2025'));
