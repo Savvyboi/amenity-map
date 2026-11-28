@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "method_version": "core-1",
+  "service_date": "2026-11-20",
+  "halo_m": 2500,
+  "walking_speed_m_min": 80,
+  "walk_cutoff_m": 1200,
+  "connector_max_m": 80,
+  "max_shard_bytes": 5000000,
+  "calibration_quantiles": [0.02, 0.98],
+  "minimum_core_weight_coverage": 0.5,
+  "osm_index": "data/intermediate/pbf/fc8c8045b40641eaa46b-v3/features.sqlite",
+  "land_index": "data/intermediate/land/6d43c524e74be446149e/land.sqlite"
+}

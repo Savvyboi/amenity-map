@@ -1,0 +1,12 @@
+{
+  "id": "fi-public-library-baseline-v1",
+  "review_date": "2026-11-19",
+  "accepted_branch_types": ["library", "main_library"],
+  "canonical_order": "numeric source ID before geographic filtering and physical-place merging",
+  "excluded_ids": {
+    "86363": {"reason": "Academic university library; provider mislabels it main_library", "source_url": "https://api.kirjastot.fi/v3/library/86363"},
+    "86368": {"reason": "National Defence University library; provider mislabels it main_library", "source_url": "https://api.kirjastot.fi/v3/library/86368"}
+  },
+  "academic_name_indicators": ["yliopist", "universit", "korkeakoul", "högskol", "polytechnic", "academic library"],
+  "limitation": "Children's, school, specialist, institutional and mobile records are acquired nationally but do not enter the general public-community baseline without audience/access review. Acquisition completeness is not operational or real-world coverage approval."
+}

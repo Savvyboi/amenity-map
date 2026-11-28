@@ -1,0 +1,13 @@
+{
+  "id": "turku-raisio-v1",
+  "municipality_codes": ["853", "680"],
+  "municipality_names": ["Turku", "Raisio"],
+  "data_bbox_wgs84": [21.90, 60.25, 22.80, 60.85],
+  "grid_m": 250,
+  "walking_speed_m_per_min": 80,
+  "destination_connector_max_m": 80,
+  "taxonomy_id": "fi-osm-public-community-v0.2",
+  "routing_profile_id": "fi-walk-year-round-v0.2",
+  "surface_id": "fi-access-terrain-v0.3",
+  "source": "https://overpass-api.de/api/interpreter"
+}

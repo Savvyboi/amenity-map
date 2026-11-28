@@ -1,0 +1,8174 @@
+{
+  "schema_version": 1,
+  "publication_state": "fixture",
+  "generated_at": "2026-11-20T00:00:00Z",
+  "metrics": [
+    {
+      "id": "atlas_population",
+      "domain": "atlas",
+      "labels": {
+        "fi": "Väestö",
+        "en": "Population",
+        "sv": "Befolkning"
+      },
+      "unit": "residents",
+      "direction": "neutral",
+      "default_weight": 0,
+      "p05": 0,
+      "p95": 20000,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "atlas_income",
+      "domain": "atlas",
+      "labels": {
+        "fi": "Mediaanitulot",
+        "en": "Median income",
+        "sv": "Medianinkomst"
+      },
+      "unit": "€/year",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 18000,
+      "p95": 52000,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "atlas_housing_price",
+      "domain": "atlas",
+      "labels": {
+        "fi": "Asuntojen hinta",
+        "en": "Housing price",
+        "sv": "Bostadspris"
+      },
+      "unit": "€/m²",
+      "direction": "lower_is_better",
+      "default_weight": 1,
+      "p05": 1000,
+      "p95": 8000,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "atlas_employment",
+      "domain": "atlas",
+      "labels": {
+        "fi": "Työllisyys",
+        "en": "Employment",
+        "sv": "Sysselsättning"
+      },
+      "unit": "%",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 45,
+      "p95": 90,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "atlas_green",
+      "domain": "atlas",
+      "labels": {
+        "fi": "Viheralueosuus",
+        "en": "Green area share",
+        "sv": "Andel grönområden"
+      },
+      "unit": "%",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 5,
+      "p95": 85,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "atlas_service_access",
+      "domain": "atlas",
+      "labels": {
+        "fi": "Palvelujen saavutettavuus",
+        "en": "Service access",
+        "sv": "Servicetillgänglighet"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "jj_mix",
+      "domain": "livability",
+      "labels": {
+        "fi": "Toimintojen sekoittuminen",
+        "en": "Mixed uses",
+        "sv": "Blandade funktioner"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "jj_grn",
+      "domain": "livability",
+      "labels": {
+        "fi": "Korttelirakenne",
+        "en": "Street grain",
+        "sv": "Kvartersstruktur"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "jj_dns",
+      "domain": "livability",
+      "labels": {
+        "fi": "Kaupunkitiheys",
+        "en": "Urban density",
+        "sv": "Stadstäthet"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "c15_tr",
+      "domain": "livability",
+      "labels": {
+        "fi": "Joukkoliikenne",
+        "en": "Transit access",
+        "sv": "Kollektivtrafik"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "c15_srv",
+      "domain": "livability",
+      "labels": {
+        "fi": "Arjen palvelut",
+        "en": "Daily services",
+        "sv": "Vardagsservice"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "c15_rec",
+      "domain": "livability",
+      "labels": {
+        "fi": "Liikunta ja virkistys",
+        "en": "Sport and recreation",
+        "sv": "Motion och rekreation"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "nd_grn",
+      "domain": "livability",
+      "labels": {
+        "fi": "Kasvillisuus",
+        "en": "Vegetation",
+        "sv": "Vegetation"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "nd_wtr",
+      "domain": "livability",
+      "labels": {
+        "fi": "Veden saavutettavuus",
+        "en": "Water access",
+        "sv": "Tillgång till vatten"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "nd_noi",
+      "domain": "livability",
+      "labels": {
+        "fi": "Hiljaisuus",
+        "en": "Quietness",
+        "sv": "Lugn"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "nd_lit",
+      "domain": "livability",
+      "labels": {
+        "fi": "Valaistut kävelyreitit",
+        "en": "Lit walking paths",
+        "sv": "Belysta gångvägar"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      }
+    },
+    {
+      "id": "vis_fr",
+      "domain": "livability",
+      "labels": {
+        "fi": "Aktiivinen katutaso",
+        "en": "Active frontage",
+        "sv": "Aktiva gatufasader"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      },
+      "enriched_only": true
+    },
+    {
+      "id": "vis_gv",
+      "domain": "livability",
+      "labels": {
+        "fi": "Katunäkymän vihreys",
+        "en": "Eye-level greenery",
+        "sv": "Grönska i ögonhöjd"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      },
+      "enriched_only": true
+    },
+    {
+      "id": "vis_cd",
+      "domain": "livability",
+      "labels": {
+        "fi": "Autoton tuntuma",
+        "en": "Car-free feel",
+        "sv": "Bilfri känsla"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      },
+      "enriched_only": true
+    },
+    {
+      "id": "ntl_un",
+      "domain": "livability",
+      "labels": {
+        "fi": "Valaistuksen tasaisuus",
+        "en": "Lighting uniformity",
+        "sv": "Jämn belysning"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      },
+      "enriched_only": true
+    },
+    {
+      "id": "ntl_wm",
+      "domain": "livability",
+      "labels": {
+        "fi": "Valaistuksen lämpö",
+        "en": "Lighting warmth",
+        "sv": "Varm belysning"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      },
+      "enriched_only": true
+    },
+    {
+      "id": "ntl_sf",
+      "domain": "livability",
+      "labels": {
+        "fi": "Iltakäveltävyyden indikaattori",
+        "en": "Evening walkability proxy",
+        "sv": "Indikator för kvällspromenader"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      },
+      "enriched_only": true
+    },
+    {
+      "id": "ntl_ds",
+      "domain": "livability",
+      "labels": {
+        "fi": "Pimeän taivaan tehokkuus",
+        "en": "Dark-sky efficiency",
+        "sv": "Mörkerhimmelseffektivitet"
+      },
+      "unit": "/100",
+      "direction": "higher_is_better",
+      "default_weight": 1,
+      "p05": 0,
+      "p95": 100,
+      "source": {
+        "name": "Synthetic fixture; no measured source values",
+        "url": "https://stat.fi/en/services/open-data",
+        "license": "CC0 1.0 (synthetic fixture only)"
+      },
+      "enriched_only": true
+    }
+  ],
+  "features": [
+    {
+      "id": "atlas:00100",
+      "domain": "atlas",
+      "municipality_code": "091",
+      "names": {
+        "fi": "Helsinki Keskusta",
+        "en": "Helsinki centre",
+        "sv": "Helsingfors centrum"
+      },
+      "pno": "00100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.9324,
+              60.1669
+            ],
+            [
+              24.9444,
+              60.1669
+            ],
+            [
+              24.9444,
+              60.1729
+            ],
+            [
+              24.9324,
+              60.1729
+            ],
+            [
+              24.9324,
+              60.1669
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 1200,
+        "atlas_income": 19000,
+        "atlas_housing_price": 1100,
+        "atlas_employment": 48,
+        "atlas_green": 10,
+        "atlas_service_access": 20
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 1080.0,
+          "atlas_income": 17100.0,
+          "atlas_housing_price": 990.0,
+          "atlas_employment": 43.2,
+          "atlas_green": 9.0,
+          "atlas_service_access": 18.0
+        },
+        "2022": {
+          "atlas_population": 1140.0,
+          "atlas_income": 18050.0,
+          "atlas_housing_price": 1045.0,
+          "atlas_employment": 45.6,
+          "atlas_green": 9.5,
+          "atlas_service_access": 19.0
+        },
+        "2024": {
+          "atlas_population": 1200,
+          "atlas_income": 19000,
+          "atlas_housing_price": 1100,
+          "atlas_employment": 48,
+          "atlas_green": 10,
+          "atlas_service_access": 20
+        }
+      }
+    },
+    {
+      "id": "atlas:00200",
+      "domain": "atlas",
+      "municipality_code": "091",
+      "names": {
+        "fi": "Helsinki · 00200",
+        "en": "Helsinki · 00200",
+        "sv": "Helsingfors · 00200"
+      },
+      "pno": "00200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.9484,
+              60.1669
+            ],
+            [
+              24.9604,
+              60.1669
+            ],
+            [
+              24.9604,
+              60.1729
+            ],
+            [
+              24.9484,
+              60.1729
+            ],
+            [
+              24.9484,
+              60.1669
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 1933,
+        "atlas_income": null,
+        "atlas_housing_price": 1297,
+        "atlas_employment": 55,
+        "atlas_green": 23,
+        "atlas_service_access": 31
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 1739.7,
+          "atlas_income": null,
+          "atlas_housing_price": 1167.3,
+          "atlas_employment": 49.5,
+          "atlas_green": 20.7,
+          "atlas_service_access": 27.9
+        },
+        "2022": {
+          "atlas_population": 1836.3,
+          "atlas_income": null,
+          "atlas_housing_price": 1232.1,
+          "atlas_employment": 52.2,
+          "atlas_green": 21.8,
+          "atlas_service_access": 29.4
+        },
+        "2024": {
+          "atlas_population": 1933,
+          "atlas_income": null,
+          "atlas_housing_price": 1297,
+          "atlas_employment": 55,
+          "atlas_green": 23,
+          "atlas_service_access": 31
+        }
+      }
+    },
+    {
+      "id": "atlas:00500",
+      "domain": "atlas",
+      "municipality_code": "091",
+      "names": {
+        "fi": "Helsinki · 00500",
+        "en": "Helsinki · 00500",
+        "sv": "Helsingfors · 00500"
+      },
+      "pno": "00500",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.9644,
+              60.1669
+            ],
+            [
+              24.9764,
+              60.1669
+            ],
+            [
+              24.9764,
+              60.1729
+            ],
+            [
+              24.9644,
+              60.1729
+            ],
+            [
+              24.9644,
+              60.1669
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 2666,
+        "atlas_income": 21614,
+        "atlas_housing_price": 1494,
+        "atlas_employment": 62,
+        "atlas_green": 36,
+        "atlas_service_access": 42
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 2399.4,
+          "atlas_income": 19452.6,
+          "atlas_housing_price": 1344.6,
+          "atlas_employment": 55.8,
+          "atlas_green": 32.4,
+          "atlas_service_access": 37.8
+        },
+        "2022": {
+          "atlas_population": 2532.7,
+          "atlas_income": 20533.3,
+          "atlas_housing_price": 1419.3,
+          "atlas_employment": 58.9,
+          "atlas_green": 34.2,
+          "atlas_service_access": 39.9
+        },
+        "2024": {
+          "atlas_population": 2666,
+          "atlas_income": 21614,
+          "atlas_housing_price": 1494,
+          "atlas_employment": 62,
+          "atlas_green": 36,
+          "atlas_service_access": 42
+        }
+      }
+    },
+    {
+      "id": "atlas:02100",
+      "domain": "atlas",
+      "municipality_code": "049",
+      "names": {
+        "fi": "Espoo · 02100",
+        "en": "Espoo · 02100",
+        "sv": "Esbo · 02100"
+      },
+      "pno": "02100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.6499,
+              60.2025
+            ],
+            [
+              24.6619,
+              60.2025
+            ],
+            [
+              24.6619,
+              60.2085
+            ],
+            [
+              24.6499,
+              60.2085
+            ],
+            [
+              24.6499,
+              60.2025
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 3399,
+        "atlas_income": 22921,
+        "atlas_housing_price": 1691,
+        "atlas_employment": 69,
+        "atlas_green": 49,
+        "atlas_service_access": 53
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 3059.1,
+          "atlas_income": 20628.9,
+          "atlas_housing_price": 1521.9,
+          "atlas_employment": 62.1,
+          "atlas_green": 44.1,
+          "atlas_service_access": 47.7
+        },
+        "2022": {
+          "atlas_population": 3229.0,
+          "atlas_income": 21775.0,
+          "atlas_housing_price": 1606.4,
+          "atlas_employment": 65.5,
+          "atlas_green": 46.5,
+          "atlas_service_access": 50.3
+        },
+        "2024": {
+          "atlas_population": 3399,
+          "atlas_income": 22921,
+          "atlas_housing_price": 1691,
+          "atlas_employment": 69,
+          "atlas_green": 49,
+          "atlas_service_access": 53
+        }
+      }
+    },
+    {
+      "id": "atlas:02200",
+      "domain": "atlas",
+      "municipality_code": "049",
+      "names": {
+        "fi": "Espoo · 02200",
+        "en": "Espoo · 02200",
+        "sv": "Esbo · 02200"
+      },
+      "pno": "02200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.6659,
+              60.2025
+            ],
+            [
+              24.6779,
+              60.2025
+            ],
+            [
+              24.6779,
+              60.2085
+            ],
+            [
+              24.6659,
+              60.2085
+            ],
+            [
+              24.6659,
+              60.2025
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 4132,
+        "atlas_income": 24228,
+        "atlas_housing_price": 1888,
+        "atlas_employment": 76,
+        "atlas_green": 62,
+        "atlas_service_access": 64
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 3718.8,
+          "atlas_income": 21805.2,
+          "atlas_housing_price": 1699.2,
+          "atlas_employment": 68.4,
+          "atlas_green": 55.8,
+          "atlas_service_access": 57.6
+        },
+        "2022": {
+          "atlas_population": 3925.4,
+          "atlas_income": 23016.6,
+          "atlas_housing_price": 1793.6,
+          "atlas_employment": 72.2,
+          "atlas_green": 58.9,
+          "atlas_service_access": 60.8
+        },
+        "2024": {
+          "atlas_population": 4132,
+          "atlas_income": 24228,
+          "atlas_housing_price": 1888,
+          "atlas_employment": 76,
+          "atlas_green": 62,
+          "atlas_service_access": 64
+        }
+      }
+    },
+    {
+      "id": "atlas:02600",
+      "domain": "atlas",
+      "municipality_code": "049",
+      "names": {
+        "fi": "Espoo · 02600",
+        "en": "Espoo · 02600",
+        "sv": "Esbo · 02600"
+      },
+      "pno": "02600",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.6819,
+              60.2025
+            ],
+            [
+              24.6939,
+              60.2025
+            ],
+            [
+              24.6939,
+              60.2085
+            ],
+            [
+              24.6819,
+              60.2085
+            ],
+            [
+              24.6819,
+              60.2025
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 4865,
+        "atlas_income": 25535,
+        "atlas_housing_price": 2085,
+        "atlas_employment": 83,
+        "atlas_green": 75,
+        "atlas_service_access": 75
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 4378.5,
+          "atlas_income": 22981.5,
+          "atlas_housing_price": 1876.5,
+          "atlas_employment": 74.7,
+          "atlas_green": 67.5,
+          "atlas_service_access": 67.5
+        },
+        "2022": {
+          "atlas_population": 4621.8,
+          "atlas_income": 24258.2,
+          "atlas_housing_price": 1980.8,
+          "atlas_employment": 78.8,
+          "atlas_green": 71.2,
+          "atlas_service_access": 71.2
+        },
+        "2024": {
+          "atlas_population": 4865,
+          "atlas_income": 25535,
+          "atlas_housing_price": 2085,
+          "atlas_employment": 83,
+          "atlas_green": 75,
+          "atlas_service_access": 75
+        }
+      }
+    },
+    {
+      "id": "atlas:33100",
+      "domain": "atlas",
+      "municipality_code": "837",
+      "names": {
+        "fi": "Tampere · 33100",
+        "en": "Tampere · 33100",
+        "sv": "Tammerfors · 33100"
+      },
+      "pno": "33100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.755,
+              61.4948
+            ],
+            [
+              23.767,
+              61.4948
+            ],
+            [
+              23.767,
+              61.5008
+            ],
+            [
+              23.755,
+              61.5008
+            ],
+            [
+              23.755,
+              61.4948
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 5598,
+        "atlas_income": 26842,
+        "atlas_housing_price": 2282,
+        "atlas_employment": 50,
+        "atlas_green": 18,
+        "atlas_service_access": 86
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 5038.2,
+          "atlas_income": 24157.8,
+          "atlas_housing_price": 2053.8,
+          "atlas_employment": 45.0,
+          "atlas_green": 16.2,
+          "atlas_service_access": 77.4
+        },
+        "2022": {
+          "atlas_population": 5318.1,
+          "atlas_income": 25499.9,
+          "atlas_housing_price": 2167.9,
+          "atlas_employment": 47.5,
+          "atlas_green": 17.1,
+          "atlas_service_access": 81.7
+        },
+        "2024": {
+          "atlas_population": 5598,
+          "atlas_income": 26842,
+          "atlas_housing_price": 2282,
+          "atlas_employment": 50,
+          "atlas_green": 18,
+          "atlas_service_access": 86
+        }
+      }
+    },
+    {
+      "id": "atlas:33200",
+      "domain": "atlas",
+      "municipality_code": "837",
+      "names": {
+        "fi": "Tampere · 33200",
+        "en": "Tampere · 33200",
+        "sv": "Tammerfors · 33200"
+      },
+      "pno": "33200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.771,
+              61.4948
+            ],
+            [
+              23.783,
+              61.4948
+            ],
+            [
+              23.783,
+              61.5008
+            ],
+            [
+              23.771,
+              61.5008
+            ],
+            [
+              23.771,
+              61.4948
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 6331,
+        "atlas_income": 28149,
+        "atlas_housing_price": 2479,
+        "atlas_employment": 57,
+        "atlas_green": 31,
+        "atlas_service_access": 97
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 5697.9,
+          "atlas_income": 25334.1,
+          "atlas_housing_price": 2231.1,
+          "atlas_employment": 51.3,
+          "atlas_green": 27.9,
+          "atlas_service_access": 87.3
+        },
+        "2022": {
+          "atlas_population": 6014.4,
+          "atlas_income": 26741.5,
+          "atlas_housing_price": 2355.0,
+          "atlas_employment": 54.1,
+          "atlas_green": 29.4,
+          "atlas_service_access": 92.1
+        },
+        "2024": {
+          "atlas_population": 6331,
+          "atlas_income": 28149,
+          "atlas_housing_price": 2479,
+          "atlas_employment": 57,
+          "atlas_green": 31,
+          "atlas_service_access": 97
+        }
+      }
+    },
+    {
+      "id": "atlas:33500",
+      "domain": "atlas",
+      "municipality_code": "837",
+      "names": {
+        "fi": "Tampere · 33500",
+        "en": "Tampere · 33500",
+        "sv": "Tammerfors · 33500"
+      },
+      "pno": "33500",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.787,
+              61.4948
+            ],
+            [
+              23.799,
+              61.4948
+            ],
+            [
+              23.799,
+              61.5008
+            ],
+            [
+              23.787,
+              61.5008
+            ],
+            [
+              23.787,
+              61.4948
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 7064,
+        "atlas_income": 29456,
+        "atlas_housing_price": 2676,
+        "atlas_employment": 64,
+        "atlas_green": 44,
+        "atlas_service_access": 28
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 6357.6,
+          "atlas_income": 26510.4,
+          "atlas_housing_price": 2408.4,
+          "atlas_employment": 57.6,
+          "atlas_green": 39.6,
+          "atlas_service_access": 25.2
+        },
+        "2022": {
+          "atlas_population": 6710.8,
+          "atlas_income": 27983.2,
+          "atlas_housing_price": 2542.2,
+          "atlas_employment": 60.8,
+          "atlas_green": 41.8,
+          "atlas_service_access": 26.6
+        },
+        "2024": {
+          "atlas_population": 7064,
+          "atlas_income": 29456,
+          "atlas_housing_price": 2676,
+          "atlas_employment": 64,
+          "atlas_green": 44,
+          "atlas_service_access": 28
+        }
+      }
+    },
+    {
+      "id": "atlas:01300",
+      "domain": "atlas",
+      "municipality_code": "092",
+      "names": {
+        "fi": "Vantaa · 01300",
+        "en": "Vantaa · 01300",
+        "sv": "Vanda · 01300"
+      },
+      "pno": "01300",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.0318,
+              60.2904
+            ],
+            [
+              25.0438,
+              60.2904
+            ],
+            [
+              25.0438,
+              60.2964
+            ],
+            [
+              25.0318,
+              60.2964
+            ],
+            [
+              25.0318,
+              60.2904
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 7797,
+        "atlas_income": 30763,
+        "atlas_housing_price": 2873,
+        "atlas_employment": 71,
+        "atlas_green": 57,
+        "atlas_service_access": 39
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 7017.3,
+          "atlas_income": 27686.7,
+          "atlas_housing_price": 2585.7,
+          "atlas_employment": 63.9,
+          "atlas_green": 51.3,
+          "atlas_service_access": 35.1
+        },
+        "2022": {
+          "atlas_population": 7407.1,
+          "atlas_income": 29224.8,
+          "atlas_housing_price": 2729.3,
+          "atlas_employment": 67.5,
+          "atlas_green": 54.1,
+          "atlas_service_access": 37.0
+        },
+        "2024": {
+          "atlas_population": 7797,
+          "atlas_income": 30763,
+          "atlas_housing_price": 2873,
+          "atlas_employment": 71,
+          "atlas_green": 57,
+          "atlas_service_access": 39
+        }
+      }
+    },
+    {
+      "id": "atlas:01600",
+      "domain": "atlas",
+      "municipality_code": "092",
+      "names": {
+        "fi": "Vantaa · 01600",
+        "en": "Vantaa · 01600",
+        "sv": "Vanda · 01600"
+      },
+      "pno": "01600",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.0478,
+              60.2904
+            ],
+            [
+              25.0598,
+              60.2904
+            ],
+            [
+              25.0598,
+              60.2964
+            ],
+            [
+              25.0478,
+              60.2964
+            ],
+            [
+              25.0478,
+              60.2904
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 8530,
+        "atlas_income": 32070,
+        "atlas_housing_price": 3070,
+        "atlas_employment": 78,
+        "atlas_green": 70,
+        "atlas_service_access": 50
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 7677.0,
+          "atlas_income": 28863.0,
+          "atlas_housing_price": 2763.0,
+          "atlas_employment": 70.2,
+          "atlas_green": 63.0,
+          "atlas_service_access": 45.0
+        },
+        "2022": {
+          "atlas_population": 8103.5,
+          "atlas_income": 30466.5,
+          "atlas_housing_price": 2916.5,
+          "atlas_employment": 74.1,
+          "atlas_green": 66.5,
+          "atlas_service_access": 47.5
+        },
+        "2024": {
+          "atlas_population": 8530,
+          "atlas_income": 32070,
+          "atlas_housing_price": 3070,
+          "atlas_employment": 78,
+          "atlas_green": 70,
+          "atlas_service_access": 50
+        }
+      }
+    },
+    {
+      "id": "atlas:01200",
+      "domain": "atlas",
+      "municipality_code": "092",
+      "names": {
+        "fi": "Vantaa · 01200",
+        "en": "Vantaa · 01200",
+        "sv": "Vanda · 01200"
+      },
+      "pno": "01200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.0638,
+              60.2904
+            ],
+            [
+              25.0758,
+              60.2904
+            ],
+            [
+              25.0758,
+              60.2964
+            ],
+            [
+              25.0638,
+              60.2964
+            ],
+            [
+              25.0638,
+              60.2904
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 9263,
+        "atlas_income": 33377,
+        "atlas_housing_price": 3267,
+        "atlas_employment": 85,
+        "atlas_green": 13,
+        "atlas_service_access": 61
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 8336.7,
+          "atlas_income": 30039.3,
+          "atlas_housing_price": 2940.3,
+          "atlas_employment": 76.5,
+          "atlas_green": 11.7,
+          "atlas_service_access": 54.9
+        },
+        "2022": {
+          "atlas_population": 8799.9,
+          "atlas_income": 31708.1,
+          "atlas_housing_price": 3103.6,
+          "atlas_employment": 80.8,
+          "atlas_green": 12.3,
+          "atlas_service_access": 57.9
+        },
+        "2024": {
+          "atlas_population": 9263,
+          "atlas_income": 33377,
+          "atlas_housing_price": 3267,
+          "atlas_employment": 85,
+          "atlas_green": 13,
+          "atlas_service_access": 61
+        }
+      }
+    },
+    {
+      "id": "atlas:90100",
+      "domain": "atlas",
+      "municipality_code": "564",
+      "names": {
+        "fi": "Oulu · 90100",
+        "en": "Oulu · 90100",
+        "sv": "Uleåborg · 90100"
+      },
+      "pno": "90100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.4591,
+              65.0091
+            ],
+            [
+              25.4711,
+              65.0091
+            ],
+            [
+              25.4711,
+              65.0151
+            ],
+            [
+              25.4591,
+              65.0151
+            ],
+            [
+              25.4591,
+              65.0091
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 9996,
+        "atlas_income": 34684,
+        "atlas_housing_price": 3464,
+        "atlas_employment": 52,
+        "atlas_green": 26,
+        "atlas_service_access": 72
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 8996.4,
+          "atlas_income": 31215.6,
+          "atlas_housing_price": 3117.6,
+          "atlas_employment": 46.8,
+          "atlas_green": 23.4,
+          "atlas_service_access": 64.8
+        },
+        "2022": {
+          "atlas_population": 9496.2,
+          "atlas_income": 32949.8,
+          "atlas_housing_price": 3290.8,
+          "atlas_employment": 49.4,
+          "atlas_green": 24.7,
+          "atlas_service_access": 68.4
+        },
+        "2024": {
+          "atlas_population": 9996,
+          "atlas_income": 34684,
+          "atlas_housing_price": 3464,
+          "atlas_employment": 52,
+          "atlas_green": 26,
+          "atlas_service_access": 72
+        }
+      }
+    },
+    {
+      "id": "atlas:90120",
+      "domain": "atlas",
+      "municipality_code": "564",
+      "names": {
+        "fi": "Oulu · 90120",
+        "en": "Oulu · 90120",
+        "sv": "Uleåborg · 90120"
+      },
+      "pno": "90120",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.4751,
+              65.0091
+            ],
+            [
+              25.4871,
+              65.0091
+            ],
+            [
+              25.4871,
+              65.0151
+            ],
+            [
+              25.4751,
+              65.0151
+            ],
+            [
+              25.4751,
+              65.0091
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 10729,
+        "atlas_income": null,
+        "atlas_housing_price": 3661,
+        "atlas_employment": 59,
+        "atlas_green": 39,
+        "atlas_service_access": 83
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 9656.1,
+          "atlas_income": null,
+          "atlas_housing_price": 3294.9,
+          "atlas_employment": 53.1,
+          "atlas_green": 35.1,
+          "atlas_service_access": 74.7
+        },
+        "2022": {
+          "atlas_population": 10192.5,
+          "atlas_income": null,
+          "atlas_housing_price": 3477.9,
+          "atlas_employment": 56.0,
+          "atlas_green": 37.0,
+          "atlas_service_access": 78.8
+        },
+        "2024": {
+          "atlas_population": 10729,
+          "atlas_income": null,
+          "atlas_housing_price": 3661,
+          "atlas_employment": 59,
+          "atlas_green": 39,
+          "atlas_service_access": 83
+        }
+      }
+    },
+    {
+      "id": "atlas:90500",
+      "domain": "atlas",
+      "municipality_code": "564",
+      "names": {
+        "fi": "Oulu · 90500",
+        "en": "Oulu · 90500",
+        "sv": "Uleåborg · 90500"
+      },
+      "pno": "90500",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.4911,
+              65.0091
+            ],
+            [
+              25.5031,
+              65.0091
+            ],
+            [
+              25.5031,
+              65.0151
+            ],
+            [
+              25.4911,
+              65.0151
+            ],
+            [
+              25.4911,
+              65.0091
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 11462,
+        "atlas_income": 37298,
+        "atlas_housing_price": 3858,
+        "atlas_employment": 66,
+        "atlas_green": 52,
+        "atlas_service_access": 94
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 10315.8,
+          "atlas_income": 33568.2,
+          "atlas_housing_price": 3472.2,
+          "atlas_employment": 59.4,
+          "atlas_green": 46.8,
+          "atlas_service_access": 84.6
+        },
+        "2022": {
+          "atlas_population": 10888.9,
+          "atlas_income": 35433.1,
+          "atlas_housing_price": 3665.1,
+          "atlas_employment": 62.7,
+          "atlas_green": 49.4,
+          "atlas_service_access": 89.3
+        },
+        "2024": {
+          "atlas_population": 11462,
+          "atlas_income": 37298,
+          "atlas_housing_price": 3858,
+          "atlas_employment": 66,
+          "atlas_green": 52,
+          "atlas_service_access": 94
+        }
+      }
+    },
+    {
+      "id": "atlas:20100",
+      "domain": "atlas",
+      "municipality_code": "853",
+      "names": {
+        "fi": "Turku Keskusta",
+        "en": "Turku centre",
+        "sv": "Åbo centrum"
+      },
+      "pno": "20100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2606,
+              60.4488
+            ],
+            [
+              22.2726,
+              60.4488
+            ],
+            [
+              22.2726,
+              60.4548
+            ],
+            [
+              22.2606,
+              60.4548
+            ],
+            [
+              22.2606,
+              60.4488
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 12195,
+        "atlas_income": 38605,
+        "atlas_housing_price": 4055,
+        "atlas_employment": 73,
+        "atlas_green": 65,
+        "atlas_service_access": 25
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 10975.5,
+          "atlas_income": 34744.5,
+          "atlas_housing_price": 3649.5,
+          "atlas_employment": 65.7,
+          "atlas_green": 58.5,
+          "atlas_service_access": 22.5
+        },
+        "2022": {
+          "atlas_population": 11585.2,
+          "atlas_income": 36674.8,
+          "atlas_housing_price": 3852.2,
+          "atlas_employment": 69.3,
+          "atlas_green": 61.8,
+          "atlas_service_access": 23.8
+        },
+        "2024": {
+          "atlas_population": 12195,
+          "atlas_income": 38605,
+          "atlas_housing_price": 4055,
+          "atlas_employment": 73,
+          "atlas_green": 65,
+          "atlas_service_access": 25
+        }
+      }
+    },
+    {
+      "id": "atlas:20200",
+      "domain": "atlas",
+      "municipality_code": "853",
+      "names": {
+        "fi": "Turku · 20200",
+        "en": "Turku · 20200",
+        "sv": "Åbo · 20200"
+      },
+      "pno": "20200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2766,
+              60.4488
+            ],
+            [
+              22.2886,
+              60.4488
+            ],
+            [
+              22.2886,
+              60.4548
+            ],
+            [
+              22.2766,
+              60.4548
+            ],
+            [
+              22.2766,
+              60.4488
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 12928,
+        "atlas_income": 39912,
+        "atlas_housing_price": 4252,
+        "atlas_employment": 80,
+        "atlas_green": 78,
+        "atlas_service_access": 36
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 11635.2,
+          "atlas_income": 35920.8,
+          "atlas_housing_price": 3826.8,
+          "atlas_employment": 72.0,
+          "atlas_green": 70.2,
+          "atlas_service_access": 32.4
+        },
+        "2022": {
+          "atlas_population": 12281.6,
+          "atlas_income": 37916.4,
+          "atlas_housing_price": 4039.4,
+          "atlas_employment": 76.0,
+          "atlas_green": 74.1,
+          "atlas_service_access": 34.2
+        },
+        "2024": {
+          "atlas_population": 12928,
+          "atlas_income": 39912,
+          "atlas_housing_price": 4252,
+          "atlas_employment": 80,
+          "atlas_green": 78,
+          "atlas_service_access": 36
+        }
+      }
+    },
+    {
+      "id": "atlas:20500",
+      "domain": "atlas",
+      "municipality_code": "853",
+      "names": {
+        "fi": "Turku · 20500",
+        "en": "Turku · 20500",
+        "sv": "Åbo · 20500"
+      },
+      "pno": "20500",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2926,
+              60.4488
+            ],
+            [
+              22.3046,
+              60.4488
+            ],
+            [
+              22.3046,
+              60.4548
+            ],
+            [
+              22.2926,
+              60.4548
+            ],
+            [
+              22.2926,
+              60.4488
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 13661,
+        "atlas_income": 41219,
+        "atlas_housing_price": 4449,
+        "atlas_employment": 87,
+        "atlas_green": 21,
+        "atlas_service_access": 47
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 12294.9,
+          "atlas_income": 37097.1,
+          "atlas_housing_price": 4004.1,
+          "atlas_employment": 78.3,
+          "atlas_green": 18.9,
+          "atlas_service_access": 42.3
+        },
+        "2022": {
+          "atlas_population": 12977.9,
+          "atlas_income": 39158.0,
+          "atlas_housing_price": 4226.6,
+          "atlas_employment": 82.6,
+          "atlas_green": 19.9,
+          "atlas_service_access": 44.6
+        },
+        "2024": {
+          "atlas_population": 13661,
+          "atlas_income": 41219,
+          "atlas_housing_price": 4449,
+          "atlas_employment": 87,
+          "atlas_green": 21,
+          "atlas_service_access": 47
+        }
+      }
+    },
+    {
+      "id": "atlas:40100",
+      "domain": "atlas",
+      "municipality_code": "179",
+      "names": {
+        "fi": "Jyväskylä · 40100",
+        "en": "Jyväskylä · 40100",
+        "sv": "Jyväskylä · 40100"
+      },
+      "pno": "40100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7413,
+              62.2396
+            ],
+            [
+              25.7533,
+              62.2396
+            ],
+            [
+              25.7533,
+              62.2456
+            ],
+            [
+              25.7413,
+              62.2456
+            ],
+            [
+              25.7413,
+              62.2396
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 14394,
+        "atlas_income": 42526,
+        "atlas_housing_price": 4646,
+        "atlas_employment": 54,
+        "atlas_green": 34,
+        "atlas_service_access": 58
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 12954.6,
+          "atlas_income": 38273.4,
+          "atlas_housing_price": 4181.4,
+          "atlas_employment": 48.6,
+          "atlas_green": 30.6,
+          "atlas_service_access": 52.2
+        },
+        "2022": {
+          "atlas_population": 13674.3,
+          "atlas_income": 40399.7,
+          "atlas_housing_price": 4413.7,
+          "atlas_employment": 51.3,
+          "atlas_green": 32.3,
+          "atlas_service_access": 55.1
+        },
+        "2024": {
+          "atlas_population": 14394,
+          "atlas_income": 42526,
+          "atlas_housing_price": 4646,
+          "atlas_employment": 54,
+          "atlas_green": 34,
+          "atlas_service_access": 58
+        }
+      }
+    },
+    {
+      "id": "atlas:40200",
+      "domain": "atlas",
+      "municipality_code": "179",
+      "names": {
+        "fi": "Jyväskylä · 40200",
+        "en": "Jyväskylä · 40200",
+        "sv": "Jyväskylä · 40200"
+      },
+      "pno": "40200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7573,
+              62.2396
+            ],
+            [
+              25.7693,
+              62.2396
+            ],
+            [
+              25.7693,
+              62.2456
+            ],
+            [
+              25.7573,
+              62.2456
+            ],
+            [
+              25.7573,
+              62.2396
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 15127,
+        "atlas_income": 43833,
+        "atlas_housing_price": 4843,
+        "atlas_employment": 61,
+        "atlas_green": 47,
+        "atlas_service_access": 69
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 13614.3,
+          "atlas_income": 39449.7,
+          "atlas_housing_price": 4358.7,
+          "atlas_employment": 54.9,
+          "atlas_green": 42.3,
+          "atlas_service_access": 62.1
+        },
+        "2022": {
+          "atlas_population": 14370.6,
+          "atlas_income": 41641.3,
+          "atlas_housing_price": 4600.8,
+          "atlas_employment": 57.9,
+          "atlas_green": 44.6,
+          "atlas_service_access": 65.5
+        },
+        "2024": {
+          "atlas_population": 15127,
+          "atlas_income": 43833,
+          "atlas_housing_price": 4843,
+          "atlas_employment": 61,
+          "atlas_green": 47,
+          "atlas_service_access": 69
+        }
+      }
+    },
+    {
+      "id": "atlas:40500",
+      "domain": "atlas",
+      "municipality_code": "179",
+      "names": {
+        "fi": "Jyväskylä · 40500",
+        "en": "Jyväskylä · 40500",
+        "sv": "Jyväskylä · 40500"
+      },
+      "pno": "40500",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7733,
+              62.2396
+            ],
+            [
+              25.7853,
+              62.2396
+            ],
+            [
+              25.7853,
+              62.2456
+            ],
+            [
+              25.7733,
+              62.2456
+            ],
+            [
+              25.7733,
+              62.2396
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 15860,
+        "atlas_income": 45140,
+        "atlas_housing_price": 5040,
+        "atlas_employment": 68,
+        "atlas_green": 60,
+        "atlas_service_access": 80
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 14274.0,
+          "atlas_income": 40626.0,
+          "atlas_housing_price": 4536.0,
+          "atlas_employment": 61.2,
+          "atlas_green": 54.0,
+          "atlas_service_access": 72.0
+        },
+        "2022": {
+          "atlas_population": 15067.0,
+          "atlas_income": 42883.0,
+          "atlas_housing_price": 4788.0,
+          "atlas_employment": 64.6,
+          "atlas_green": 57.0,
+          "atlas_service_access": 76.0
+        },
+        "2024": {
+          "atlas_population": 15860,
+          "atlas_income": 45140,
+          "atlas_housing_price": 5040,
+          "atlas_employment": 68,
+          "atlas_green": 60,
+          "atlas_service_access": 80
+        }
+      }
+    },
+    {
+      "id": "atlas:70100",
+      "domain": "atlas",
+      "municipality_code": "297",
+      "names": {
+        "fi": "Kuopio · 70100",
+        "en": "Kuopio · 70100",
+        "sv": "Kuopio · 70100"
+      },
+      "pno": "70100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.6722,
+              62.8894
+            ],
+            [
+              27.6842,
+              62.8894
+            ],
+            [
+              27.6842,
+              62.8954
+            ],
+            [
+              27.6722,
+              62.8954
+            ],
+            [
+              27.6722,
+              62.8894
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 16593,
+        "atlas_income": 46447,
+        "atlas_housing_price": 5237,
+        "atlas_employment": 75,
+        "atlas_green": 73,
+        "atlas_service_access": 91
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 14933.7,
+          "atlas_income": 41802.3,
+          "atlas_housing_price": 4713.3,
+          "atlas_employment": 67.5,
+          "atlas_green": 65.7,
+          "atlas_service_access": 81.9
+        },
+        "2022": {
+          "atlas_population": 15763.3,
+          "atlas_income": 44124.7,
+          "atlas_housing_price": 4975.1,
+          "atlas_employment": 71.2,
+          "atlas_green": 69.3,
+          "atlas_service_access": 86.5
+        },
+        "2024": {
+          "atlas_population": 16593,
+          "atlas_income": 46447,
+          "atlas_housing_price": 5237,
+          "atlas_employment": 75,
+          "atlas_green": 73,
+          "atlas_service_access": 91
+        }
+      }
+    },
+    {
+      "id": "atlas:70200",
+      "domain": "atlas",
+      "municipality_code": "297",
+      "names": {
+        "fi": "Kuopio · 70200",
+        "en": "Kuopio · 70200",
+        "sv": "Kuopio · 70200"
+      },
+      "pno": "70200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.6882,
+              62.8894
+            ],
+            [
+              27.7002,
+              62.8894
+            ],
+            [
+              27.7002,
+              62.8954
+            ],
+            [
+              27.6882,
+              62.8954
+            ],
+            [
+              27.6882,
+              62.8894
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 17326,
+        "atlas_income": 47754,
+        "atlas_housing_price": 5434,
+        "atlas_employment": 82,
+        "atlas_green": 16,
+        "atlas_service_access": 22
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 15593.4,
+          "atlas_income": 42978.6,
+          "atlas_housing_price": 4890.6,
+          "atlas_employment": 73.8,
+          "atlas_green": 14.4,
+          "atlas_service_access": 19.8
+        },
+        "2022": {
+          "atlas_population": 16459.7,
+          "atlas_income": 45366.3,
+          "atlas_housing_price": 5162.3,
+          "atlas_employment": 77.9,
+          "atlas_green": 15.2,
+          "atlas_service_access": 20.9
+        },
+        "2024": {
+          "atlas_population": 17326,
+          "atlas_income": 47754,
+          "atlas_housing_price": 5434,
+          "atlas_employment": 82,
+          "atlas_green": 16,
+          "atlas_service_access": 22
+        }
+      }
+    },
+    {
+      "id": "atlas:70800",
+      "domain": "atlas",
+      "municipality_code": "297",
+      "names": {
+        "fi": "Kuopio · 70800",
+        "en": "Kuopio · 70800",
+        "sv": "Kuopio · 70800"
+      },
+      "pno": "70800",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.7042,
+              62.8894
+            ],
+            [
+              27.7162,
+              62.8894
+            ],
+            [
+              27.7162,
+              62.8954
+            ],
+            [
+              27.7042,
+              62.8954
+            ],
+            [
+              27.7042,
+              62.8894
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 18059,
+        "atlas_income": 49061,
+        "atlas_housing_price": 5631,
+        "atlas_employment": 49,
+        "atlas_green": 29,
+        "atlas_service_access": 33
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 16253.1,
+          "atlas_income": 44154.9,
+          "atlas_housing_price": 5067.9,
+          "atlas_employment": 44.1,
+          "atlas_green": 26.1,
+          "atlas_service_access": 29.7
+        },
+        "2022": {
+          "atlas_population": 17156.0,
+          "atlas_income": 46607.9,
+          "atlas_housing_price": 5349.4,
+          "atlas_employment": 46.5,
+          "atlas_green": 27.5,
+          "atlas_service_access": 31.3
+        },
+        "2024": {
+          "atlas_population": 18059,
+          "atlas_income": 49061,
+          "atlas_housing_price": 5631,
+          "atlas_employment": 49,
+          "atlas_green": 29,
+          "atlas_service_access": 33
+        }
+      }
+    },
+    {
+      "id": "atlas:15100",
+      "domain": "atlas",
+      "municipality_code": "398",
+      "names": {
+        "fi": "Lahti · 15100",
+        "en": "Lahti · 15100",
+        "sv": "Lahtis · 15100"
+      },
+      "pno": "15100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.6555,
+              60.9797
+            ],
+            [
+              25.6675,
+              60.9797
+            ],
+            [
+              25.6675,
+              60.9857
+            ],
+            [
+              25.6555,
+              60.9857
+            ],
+            [
+              25.6555,
+              60.9797
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 1792,
+        "atlas_income": 50368,
+        "atlas_housing_price": 5828,
+        "atlas_employment": 56,
+        "atlas_green": 42,
+        "atlas_service_access": 44
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 1612.8,
+          "atlas_income": 45331.2,
+          "atlas_housing_price": 5245.2,
+          "atlas_employment": 50.4,
+          "atlas_green": 37.8,
+          "atlas_service_access": 39.6
+        },
+        "2022": {
+          "atlas_population": 1702.4,
+          "atlas_income": 47849.6,
+          "atlas_housing_price": 5536.6,
+          "atlas_employment": 53.2,
+          "atlas_green": 39.9,
+          "atlas_service_access": 41.8
+        },
+        "2024": {
+          "atlas_population": 1792,
+          "atlas_income": 50368,
+          "atlas_housing_price": 5828,
+          "atlas_employment": 56,
+          "atlas_green": 42,
+          "atlas_service_access": 44
+        }
+      }
+    },
+    {
+      "id": "atlas:15200",
+      "domain": "atlas",
+      "municipality_code": "398",
+      "names": {
+        "fi": "Lahti · 15200",
+        "en": "Lahti · 15200",
+        "sv": "Lahtis · 15200"
+      },
+      "pno": "15200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.6715,
+              60.9797
+            ],
+            [
+              25.6835,
+              60.9797
+            ],
+            [
+              25.6835,
+              60.9857
+            ],
+            [
+              25.6715,
+              60.9857
+            ],
+            [
+              25.6715,
+              60.9797
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 2525,
+        "atlas_income": null,
+        "atlas_housing_price": 6025,
+        "atlas_employment": 63,
+        "atlas_green": 55,
+        "atlas_service_access": 55
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 2272.5,
+          "atlas_income": null,
+          "atlas_housing_price": 5422.5,
+          "atlas_employment": 56.7,
+          "atlas_green": 49.5,
+          "atlas_service_access": 49.5
+        },
+        "2022": {
+          "atlas_population": 2398.8,
+          "atlas_income": null,
+          "atlas_housing_price": 5723.8,
+          "atlas_employment": 59.8,
+          "atlas_green": 52.2,
+          "atlas_service_access": 52.2
+        },
+        "2024": {
+          "atlas_population": 2525,
+          "atlas_income": null,
+          "atlas_housing_price": 6025,
+          "atlas_employment": 63,
+          "atlas_green": 55,
+          "atlas_service_access": 55
+        }
+      }
+    },
+    {
+      "id": "atlas:15800",
+      "domain": "atlas",
+      "municipality_code": "398",
+      "names": {
+        "fi": "Lahti · 15800",
+        "en": "Lahti · 15800",
+        "sv": "Lahtis · 15800"
+      },
+      "pno": "15800",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.6875,
+              60.9797
+            ],
+            [
+              25.6995,
+              60.9797
+            ],
+            [
+              25.6995,
+              60.9857
+            ],
+            [
+              25.6875,
+              60.9857
+            ],
+            [
+              25.6875,
+              60.9797
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 3258,
+        "atlas_income": 20982,
+        "atlas_housing_price": 6222,
+        "atlas_employment": 70,
+        "atlas_green": 68,
+        "atlas_service_access": 66
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 2932.2,
+          "atlas_income": 18883.8,
+          "atlas_housing_price": 5599.8,
+          "atlas_employment": 63.0,
+          "atlas_green": 61.2,
+          "atlas_service_access": 59.4
+        },
+        "2022": {
+          "atlas_population": 3095.1,
+          "atlas_income": 19932.9,
+          "atlas_housing_price": 5910.9,
+          "atlas_employment": 66.5,
+          "atlas_green": 64.6,
+          "atlas_service_access": 62.7
+        },
+        "2024": {
+          "atlas_population": 3258,
+          "atlas_income": 20982,
+          "atlas_housing_price": 6222,
+          "atlas_employment": 70,
+          "atlas_green": 68,
+          "atlas_service_access": 66
+        }
+      }
+    },
+    {
+      "id": "atlas:28100",
+      "domain": "atlas",
+      "municipality_code": "609",
+      "names": {
+        "fi": "Pori · 28100",
+        "en": "Pori · 28100",
+        "sv": "Björneborg · 28100"
+      },
+      "pno": "28100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.7914,
+              61.4821
+            ],
+            [
+              21.8034,
+              61.4821
+            ],
+            [
+              21.8034,
+              61.4881
+            ],
+            [
+              21.7914,
+              61.4881
+            ],
+            [
+              21.7914,
+              61.4821
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 3991,
+        "atlas_income": 22289,
+        "atlas_housing_price": 6419,
+        "atlas_employment": 77,
+        "atlas_green": 11,
+        "atlas_service_access": 77
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 3591.9,
+          "atlas_income": 20060.1,
+          "atlas_housing_price": 5777.1,
+          "atlas_employment": 69.3,
+          "atlas_green": 9.9,
+          "atlas_service_access": 69.3
+        },
+        "2022": {
+          "atlas_population": 3791.4,
+          "atlas_income": 21174.5,
+          "atlas_housing_price": 6098.0,
+          "atlas_employment": 73.1,
+          "atlas_green": 10.4,
+          "atlas_service_access": 73.1
+        },
+        "2024": {
+          "atlas_population": 3991,
+          "atlas_income": 22289,
+          "atlas_housing_price": 6419,
+          "atlas_employment": 77,
+          "atlas_green": 11,
+          "atlas_service_access": 77
+        }
+      }
+    },
+    {
+      "id": "atlas:28200",
+      "domain": "atlas",
+      "municipality_code": "609",
+      "names": {
+        "fi": "Pori · 28200",
+        "en": "Pori · 28200",
+        "sv": "Björneborg · 28200"
+      },
+      "pno": "28200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.8074,
+              61.4821
+            ],
+            [
+              21.8194,
+              61.4821
+            ],
+            [
+              21.8194,
+              61.4881
+            ],
+            [
+              21.8074,
+              61.4881
+            ],
+            [
+              21.8074,
+              61.4821
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 4724,
+        "atlas_income": 23596,
+        "atlas_housing_price": 6616,
+        "atlas_employment": 84,
+        "atlas_green": 24,
+        "atlas_service_access": 88
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 4251.6,
+          "atlas_income": 21236.4,
+          "atlas_housing_price": 5954.4,
+          "atlas_employment": 75.6,
+          "atlas_green": 21.6,
+          "atlas_service_access": 79.2
+        },
+        "2022": {
+          "atlas_population": 4487.8,
+          "atlas_income": 22416.2,
+          "atlas_housing_price": 6285.2,
+          "atlas_employment": 79.8,
+          "atlas_green": 22.8,
+          "atlas_service_access": 83.6
+        },
+        "2024": {
+          "atlas_population": 4724,
+          "atlas_income": 23596,
+          "atlas_housing_price": 6616,
+          "atlas_employment": 84,
+          "atlas_green": 24,
+          "atlas_service_access": 88
+        }
+      }
+    },
+    {
+      "id": "atlas:80100",
+      "domain": "atlas",
+      "municipality_code": "167",
+      "names": {
+        "fi": "Joensuu · 80100",
+        "en": "Joensuu · 80100",
+        "sv": "Joensuu · 80100"
+      },
+      "pno": "80100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              29.7579,
+              62.598
+            ],
+            [
+              29.7699,
+              62.598
+            ],
+            [
+              29.7699,
+              62.604
+            ],
+            [
+              29.7579,
+              62.604
+            ],
+            [
+              29.7579,
+              62.598
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 5457,
+        "atlas_income": 24903,
+        "atlas_housing_price": 6813,
+        "atlas_employment": 51,
+        "atlas_green": 37,
+        "atlas_service_access": 99
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 4911.3,
+          "atlas_income": 22412.7,
+          "atlas_housing_price": 6131.7,
+          "atlas_employment": 45.9,
+          "atlas_green": 33.3,
+          "atlas_service_access": 89.1
+        },
+        "2022": {
+          "atlas_population": 5184.1,
+          "atlas_income": 23657.8,
+          "atlas_housing_price": 6472.3,
+          "atlas_employment": 48.4,
+          "atlas_green": 35.1,
+          "atlas_service_access": 94.0
+        },
+        "2024": {
+          "atlas_population": 5457,
+          "atlas_income": 24903,
+          "atlas_housing_price": 6813,
+          "atlas_employment": 51,
+          "atlas_green": 37,
+          "atlas_service_access": 99
+        }
+      }
+    },
+    {
+      "id": "atlas:80200",
+      "domain": "atlas",
+      "municipality_code": "167",
+      "names": {
+        "fi": "Joensuu · 80200",
+        "en": "Joensuu · 80200",
+        "sv": "Joensuu · 80200"
+      },
+      "pno": "80200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              29.7739,
+              62.598
+            ],
+            [
+              29.7859,
+              62.598
+            ],
+            [
+              29.7859,
+              62.604
+            ],
+            [
+              29.7739,
+              62.604
+            ],
+            [
+              29.7739,
+              62.598
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 6190,
+        "atlas_income": 26210,
+        "atlas_housing_price": 7010,
+        "atlas_employment": 58,
+        "atlas_green": 50,
+        "atlas_service_access": 30
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 5571.0,
+          "atlas_income": 23589.0,
+          "atlas_housing_price": 6309.0,
+          "atlas_employment": 52.2,
+          "atlas_green": 45.0,
+          "atlas_service_access": 27.0
+        },
+        "2022": {
+          "atlas_population": 5880.5,
+          "atlas_income": 24899.5,
+          "atlas_housing_price": 6659.5,
+          "atlas_employment": 55.1,
+          "atlas_green": 47.5,
+          "atlas_service_access": 28.5
+        },
+        "2024": {
+          "atlas_population": 6190,
+          "atlas_income": 26210,
+          "atlas_housing_price": 7010,
+          "atlas_employment": 58,
+          "atlas_green": 50,
+          "atlas_service_access": 30
+        }
+      }
+    },
+    {
+      "id": "atlas:45100",
+      "domain": "atlas",
+      "municipality_code": "286",
+      "names": {
+        "fi": "Kouvola · 45100",
+        "en": "Kouvola · 45100",
+        "sv": "Kouvola · 45100"
+      },
+      "pno": "45100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.6982,
+              60.8651
+            ],
+            [
+              26.7102,
+              60.8651
+            ],
+            [
+              26.7102,
+              60.8711
+            ],
+            [
+              26.6982,
+              60.8711
+            ],
+            [
+              26.6982,
+              60.8651
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 6923,
+        "atlas_income": 27517,
+        "atlas_housing_price": 7207,
+        "atlas_employment": 65,
+        "atlas_green": 63,
+        "atlas_service_access": 41
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 6230.7,
+          "atlas_income": 24765.3,
+          "atlas_housing_price": 6486.3,
+          "atlas_employment": 58.5,
+          "atlas_green": 56.7,
+          "atlas_service_access": 36.9
+        },
+        "2022": {
+          "atlas_population": 6576.8,
+          "atlas_income": 26141.1,
+          "atlas_housing_price": 6846.6,
+          "atlas_employment": 61.8,
+          "atlas_green": 59.8,
+          "atlas_service_access": 38.9
+        },
+        "2024": {
+          "atlas_population": 6923,
+          "atlas_income": 27517,
+          "atlas_housing_price": 7207,
+          "atlas_employment": 65,
+          "atlas_green": 63,
+          "atlas_service_access": 41
+        }
+      }
+    },
+    {
+      "id": "atlas:45200",
+      "domain": "atlas",
+      "municipality_code": "286",
+      "names": {
+        "fi": "Kouvola · 45200",
+        "en": "Kouvola · 45200",
+        "sv": "Kouvola · 45200"
+      },
+      "pno": "45200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.7142,
+              60.8651
+            ],
+            [
+              26.7262,
+              60.8651
+            ],
+            [
+              26.7262,
+              60.8711
+            ],
+            [
+              26.7142,
+              60.8711
+            ],
+            [
+              26.7142,
+              60.8651
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 7656,
+        "atlas_income": 28824,
+        "atlas_housing_price": 7404,
+        "atlas_employment": 72,
+        "atlas_green": 76,
+        "atlas_service_access": 52
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 6890.4,
+          "atlas_income": 25941.6,
+          "atlas_housing_price": 6663.6,
+          "atlas_employment": 64.8,
+          "atlas_green": 68.4,
+          "atlas_service_access": 46.8
+        },
+        "2022": {
+          "atlas_population": 7273.2,
+          "atlas_income": 27382.8,
+          "atlas_housing_price": 7033.8,
+          "atlas_employment": 68.4,
+          "atlas_green": 72.2,
+          "atlas_service_access": 49.4
+        },
+        "2024": {
+          "atlas_population": 7656,
+          "atlas_income": 28824,
+          "atlas_housing_price": 7404,
+          "atlas_employment": 72,
+          "atlas_green": 76,
+          "atlas_service_access": 52
+        }
+      }
+    },
+    {
+      "id": "atlas:53100",
+      "domain": "atlas",
+      "municipality_code": "405",
+      "names": {
+        "fi": "Lappeenranta · 53100",
+        "en": "Lappeenranta · 53100",
+        "sv": "Villmanstrand · 53100"
+      },
+      "pno": "53100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.1827,
+              61.0557
+            ],
+            [
+              28.1947,
+              61.0557
+            ],
+            [
+              28.1947,
+              61.0617
+            ],
+            [
+              28.1827,
+              61.0617
+            ],
+            [
+              28.1827,
+              61.0557
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 8389,
+        "atlas_income": 30131,
+        "atlas_housing_price": 7601,
+        "atlas_employment": 79,
+        "atlas_green": 19,
+        "atlas_service_access": 63
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 7550.1,
+          "atlas_income": 27117.9,
+          "atlas_housing_price": 6840.9,
+          "atlas_employment": 71.1,
+          "atlas_green": 17.1,
+          "atlas_service_access": 56.7
+        },
+        "2022": {
+          "atlas_population": 7969.5,
+          "atlas_income": 28624.4,
+          "atlas_housing_price": 7220.9,
+          "atlas_employment": 75.0,
+          "atlas_green": 18.1,
+          "atlas_service_access": 59.8
+        },
+        "2024": {
+          "atlas_population": 8389,
+          "atlas_income": 30131,
+          "atlas_housing_price": 7601,
+          "atlas_employment": 79,
+          "atlas_green": 19,
+          "atlas_service_access": 63
+        }
+      }
+    },
+    {
+      "id": "atlas:53850",
+      "domain": "atlas",
+      "municipality_code": "405",
+      "names": {
+        "fi": "Lappeenranta · 53850",
+        "en": "Lappeenranta · 53850",
+        "sv": "Villmanstrand · 53850"
+      },
+      "pno": "53850",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.1987,
+              61.0557
+            ],
+            [
+              28.2107,
+              61.0557
+            ],
+            [
+              28.2107,
+              61.0617
+            ],
+            [
+              28.1987,
+              61.0617
+            ],
+            [
+              28.1987,
+              61.0557
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 9122,
+        "atlas_income": null,
+        "atlas_housing_price": 7798,
+        "atlas_employment": 86,
+        "atlas_green": 32,
+        "atlas_service_access": 74
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 8209.8,
+          "atlas_income": null,
+          "atlas_housing_price": 7018.2,
+          "atlas_employment": 77.4,
+          "atlas_green": 28.8,
+          "atlas_service_access": 66.6
+        },
+        "2022": {
+          "atlas_population": 8665.9,
+          "atlas_income": null,
+          "atlas_housing_price": 7408.1,
+          "atlas_employment": 81.7,
+          "atlas_green": 30.4,
+          "atlas_service_access": 70.3
+        },
+        "2024": {
+          "atlas_population": 9122,
+          "atlas_income": null,
+          "atlas_housing_price": 7798,
+          "atlas_employment": 86,
+          "atlas_green": 32,
+          "atlas_service_access": 74
+        }
+      }
+    },
+    {
+      "id": "atlas:65100",
+      "domain": "atlas",
+      "municipality_code": "905",
+      "names": {
+        "fi": "Vaasa · 65100",
+        "en": "Vaasa · 65100",
+        "sv": "Vasa · 65100"
+      },
+      "pno": "65100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.6098,
+              63.0921
+            ],
+            [
+              21.6218,
+              63.0921
+            ],
+            [
+              21.6218,
+              63.0981
+            ],
+            [
+              21.6098,
+              63.0981
+            ],
+            [
+              21.6098,
+              63.0921
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 9855,
+        "atlas_income": 32745,
+        "atlas_housing_price": 1195,
+        "atlas_employment": 53,
+        "atlas_green": 45,
+        "atlas_service_access": 85
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 8869.5,
+          "atlas_income": 29470.5,
+          "atlas_housing_price": 1075.5,
+          "atlas_employment": 47.7,
+          "atlas_green": 40.5,
+          "atlas_service_access": 76.5
+        },
+        "2022": {
+          "atlas_population": 9362.2,
+          "atlas_income": 31107.8,
+          "atlas_housing_price": 1135.2,
+          "atlas_employment": 50.3,
+          "atlas_green": 42.8,
+          "atlas_service_access": 80.8
+        },
+        "2024": {
+          "atlas_population": 9855,
+          "atlas_income": 32745,
+          "atlas_housing_price": 1195,
+          "atlas_employment": 53,
+          "atlas_green": 45,
+          "atlas_service_access": 85
+        }
+      }
+    },
+    {
+      "id": "atlas:65200",
+      "domain": "atlas",
+      "municipality_code": "905",
+      "names": {
+        "fi": "Vaasa · 65200",
+        "en": "Vaasa · 65200",
+        "sv": "Vasa · 65200"
+      },
+      "pno": "65200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.6258,
+              63.0921
+            ],
+            [
+              21.6378,
+              63.0921
+            ],
+            [
+              21.6378,
+              63.0981
+            ],
+            [
+              21.6258,
+              63.0981
+            ],
+            [
+              21.6258,
+              63.0921
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 10588,
+        "atlas_income": 34052,
+        "atlas_housing_price": 1392,
+        "atlas_employment": 60,
+        "atlas_green": 58,
+        "atlas_service_access": 96
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 9529.2,
+          "atlas_income": 30646.8,
+          "atlas_housing_price": 1252.8,
+          "atlas_employment": 54.0,
+          "atlas_green": 52.2,
+          "atlas_service_access": 86.4
+        },
+        "2022": {
+          "atlas_population": 10058.6,
+          "atlas_income": 32349.4,
+          "atlas_housing_price": 1322.4,
+          "atlas_employment": 57.0,
+          "atlas_green": 55.1,
+          "atlas_service_access": 91.2
+        },
+        "2024": {
+          "atlas_population": 10588,
+          "atlas_income": 34052,
+          "atlas_housing_price": 1392,
+          "atlas_employment": 60,
+          "atlas_green": 58,
+          "atlas_service_access": 96
+        }
+      }
+    },
+    {
+      "id": "atlas:13100",
+      "domain": "atlas",
+      "municipality_code": "109",
+      "names": {
+        "fi": "Hämeenlinna · 13100",
+        "en": "Hämeenlinna · 13100",
+        "sv": "Tavastehus · 13100"
+      },
+      "pno": "13100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.4583,
+              60.9929
+            ],
+            [
+              24.4703,
+              60.9929
+            ],
+            [
+              24.4703,
+              60.9989
+            ],
+            [
+              24.4583,
+              60.9989
+            ],
+            [
+              24.4583,
+              60.9929
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 11321,
+        "atlas_income": 35359,
+        "atlas_housing_price": 1589,
+        "atlas_employment": 67,
+        "atlas_green": 71,
+        "atlas_service_access": 27
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 10188.9,
+          "atlas_income": 31823.1,
+          "atlas_housing_price": 1430.1,
+          "atlas_employment": 60.3,
+          "atlas_green": 63.9,
+          "atlas_service_access": 24.3
+        },
+        "2022": {
+          "atlas_population": 10754.9,
+          "atlas_income": 33591.0,
+          "atlas_housing_price": 1509.5,
+          "atlas_employment": 63.6,
+          "atlas_green": 67.5,
+          "atlas_service_access": 25.6
+        },
+        "2024": {
+          "atlas_population": 11321,
+          "atlas_income": 35359,
+          "atlas_housing_price": 1589,
+          "atlas_employment": 67,
+          "atlas_green": 71,
+          "atlas_service_access": 27
+        }
+      }
+    },
+    {
+      "id": "atlas:13200",
+      "domain": "atlas",
+      "municipality_code": "109",
+      "names": {
+        "fi": "Hämeenlinna · 13200",
+        "en": "Hämeenlinna · 13200",
+        "sv": "Tavastehus · 13200"
+      },
+      "pno": "13200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.4743,
+              60.9929
+            ],
+            [
+              24.4863,
+              60.9929
+            ],
+            [
+              24.4863,
+              60.9989
+            ],
+            [
+              24.4743,
+              60.9989
+            ],
+            [
+              24.4743,
+              60.9929
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 12054,
+        "atlas_income": 36666,
+        "atlas_housing_price": 1786,
+        "atlas_employment": 74,
+        "atlas_green": 14,
+        "atlas_service_access": 38
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 10848.6,
+          "atlas_income": 32999.4,
+          "atlas_housing_price": 1607.4,
+          "atlas_employment": 66.6,
+          "atlas_green": 12.6,
+          "atlas_service_access": 34.2
+        },
+        "2022": {
+          "atlas_population": 11451.3,
+          "atlas_income": 34832.7,
+          "atlas_housing_price": 1696.7,
+          "atlas_employment": 70.3,
+          "atlas_green": 13.3,
+          "atlas_service_access": 36.1
+        },
+        "2024": {
+          "atlas_population": 12054,
+          "atlas_income": 36666,
+          "atlas_housing_price": 1786,
+          "atlas_employment": 74,
+          "atlas_green": 14,
+          "atlas_service_access": 38
+        }
+      }
+    },
+    {
+      "id": "atlas:60100",
+      "domain": "atlas",
+      "municipality_code": "743",
+      "names": {
+        "fi": "Seinäjoki · 60100",
+        "en": "Seinäjoki · 60100",
+        "sv": "Seinäjoki · 60100"
+      },
+      "pno": "60100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.8343,
+              62.7873
+            ],
+            [
+              22.8463,
+              62.7873
+            ],
+            [
+              22.8463,
+              62.7933
+            ],
+            [
+              22.8343,
+              62.7933
+            ],
+            [
+              22.8343,
+              62.7873
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 12787,
+        "atlas_income": 37973,
+        "atlas_housing_price": 1983,
+        "atlas_employment": 81,
+        "atlas_green": 27,
+        "atlas_service_access": 49
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 11508.3,
+          "atlas_income": 34175.7,
+          "atlas_housing_price": 1784.7,
+          "atlas_employment": 72.9,
+          "atlas_green": 24.3,
+          "atlas_service_access": 44.1
+        },
+        "2022": {
+          "atlas_population": 12147.6,
+          "atlas_income": 36074.3,
+          "atlas_housing_price": 1883.8,
+          "atlas_employment": 77.0,
+          "atlas_green": 25.6,
+          "atlas_service_access": 46.5
+        },
+        "2024": {
+          "atlas_population": 12787,
+          "atlas_income": 37973,
+          "atlas_housing_price": 1983,
+          "atlas_employment": 81,
+          "atlas_green": 27,
+          "atlas_service_access": 49
+        }
+      }
+    },
+    {
+      "id": "atlas:60200",
+      "domain": "atlas",
+      "municipality_code": "743",
+      "names": {
+        "fi": "Seinäjoki · 60200",
+        "en": "Seinäjoki · 60200",
+        "sv": "Seinäjoki · 60200"
+      },
+      "pno": "60200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.8503,
+              62.7873
+            ],
+            [
+              22.8623,
+              62.7873
+            ],
+            [
+              22.8623,
+              62.7933
+            ],
+            [
+              22.8503,
+              62.7933
+            ],
+            [
+              22.8503,
+              62.7873
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 13520,
+        "atlas_income": 39280,
+        "atlas_housing_price": 2180,
+        "atlas_employment": 48,
+        "atlas_green": 40,
+        "atlas_service_access": 60
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 12168.0,
+          "atlas_income": 35352.0,
+          "atlas_housing_price": 1962.0,
+          "atlas_employment": 43.2,
+          "atlas_green": 36.0,
+          "atlas_service_access": 54.0
+        },
+        "2022": {
+          "atlas_population": 12844.0,
+          "atlas_income": 37316.0,
+          "atlas_housing_price": 2071.0,
+          "atlas_employment": 45.6,
+          "atlas_green": 38.0,
+          "atlas_service_access": 57.0
+        },
+        "2024": {
+          "atlas_population": 13520,
+          "atlas_income": 39280,
+          "atlas_housing_price": 2180,
+          "atlas_employment": 48,
+          "atlas_green": 40,
+          "atlas_service_access": 60
+        }
+      }
+    },
+    {
+      "id": "atlas:96100",
+      "domain": "atlas",
+      "municipality_code": "698",
+      "names": {
+        "fi": "Rovaniemi · 96100",
+        "en": "Rovaniemi · 96100",
+        "sv": "Rovaniemi · 96100"
+      },
+      "pno": "96100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7234,
+              66.5009
+            ],
+            [
+              25.7354,
+              66.5009
+            ],
+            [
+              25.7354,
+              66.5069
+            ],
+            [
+              25.7234,
+              66.5069
+            ],
+            [
+              25.7234,
+              66.5009
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 14253,
+        "atlas_income": 40587,
+        "atlas_housing_price": 2377,
+        "atlas_employment": 55,
+        "atlas_green": 53,
+        "atlas_service_access": 71
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 12827.7,
+          "atlas_income": 36528.3,
+          "atlas_housing_price": 2139.3,
+          "atlas_employment": 49.5,
+          "atlas_green": 47.7,
+          "atlas_service_access": 63.9
+        },
+        "2022": {
+          "atlas_population": 13540.3,
+          "atlas_income": 38557.7,
+          "atlas_housing_price": 2258.2,
+          "atlas_employment": 52.2,
+          "atlas_green": 50.3,
+          "atlas_service_access": 67.5
+        },
+        "2024": {
+          "atlas_population": 14253,
+          "atlas_income": 40587,
+          "atlas_housing_price": 2377,
+          "atlas_employment": 55,
+          "atlas_green": 53,
+          "atlas_service_access": 71
+        }
+      }
+    },
+    {
+      "id": "atlas:96200",
+      "domain": "atlas",
+      "municipality_code": "698",
+      "names": {
+        "fi": "Rovaniemi · 96200",
+        "en": "Rovaniemi · 96200",
+        "sv": "Rovaniemi · 96200"
+      },
+      "pno": "96200",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7394,
+              66.5009
+            ],
+            [
+              25.7514,
+              66.5009
+            ],
+            [
+              25.7514,
+              66.5069
+            ],
+            [
+              25.7394,
+              66.5069
+            ],
+            [
+              25.7394,
+              66.5009
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 14986,
+        "atlas_income": null,
+        "atlas_housing_price": 2574,
+        "atlas_employment": 62,
+        "atlas_green": 66,
+        "atlas_service_access": 82
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 13487.4,
+          "atlas_income": null,
+          "atlas_housing_price": 2316.6,
+          "atlas_employment": 55.8,
+          "atlas_green": 59.4,
+          "atlas_service_access": 73.8
+        },
+        "2022": {
+          "atlas_population": 14236.7,
+          "atlas_income": null,
+          "atlas_housing_price": 2445.3,
+          "atlas_employment": 58.9,
+          "atlas_green": 62.7,
+          "atlas_service_access": 77.9
+        },
+        "2024": {
+          "atlas_population": 14986,
+          "atlas_income": null,
+          "atlas_housing_price": 2574,
+          "atlas_employment": 62,
+          "atlas_green": 66,
+          "atlas_service_access": 82
+        }
+      }
+    },
+    {
+      "id": "atlas:06100",
+      "domain": "atlas",
+      "municipality_code": "638",
+      "names": {
+        "fi": "Porvoo · 06100",
+        "en": "Porvoo · 06100",
+        "sv": "Borgå · 06100"
+      },
+      "pno": "06100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.6575,
+              60.3898
+            ],
+            [
+              25.6695,
+              60.3898
+            ],
+            [
+              25.6695,
+              60.3958
+            ],
+            [
+              25.6575,
+              60.3958
+            ],
+            [
+              25.6575,
+              60.3898
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 15719,
+        "atlas_income": 43201,
+        "atlas_housing_price": 2771,
+        "atlas_employment": 69,
+        "atlas_green": 79,
+        "atlas_service_access": 93
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 14147.1,
+          "atlas_income": 38880.9,
+          "atlas_housing_price": 2493.9,
+          "atlas_employment": 62.1,
+          "atlas_green": 71.1,
+          "atlas_service_access": 83.7
+        },
+        "2022": {
+          "atlas_population": 14933.0,
+          "atlas_income": 41040.9,
+          "atlas_housing_price": 2632.4,
+          "atlas_employment": 65.5,
+          "atlas_green": 75.0,
+          "atlas_service_access": 88.3
+        },
+        "2024": {
+          "atlas_population": 15719,
+          "atlas_income": 43201,
+          "atlas_housing_price": 2771,
+          "atlas_employment": 69,
+          "atlas_green": 79,
+          "atlas_service_access": 93
+        }
+      }
+    },
+    {
+      "id": "atlas:06400",
+      "domain": "atlas",
+      "municipality_code": "638",
+      "names": {
+        "fi": "Porvoo · 06400",
+        "en": "Porvoo · 06400",
+        "sv": "Borgå · 06400"
+      },
+      "pno": "06400",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.6735,
+              60.3898
+            ],
+            [
+              25.6855,
+              60.3898
+            ],
+            [
+              25.6855,
+              60.3958
+            ],
+            [
+              25.6735,
+              60.3958
+            ],
+            [
+              25.6735,
+              60.3898
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 16452,
+        "atlas_income": 44508,
+        "atlas_housing_price": 2968,
+        "atlas_employment": 76,
+        "atlas_green": 22,
+        "atlas_service_access": 24
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 14806.8,
+          "atlas_income": 40057.2,
+          "atlas_housing_price": 2671.2,
+          "atlas_employment": 68.4,
+          "atlas_green": 19.8,
+          "atlas_service_access": 21.6
+        },
+        "2022": {
+          "atlas_population": 15629.4,
+          "atlas_income": 42282.6,
+          "atlas_housing_price": 2819.6,
+          "atlas_employment": 72.2,
+          "atlas_green": 20.9,
+          "atlas_service_access": 22.8
+        },
+        "2024": {
+          "atlas_population": 16452,
+          "atlas_income": 44508,
+          "atlas_housing_price": 2968,
+          "atlas_employment": 76,
+          "atlas_green": 22,
+          "atlas_service_access": 24
+        }
+      }
+    },
+    {
+      "id": "atlas:50100",
+      "domain": "atlas",
+      "municipality_code": "491",
+      "names": {
+        "fi": "Mikkeli · 50100",
+        "en": "Mikkeli · 50100",
+        "sv": "S:t Michel · 50100"
+      },
+      "pno": "50100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.2679,
+              61.6845
+            ],
+            [
+              27.2799,
+              61.6845
+            ],
+            [
+              27.2799,
+              61.6905
+            ],
+            [
+              27.2679,
+              61.6905
+            ],
+            [
+              27.2679,
+              61.6845
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 17185,
+        "atlas_income": 45815,
+        "atlas_housing_price": 3165,
+        "atlas_employment": 83,
+        "atlas_green": 35,
+        "atlas_service_access": 35
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 15466.5,
+          "atlas_income": 41233.5,
+          "atlas_housing_price": 2848.5,
+          "atlas_employment": 74.7,
+          "atlas_green": 31.5,
+          "atlas_service_access": 31.5
+        },
+        "2022": {
+          "atlas_population": 16325.8,
+          "atlas_income": 43524.2,
+          "atlas_housing_price": 3006.8,
+          "atlas_employment": 78.8,
+          "atlas_green": 33.2,
+          "atlas_service_access": 33.2
+        },
+        "2024": {
+          "atlas_population": 17185,
+          "atlas_income": 45815,
+          "atlas_housing_price": 3165,
+          "atlas_employment": 83,
+          "atlas_green": 35,
+          "atlas_service_access": 35
+        }
+      }
+    },
+    {
+      "id": "atlas:50500",
+      "domain": "atlas",
+      "municipality_code": "491",
+      "names": {
+        "fi": "Mikkeli · 50500",
+        "en": "Mikkeli · 50500",
+        "sv": "S:t Michel · 50500"
+      },
+      "pno": "50500",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.2839,
+              61.6845
+            ],
+            [
+              27.2959,
+              61.6845
+            ],
+            [
+              27.2959,
+              61.6905
+            ],
+            [
+              27.2839,
+              61.6905
+            ],
+            [
+              27.2839,
+              61.6845
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 17918,
+        "atlas_income": 47122,
+        "atlas_housing_price": 3362,
+        "atlas_employment": 50,
+        "atlas_green": 48,
+        "atlas_service_access": 46
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 16126.2,
+          "atlas_income": 42409.8,
+          "atlas_housing_price": 3025.8,
+          "atlas_employment": 45.0,
+          "atlas_green": 43.2,
+          "atlas_service_access": 41.4
+        },
+        "2022": {
+          "atlas_population": 17022.1,
+          "atlas_income": 44765.9,
+          "atlas_housing_price": 3193.9,
+          "atlas_employment": 47.5,
+          "atlas_green": 45.6,
+          "atlas_service_access": 43.7
+        },
+        "2024": {
+          "atlas_population": 17918,
+          "atlas_income": 47122,
+          "atlas_housing_price": 3362,
+          "atlas_employment": 50,
+          "atlas_green": 48,
+          "atlas_service_access": 46
+        }
+      }
+    },
+    {
+      "id": "atlas:24100",
+      "domain": "atlas",
+      "municipality_code": "734",
+      "names": {
+        "fi": "Salo · 24100",
+        "en": "Salo · 24100",
+        "sv": "Salo · 24100"
+      },
+      "pno": "24100",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.1196,
+              60.3806
+            ],
+            [
+              23.1316,
+              60.3806
+            ],
+            [
+              23.1316,
+              60.3866
+            ],
+            [
+              23.1196,
+              60.3866
+            ],
+            [
+              23.1196,
+              60.3806
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 1651,
+        "atlas_income": 48429,
+        "atlas_housing_price": 3559,
+        "atlas_employment": 57,
+        "atlas_green": 61,
+        "atlas_service_access": 57
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 1485.9,
+          "atlas_income": 43586.1,
+          "atlas_housing_price": 3203.1,
+          "atlas_employment": 51.3,
+          "atlas_green": 54.9,
+          "atlas_service_access": 51.3
+        },
+        "2022": {
+          "atlas_population": 1568.4,
+          "atlas_income": 46007.5,
+          "atlas_housing_price": 3381.0,
+          "atlas_employment": 54.1,
+          "atlas_green": 57.9,
+          "atlas_service_access": 54.1
+        },
+        "2024": {
+          "atlas_population": 1651,
+          "atlas_income": 48429,
+          "atlas_housing_price": 3559,
+          "atlas_employment": 57,
+          "atlas_green": 61,
+          "atlas_service_access": 57
+        }
+      }
+    },
+    {
+      "id": "atlas:24240",
+      "domain": "atlas",
+      "municipality_code": "734",
+      "names": {
+        "fi": "Salo · 24240",
+        "en": "Salo · 24240",
+        "sv": "Salo · 24240"
+      },
+      "pno": "24240",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.1356,
+              60.3806
+            ],
+            [
+              23.1476,
+              60.3806
+            ],
+            [
+              23.1476,
+              60.3866
+            ],
+            [
+              23.1356,
+              60.3866
+            ],
+            [
+              23.1356,
+              60.3806
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": 2384,
+        "atlas_income": 49736,
+        "atlas_housing_price": 3756,
+        "atlas_employment": 64,
+        "atlas_green": 74,
+        "atlas_service_access": 68
+      },
+      "years": {
+        "2020": {
+          "atlas_population": 2145.6,
+          "atlas_income": 44762.4,
+          "atlas_housing_price": 3380.4,
+          "atlas_employment": 57.6,
+          "atlas_green": 66.6,
+          "atlas_service_access": 61.2
+        },
+        "2022": {
+          "atlas_population": 2264.8,
+          "atlas_income": 47249.2,
+          "atlas_housing_price": 3568.2,
+          "atlas_employment": 60.8,
+          "atlas_green": 70.3,
+          "atlas_service_access": 64.6
+        },
+        "2024": {
+          "atlas_population": 2384,
+          "atlas_income": 49736,
+          "atlas_housing_price": 3756,
+          "atlas_employment": 64,
+          "atlas_green": 74,
+          "atlas_service_access": 68
+        }
+      }
+    },
+    {
+      "id": "atlas:00002",
+      "domain": "atlas",
+      "municipality_code": "091",
+      "pno": "00002",
+      "names": {
+        "fi": "Postilokero · testialue",
+        "en": "PO box · test area",
+        "sv": "Postbox · testområde"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.9164,
+              60.1669
+            ],
+            [
+              24.9284,
+              60.1669
+            ],
+            [
+              24.9284,
+              60.1729
+            ],
+            [
+              24.9164,
+              60.1729
+            ],
+            [
+              24.9164,
+              60.1669
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "atlas_population": null,
+        "atlas_income": null,
+        "atlas_housing_price": null,
+        "atlas_employment": null,
+        "atlas_green": null,
+        "atlas_service_access": null
+      }
+    },
+    {
+      "id": "fixture-hex:helsinki:0",
+      "domain": "livability",
+      "municipality_code": "091",
+      "tier": "enriched",
+      "names": {
+        "fi": "Helsinki · 1",
+        "en": "Helsinki · 1",
+        "sv": "Helsingfors · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.9454,
+              60.1709
+            ],
+            [
+              24.9419,
+              60.1739311
+            ],
+            [
+              24.9349,
+              60.1739311
+            ],
+            [
+              24.9314,
+              60.1709
+            ],
+            [
+              24.9349,
+              60.1678689
+            ],
+            [
+              24.9419,
+              60.1678689
+            ],
+            [
+              24.9454,
+              60.1709
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 81,
+        "jj_grn": 92,
+        "jj_dns": 18,
+        "c15_tr": 29,
+        "c15_srv": 40,
+        "c15_rec": 51,
+        "nd_grn": 62,
+        "nd_wtr": 73,
+        "nd_noi": 84,
+        "nd_lit": 95,
+        "vis_fr": 21,
+        "vis_gv": 32,
+        "vis_cd": 43,
+        "ntl_un": 54,
+        "ntl_wm": 65,
+        "ntl_sf": 76,
+        "ntl_ds": 87
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:helsinki:1",
+      "domain": "livability",
+      "municipality_code": "091",
+      "tier": "enriched",
+      "names": {
+        "fi": "Helsinki · 2",
+        "en": "Helsinki · 2",
+        "sv": "Helsingfors · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.9604,
+              60.1709
+            ],
+            [
+              24.9569,
+              60.1739311
+            ],
+            [
+              24.9499,
+              60.1739311
+            ],
+            [
+              24.9464,
+              60.1709
+            ],
+            [
+              24.9499,
+              60.1678689
+            ],
+            [
+              24.9569,
+              60.1678689
+            ],
+            [
+              24.9604,
+              60.1709
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 15,
+        "jj_grn": 26,
+        "jj_dns": 37,
+        "c15_tr": 48,
+        "c15_srv": 59,
+        "c15_rec": 70,
+        "nd_grn": 81,
+        "nd_wtr": 92,
+        "nd_noi": 18,
+        "nd_lit": 29,
+        "vis_fr": 40,
+        "vis_gv": 51,
+        "vis_cd": 62,
+        "ntl_un": 73,
+        "ntl_wm": 84,
+        "ntl_sf": 95,
+        "ntl_ds": 21
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:helsinki:2",
+      "domain": "livability",
+      "municipality_code": "091",
+      "tier": "enriched",
+      "names": {
+        "fi": "Helsinki · 3",
+        "en": "Helsinki · 3",
+        "sv": "Helsingfors · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.9754,
+              60.1709
+            ],
+            [
+              24.9719,
+              60.1739311
+            ],
+            [
+              24.9649,
+              60.1739311
+            ],
+            [
+              24.9614,
+              60.1709
+            ],
+            [
+              24.9649,
+              60.1678689
+            ],
+            [
+              24.9719,
+              60.1678689
+            ],
+            [
+              24.9754,
+              60.1709
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 34,
+        "jj_grn": 45,
+        "jj_dns": 56,
+        "c15_tr": 67,
+        "c15_srv": 78,
+        "c15_rec": 89,
+        "nd_grn": 15,
+        "nd_wtr": 26,
+        "nd_noi": 37,
+        "nd_lit": 48,
+        "vis_fr": 59,
+        "vis_gv": 70,
+        "vis_cd": 81,
+        "ntl_un": 92,
+        "ntl_wm": 18,
+        "ntl_sf": 29,
+        "ntl_ds": 40
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:espoo:0",
+      "domain": "livability",
+      "municipality_code": "049",
+      "tier": "enriched",
+      "names": {
+        "fi": "Espoo · 1",
+        "en": "Espoo · 1",
+        "sv": "Esbo · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.6629,
+              60.2065
+            ],
+            [
+              24.6594,
+              60.2095311
+            ],
+            [
+              24.6524,
+              60.2095311
+            ],
+            [
+              24.6489,
+              60.2065
+            ],
+            [
+              24.6524,
+              60.2034689
+            ],
+            [
+              24.6594,
+              60.2034689
+            ],
+            [
+              24.6629,
+              60.2065
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 98,
+        "jj_grn": 24,
+        "jj_dns": 35,
+        "c15_tr": 46,
+        "c15_srv": 57,
+        "c15_rec": 68,
+        "nd_grn": 79,
+        "nd_wtr": 90,
+        "nd_noi": 16,
+        "nd_lit": 27,
+        "vis_fr": 38,
+        "vis_gv": 49,
+        "vis_cd": 60,
+        "ntl_un": 71,
+        "ntl_wm": 82,
+        "ntl_sf": 93,
+        "ntl_ds": 19
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:espoo:1",
+      "domain": "livability",
+      "municipality_code": "049",
+      "tier": "enriched",
+      "names": {
+        "fi": "Espoo · 2",
+        "en": "Espoo · 2",
+        "sv": "Esbo · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.6779,
+              60.2065
+            ],
+            [
+              24.6744,
+              60.2095311
+            ],
+            [
+              24.6674,
+              60.2095311
+            ],
+            [
+              24.6639,
+              60.2065
+            ],
+            [
+              24.6674,
+              60.2034689
+            ],
+            [
+              24.6744,
+              60.2034689
+            ],
+            [
+              24.6779,
+              60.2065
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 32,
+        "jj_grn": 43,
+        "jj_dns": 54,
+        "c15_tr": 65,
+        "c15_srv": 76,
+        "c15_rec": 87,
+        "nd_grn": 98,
+        "nd_wtr": 24,
+        "nd_noi": 35,
+        "nd_lit": 46,
+        "vis_fr": 57,
+        "vis_gv": 68,
+        "vis_cd": 79,
+        "ntl_un": 90,
+        "ntl_wm": 16,
+        "ntl_sf": 27,
+        "ntl_ds": 38
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:espoo:2",
+      "domain": "livability",
+      "municipality_code": "049",
+      "tier": "enriched",
+      "names": {
+        "fi": "Espoo · 3",
+        "en": "Espoo · 3",
+        "sv": "Esbo · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.6929,
+              60.2065
+            ],
+            [
+              24.6894,
+              60.2095311
+            ],
+            [
+              24.6824,
+              60.2095311
+            ],
+            [
+              24.6789,
+              60.2065
+            ],
+            [
+              24.6824,
+              60.2034689
+            ],
+            [
+              24.6894,
+              60.2034689
+            ],
+            [
+              24.6929,
+              60.2065
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 51,
+        "jj_grn": 62,
+        "jj_dns": 73,
+        "c15_tr": 84,
+        "c15_srv": 95,
+        "c15_rec": 21,
+        "nd_grn": 32,
+        "nd_wtr": 43,
+        "nd_noi": 54,
+        "nd_lit": 65,
+        "vis_fr": 76,
+        "vis_gv": 87,
+        "vis_cd": 98,
+        "ntl_un": 24,
+        "ntl_wm": 35,
+        "ntl_sf": 46,
+        "ntl_ds": 57
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:tampere:0",
+      "domain": "livability",
+      "municipality_code": "837",
+      "tier": "enriched",
+      "names": {
+        "fi": "Tampere · 1",
+        "en": "Tampere · 1",
+        "sv": "Tammerfors · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.768,
+              61.4988
+            ],
+            [
+              23.7645,
+              61.5018311
+            ],
+            [
+              23.7575,
+              61.5018311
+            ],
+            [
+              23.754,
+              61.4988
+            ],
+            [
+              23.7575,
+              61.4957689
+            ],
+            [
+              23.7645,
+              61.4957689
+            ],
+            [
+              23.768,
+              61.4988
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 30,
+        "jj_grn": 41,
+        "jj_dns": 52,
+        "c15_tr": 63,
+        "c15_srv": 74,
+        "c15_rec": 85,
+        "nd_grn": 96,
+        "nd_wtr": 22,
+        "nd_noi": 33,
+        "nd_lit": 44,
+        "vis_fr": 55,
+        "vis_gv": 66,
+        "vis_cd": 77,
+        "ntl_un": 88,
+        "ntl_wm": 99,
+        "ntl_sf": 25,
+        "ntl_ds": 36
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:tampere:1",
+      "domain": "livability",
+      "municipality_code": "837",
+      "tier": "enriched",
+      "names": {
+        "fi": "Tampere · 2",
+        "en": "Tampere · 2",
+        "sv": "Tammerfors · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.783,
+              61.4988
+            ],
+            [
+              23.7795,
+              61.5018311
+            ],
+            [
+              23.7725,
+              61.5018311
+            ],
+            [
+              23.769,
+              61.4988
+            ],
+            [
+              23.7725,
+              61.4957689
+            ],
+            [
+              23.7795,
+              61.4957689
+            ],
+            [
+              23.783,
+              61.4988
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 49,
+        "jj_grn": 60,
+        "jj_dns": 71,
+        "c15_tr": 82,
+        "c15_srv": 93,
+        "c15_rec": 19,
+        "nd_grn": 30,
+        "nd_wtr": 41,
+        "nd_noi": 52,
+        "nd_lit": 63,
+        "vis_fr": 74,
+        "vis_gv": 85,
+        "vis_cd": 96,
+        "ntl_un": 22,
+        "ntl_wm": 33,
+        "ntl_sf": 44,
+        "ntl_ds": 55
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:tampere:2",
+      "domain": "livability",
+      "municipality_code": "837",
+      "tier": "enriched",
+      "names": {
+        "fi": "Tampere · 3",
+        "en": "Tampere · 3",
+        "sv": "Tammerfors · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.798,
+              61.4988
+            ],
+            [
+              23.7945,
+              61.5018311
+            ],
+            [
+              23.7875,
+              61.5018311
+            ],
+            [
+              23.784,
+              61.4988
+            ],
+            [
+              23.7875,
+              61.4957689
+            ],
+            [
+              23.7945,
+              61.4957689
+            ],
+            [
+              23.798,
+              61.4988
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 68,
+        "jj_grn": 79,
+        "jj_dns": 90,
+        "c15_tr": 16,
+        "c15_srv": 27,
+        "c15_rec": 38,
+        "nd_grn": 49,
+        "nd_wtr": 60,
+        "nd_noi": 71,
+        "nd_lit": 82,
+        "vis_fr": 93,
+        "vis_gv": 19,
+        "vis_cd": 30,
+        "ntl_un": 41,
+        "ntl_wm": 52,
+        "ntl_sf": 63,
+        "ntl_ds": 74
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:vantaa:0",
+      "domain": "livability",
+      "municipality_code": "092",
+      "tier": "enriched",
+      "names": {
+        "fi": "Vantaa · 1",
+        "en": "Vantaa · 1",
+        "sv": "Vanda · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.0448,
+              60.2944
+            ],
+            [
+              25.0413,
+              60.2974311
+            ],
+            [
+              25.0343,
+              60.2974311
+            ],
+            [
+              25.0308,
+              60.2944
+            ],
+            [
+              25.0343,
+              60.2913689
+            ],
+            [
+              25.0413,
+              60.2913689
+            ],
+            [
+              25.0448,
+              60.2944
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 47,
+        "jj_grn": 58,
+        "jj_dns": 69,
+        "c15_tr": 80,
+        "c15_srv": 91,
+        "c15_rec": 17,
+        "nd_grn": 28,
+        "nd_wtr": 39,
+        "nd_noi": 50,
+        "nd_lit": 61,
+        "vis_fr": 72,
+        "vis_gv": 83,
+        "vis_cd": 94,
+        "ntl_un": 20,
+        "ntl_wm": 31,
+        "ntl_sf": 42,
+        "ntl_ds": 53
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:vantaa:1",
+      "domain": "livability",
+      "municipality_code": "092",
+      "tier": "enriched",
+      "names": {
+        "fi": "Vantaa · 2",
+        "en": "Vantaa · 2",
+        "sv": "Vanda · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.0598,
+              60.2944
+            ],
+            [
+              25.0563,
+              60.2974311
+            ],
+            [
+              25.0493,
+              60.2974311
+            ],
+            [
+              25.0458,
+              60.2944
+            ],
+            [
+              25.0493,
+              60.2913689
+            ],
+            [
+              25.0563,
+              60.2913689
+            ],
+            [
+              25.0598,
+              60.2944
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 66,
+        "jj_grn": 77,
+        "jj_dns": 88,
+        "c15_tr": 99,
+        "c15_srv": 25,
+        "c15_rec": 36,
+        "nd_grn": 47,
+        "nd_wtr": 58,
+        "nd_noi": 69,
+        "nd_lit": 80,
+        "vis_fr": 91,
+        "vis_gv": 17,
+        "vis_cd": 28,
+        "ntl_un": 39,
+        "ntl_wm": 50,
+        "ntl_sf": 61,
+        "ntl_ds": 72
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:vantaa:2",
+      "domain": "livability",
+      "municipality_code": "092",
+      "tier": "enriched",
+      "names": {
+        "fi": "Vantaa · 3",
+        "en": "Vantaa · 3",
+        "sv": "Vanda · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.0748,
+              60.2944
+            ],
+            [
+              25.0713,
+              60.2974311
+            ],
+            [
+              25.0643,
+              60.2974311
+            ],
+            [
+              25.0608,
+              60.2944
+            ],
+            [
+              25.0643,
+              60.2913689
+            ],
+            [
+              25.0713,
+              60.2913689
+            ],
+            [
+              25.0748,
+              60.2944
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 85,
+        "jj_grn": 96,
+        "jj_dns": 22,
+        "c15_tr": 33,
+        "c15_srv": 44,
+        "c15_rec": 55,
+        "nd_grn": 66,
+        "nd_wtr": 77,
+        "nd_noi": 88,
+        "nd_lit": 99,
+        "vis_fr": 25,
+        "vis_gv": 36,
+        "vis_cd": 47,
+        "ntl_un": 58,
+        "ntl_wm": 69,
+        "ntl_sf": 80,
+        "ntl_ds": 91
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:oulu:0",
+      "domain": "livability",
+      "municipality_code": "564",
+      "tier": "enriched",
+      "names": {
+        "fi": "Oulu · 1",
+        "en": "Oulu · 1",
+        "sv": "Uleåborg · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.4721,
+              65.0131
+            ],
+            [
+              25.4686,
+              65.0161311
+            ],
+            [
+              25.4616,
+              65.0161311
+            ],
+            [
+              25.4581,
+              65.0131
+            ],
+            [
+              25.4616,
+              65.0100689
+            ],
+            [
+              25.4686,
+              65.0100689
+            ],
+            [
+              25.4721,
+              65.0131
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 64,
+        "jj_grn": 75,
+        "jj_dns": 86,
+        "c15_tr": 97,
+        "c15_srv": 23,
+        "c15_rec": 34,
+        "nd_grn": 45,
+        "nd_wtr": 56,
+        "nd_noi": 67,
+        "nd_lit": 78,
+        "vis_fr": 89,
+        "vis_gv": 15,
+        "vis_cd": 26,
+        "ntl_un": 37,
+        "ntl_wm": 48,
+        "ntl_sf": 59,
+        "ntl_ds": 70
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:oulu:1",
+      "domain": "livability",
+      "municipality_code": "564",
+      "tier": "enriched",
+      "names": {
+        "fi": "Oulu · 2",
+        "en": "Oulu · 2",
+        "sv": "Uleåborg · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.4871,
+              65.0131
+            ],
+            [
+              25.4836,
+              65.0161311
+            ],
+            [
+              25.4766,
+              65.0161311
+            ],
+            [
+              25.4731,
+              65.0131
+            ],
+            [
+              25.4766,
+              65.0100689
+            ],
+            [
+              25.4836,
+              65.0100689
+            ],
+            [
+              25.4871,
+              65.0131
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 83,
+        "jj_grn": 94,
+        "jj_dns": 20,
+        "c15_tr": 31,
+        "c15_srv": 42,
+        "c15_rec": 53,
+        "nd_grn": 64,
+        "nd_wtr": 75,
+        "nd_noi": 86,
+        "nd_lit": 97,
+        "vis_fr": 23,
+        "vis_gv": 34,
+        "vis_cd": 45,
+        "ntl_un": 56,
+        "ntl_wm": 67,
+        "ntl_sf": 78,
+        "ntl_ds": 89
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:oulu:2",
+      "domain": "livability",
+      "municipality_code": "564",
+      "tier": "enriched",
+      "names": {
+        "fi": "Oulu · 3",
+        "en": "Oulu · 3",
+        "sv": "Uleåborg · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.5021,
+              65.0131
+            ],
+            [
+              25.4986,
+              65.0161311
+            ],
+            [
+              25.4916,
+              65.0161311
+            ],
+            [
+              25.4881,
+              65.0131
+            ],
+            [
+              25.4916,
+              65.0100689
+            ],
+            [
+              25.4986,
+              65.0100689
+            ],
+            [
+              25.5021,
+              65.0131
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 17,
+        "jj_grn": 28,
+        "jj_dns": 39,
+        "c15_tr": 50,
+        "c15_srv": 61,
+        "c15_rec": 72,
+        "nd_grn": 83,
+        "nd_wtr": 94,
+        "nd_noi": 20,
+        "nd_lit": 31,
+        "vis_fr": 42,
+        "vis_gv": 53,
+        "vis_cd": 64,
+        "ntl_un": 75,
+        "ntl_wm": 86,
+        "ntl_sf": 97,
+        "ntl_ds": 23
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:turku:0",
+      "domain": "livability",
+      "municipality_code": "853",
+      "tier": "enriched",
+      "names": {
+        "fi": "Turku · 1",
+        "en": "Turku · 1",
+        "sv": "Åbo · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2736,
+              60.4528
+            ],
+            [
+              22.2701,
+              60.4558311
+            ],
+            [
+              22.2631,
+              60.4558311
+            ],
+            [
+              22.2596,
+              60.4528
+            ],
+            [
+              22.2631,
+              60.4497689
+            ],
+            [
+              22.2701,
+              60.4497689
+            ],
+            [
+              22.2736,
+              60.4528
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 81,
+        "jj_grn": 92,
+        "jj_dns": 18,
+        "c15_tr": 29,
+        "c15_srv": 40,
+        "c15_rec": 51,
+        "nd_grn": 62,
+        "nd_wtr": 73,
+        "nd_noi": 84,
+        "nd_lit": 95,
+        "vis_fr": 21,
+        "vis_gv": 32,
+        "vis_cd": 43,
+        "ntl_un": 54,
+        "ntl_wm": 65,
+        "ntl_sf": 76,
+        "ntl_ds": 87
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:turku:1",
+      "domain": "livability",
+      "municipality_code": "853",
+      "tier": "enriched",
+      "names": {
+        "fi": "Turku · 2",
+        "en": "Turku · 2",
+        "sv": "Åbo · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2886,
+              60.4528
+            ],
+            [
+              22.2851,
+              60.4558311
+            ],
+            [
+              22.2781,
+              60.4558311
+            ],
+            [
+              22.2746,
+              60.4528
+            ],
+            [
+              22.2781,
+              60.4497689
+            ],
+            [
+              22.2851,
+              60.4497689
+            ],
+            [
+              22.2886,
+              60.4528
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 15,
+        "jj_grn": 26,
+        "jj_dns": 37,
+        "c15_tr": 48,
+        "c15_srv": 59,
+        "c15_rec": 70,
+        "nd_grn": 81,
+        "nd_wtr": 92,
+        "nd_noi": 18,
+        "nd_lit": 29,
+        "vis_fr": 40,
+        "vis_gv": 51,
+        "vis_cd": 62,
+        "ntl_un": 73,
+        "ntl_wm": 84,
+        "ntl_sf": 95,
+        "ntl_ds": 21
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:turku:2",
+      "domain": "livability",
+      "municipality_code": "853",
+      "tier": "enriched",
+      "names": {
+        "fi": "Turku · 3",
+        "en": "Turku · 3",
+        "sv": "Åbo · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.3036,
+              60.4528
+            ],
+            [
+              22.3001,
+              60.4558311
+            ],
+            [
+              22.2931,
+              60.4558311
+            ],
+            [
+              22.2896,
+              60.4528
+            ],
+            [
+              22.2931,
+              60.4497689
+            ],
+            [
+              22.3001,
+              60.4497689
+            ],
+            [
+              22.3036,
+              60.4528
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 34,
+        "jj_grn": 45,
+        "jj_dns": 56,
+        "c15_tr": 67,
+        "c15_srv": 78,
+        "c15_rec": 89,
+        "nd_grn": 15,
+        "nd_wtr": 26,
+        "nd_noi": 37,
+        "nd_lit": 48,
+        "vis_fr": 59,
+        "vis_gv": 70,
+        "vis_cd": 81,
+        "ntl_un": 92,
+        "ntl_wm": 18,
+        "ntl_sf": 29,
+        "ntl_ds": 40
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:jyvaskyla:0",
+      "domain": "livability",
+      "municipality_code": "179",
+      "tier": "core",
+      "names": {
+        "fi": "Jyväskylä · 1",
+        "en": "Jyväskylä · 1",
+        "sv": "Jyväskylä · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7543,
+              62.2436
+            ],
+            [
+              25.7508,
+              62.2466311
+            ],
+            [
+              25.7438,
+              62.2466311
+            ],
+            [
+              25.7403,
+              62.2436
+            ],
+            [
+              25.7438,
+              62.2405689
+            ],
+            [
+              25.7508,
+              62.2405689
+            ],
+            [
+              25.7543,
+              62.2436
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 98,
+        "jj_grn": 24,
+        "jj_dns": 35,
+        "c15_tr": 46,
+        "c15_srv": 57,
+        "c15_rec": 68,
+        "nd_grn": 79,
+        "nd_wtr": 90,
+        "nd_noi": 16,
+        "nd_lit": 27,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:jyvaskyla:1",
+      "domain": "livability",
+      "municipality_code": "179",
+      "tier": "core",
+      "names": {
+        "fi": "Jyväskylä · 2",
+        "en": "Jyväskylä · 2",
+        "sv": "Jyväskylä · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7693,
+              62.2436
+            ],
+            [
+              25.7658,
+              62.2466311
+            ],
+            [
+              25.7588,
+              62.2466311
+            ],
+            [
+              25.7553,
+              62.2436
+            ],
+            [
+              25.7588,
+              62.2405689
+            ],
+            [
+              25.7658,
+              62.2405689
+            ],
+            [
+              25.7693,
+              62.2436
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 32,
+        "jj_grn": 43,
+        "jj_dns": 54,
+        "c15_tr": 65,
+        "c15_srv": 76,
+        "c15_rec": 87,
+        "nd_grn": 98,
+        "nd_wtr": 24,
+        "nd_noi": 35,
+        "nd_lit": 46,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:jyvaskyla:2",
+      "domain": "livability",
+      "municipality_code": "179",
+      "tier": "core",
+      "names": {
+        "fi": "Jyväskylä · 3",
+        "en": "Jyväskylä · 3",
+        "sv": "Jyväskylä · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7843,
+              62.2436
+            ],
+            [
+              25.7808,
+              62.2466311
+            ],
+            [
+              25.7738,
+              62.2466311
+            ],
+            [
+              25.7703,
+              62.2436
+            ],
+            [
+              25.7738,
+              62.2405689
+            ],
+            [
+              25.7808,
+              62.2405689
+            ],
+            [
+              25.7843,
+              62.2436
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 51,
+        "jj_grn": 62,
+        "jj_dns": 73,
+        "c15_tr": 84,
+        "c15_srv": 95,
+        "c15_rec": 21,
+        "nd_grn": 32,
+        "nd_wtr": 43,
+        "nd_noi": 54,
+        "nd_lit": 65,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:kuopio:0",
+      "domain": "livability",
+      "municipality_code": "297",
+      "tier": "core",
+      "names": {
+        "fi": "Kuopio · 1",
+        "en": "Kuopio · 1",
+        "sv": "Kuopio · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.6852,
+              62.8934
+            ],
+            [
+              27.6817,
+              62.8964311
+            ],
+            [
+              27.6747,
+              62.8964311
+            ],
+            [
+              27.6712,
+              62.8934
+            ],
+            [
+              27.6747,
+              62.8903689
+            ],
+            [
+              27.6817,
+              62.8903689
+            ],
+            [
+              27.6852,
+              62.8934
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 30,
+        "jj_grn": 41,
+        "jj_dns": 52,
+        "c15_tr": 63,
+        "c15_srv": 74,
+        "c15_rec": 85,
+        "nd_grn": 96,
+        "nd_wtr": 22,
+        "nd_noi": 33,
+        "nd_lit": 44,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:kuopio:1",
+      "domain": "livability",
+      "municipality_code": "297",
+      "tier": "core",
+      "names": {
+        "fi": "Kuopio · 2",
+        "en": "Kuopio · 2",
+        "sv": "Kuopio · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.7002,
+              62.8934
+            ],
+            [
+              27.6967,
+              62.8964311
+            ],
+            [
+              27.6897,
+              62.8964311
+            ],
+            [
+              27.6862,
+              62.8934
+            ],
+            [
+              27.6897,
+              62.8903689
+            ],
+            [
+              27.6967,
+              62.8903689
+            ],
+            [
+              27.7002,
+              62.8934
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 49,
+        "jj_grn": 60,
+        "jj_dns": 71,
+        "c15_tr": 82,
+        "c15_srv": 93,
+        "c15_rec": 19,
+        "nd_grn": 30,
+        "nd_wtr": 41,
+        "nd_noi": 52,
+        "nd_lit": 63,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:kuopio:2",
+      "domain": "livability",
+      "municipality_code": "297",
+      "tier": "core",
+      "names": {
+        "fi": "Kuopio · 3",
+        "en": "Kuopio · 3",
+        "sv": "Kuopio · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.7152,
+              62.8934
+            ],
+            [
+              27.7117,
+              62.8964311
+            ],
+            [
+              27.7047,
+              62.8964311
+            ],
+            [
+              27.7012,
+              62.8934
+            ],
+            [
+              27.7047,
+              62.8903689
+            ],
+            [
+              27.7117,
+              62.8903689
+            ],
+            [
+              27.7152,
+              62.8934
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 68,
+        "jj_grn": 79,
+        "jj_dns": 90,
+        "c15_tr": 16,
+        "c15_srv": 27,
+        "c15_rec": 38,
+        "nd_grn": 49,
+        "nd_wtr": 60,
+        "nd_noi": 71,
+        "nd_lit": 82,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:lahti:0",
+      "domain": "livability",
+      "municipality_code": "398",
+      "tier": "core",
+      "names": {
+        "fi": "Lahti · 1",
+        "en": "Lahti · 1",
+        "sv": "Lahtis · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.6685,
+              60.9837
+            ],
+            [
+              25.665,
+              60.9867311
+            ],
+            [
+              25.658,
+              60.9867311
+            ],
+            [
+              25.6545,
+              60.9837
+            ],
+            [
+              25.658,
+              60.9806689
+            ],
+            [
+              25.665,
+              60.9806689
+            ],
+            [
+              25.6685,
+              60.9837
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 47,
+        "jj_grn": 58,
+        "jj_dns": 69,
+        "c15_tr": 80,
+        "c15_srv": 91,
+        "c15_rec": 17,
+        "nd_grn": 28,
+        "nd_wtr": 39,
+        "nd_noi": 50,
+        "nd_lit": 61,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:lahti:1",
+      "domain": "livability",
+      "municipality_code": "398",
+      "tier": "core",
+      "names": {
+        "fi": "Lahti · 2",
+        "en": "Lahti · 2",
+        "sv": "Lahtis · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.6835,
+              60.9837
+            ],
+            [
+              25.68,
+              60.9867311
+            ],
+            [
+              25.673,
+              60.9867311
+            ],
+            [
+              25.6695,
+              60.9837
+            ],
+            [
+              25.673,
+              60.9806689
+            ],
+            [
+              25.68,
+              60.9806689
+            ],
+            [
+              25.6835,
+              60.9837
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 66,
+        "jj_grn": 77,
+        "jj_dns": 88,
+        "c15_tr": 99,
+        "c15_srv": 25,
+        "c15_rec": 36,
+        "nd_grn": 47,
+        "nd_wtr": 58,
+        "nd_noi": 69,
+        "nd_lit": 80,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:lahti:2",
+      "domain": "livability",
+      "municipality_code": "398",
+      "tier": "core",
+      "names": {
+        "fi": "Lahti · 3",
+        "en": "Lahti · 3",
+        "sv": "Lahtis · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.6985,
+              60.9837
+            ],
+            [
+              25.695,
+              60.9867311
+            ],
+            [
+              25.688,
+              60.9867311
+            ],
+            [
+              25.6845,
+              60.9837
+            ],
+            [
+              25.688,
+              60.9806689
+            ],
+            [
+              25.695,
+              60.9806689
+            ],
+            [
+              25.6985,
+              60.9837
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 85,
+        "jj_grn": 96,
+        "jj_dns": 22,
+        "c15_tr": 33,
+        "c15_srv": 44,
+        "c15_rec": 55,
+        "nd_grn": 66,
+        "nd_wtr": 77,
+        "nd_noi": 88,
+        "nd_lit": 99,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:pori:0",
+      "domain": "livability",
+      "municipality_code": "609",
+      "tier": "core",
+      "names": {
+        "fi": "Pori · 1",
+        "en": "Pori · 1",
+        "sv": "Björneborg · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.8044,
+              61.4861
+            ],
+            [
+              21.8009,
+              61.4891311
+            ],
+            [
+              21.7939,
+              61.4891311
+            ],
+            [
+              21.7904,
+              61.4861
+            ],
+            [
+              21.7939,
+              61.4830689
+            ],
+            [
+              21.8009,
+              61.4830689
+            ],
+            [
+              21.8044,
+              61.4861
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 64,
+        "jj_grn": 75,
+        "jj_dns": 86,
+        "c15_tr": 97,
+        "c15_srv": 23,
+        "c15_rec": 34,
+        "nd_grn": 45,
+        "nd_wtr": 56,
+        "nd_noi": 67,
+        "nd_lit": 78,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:pori:1",
+      "domain": "livability",
+      "municipality_code": "609",
+      "tier": "core",
+      "names": {
+        "fi": "Pori · 2",
+        "en": "Pori · 2",
+        "sv": "Björneborg · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.8194,
+              61.4861
+            ],
+            [
+              21.8159,
+              61.4891311
+            ],
+            [
+              21.8089,
+              61.4891311
+            ],
+            [
+              21.8054,
+              61.4861
+            ],
+            [
+              21.8089,
+              61.4830689
+            ],
+            [
+              21.8159,
+              61.4830689
+            ],
+            [
+              21.8194,
+              61.4861
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 83,
+        "jj_grn": 94,
+        "jj_dns": 20,
+        "c15_tr": 31,
+        "c15_srv": 42,
+        "c15_rec": 53,
+        "nd_grn": 64,
+        "nd_wtr": 75,
+        "nd_noi": 86,
+        "nd_lit": 97,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:pori:2",
+      "domain": "livability",
+      "municipality_code": "609",
+      "tier": "core",
+      "names": {
+        "fi": "Pori · 3",
+        "en": "Pori · 3",
+        "sv": "Björneborg · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.8344,
+              61.4861
+            ],
+            [
+              21.8309,
+              61.4891311
+            ],
+            [
+              21.8239,
+              61.4891311
+            ],
+            [
+              21.8204,
+              61.4861
+            ],
+            [
+              21.8239,
+              61.4830689
+            ],
+            [
+              21.8309,
+              61.4830689
+            ],
+            [
+              21.8344,
+              61.4861
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 17,
+        "jj_grn": 28,
+        "jj_dns": 39,
+        "c15_tr": 50,
+        "c15_srv": 61,
+        "c15_rec": 72,
+        "nd_grn": 83,
+        "nd_wtr": 94,
+        "nd_noi": 20,
+        "nd_lit": 31,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:joensuu:0",
+      "domain": "livability",
+      "municipality_code": "167",
+      "tier": "core",
+      "names": {
+        "fi": "Joensuu · 1",
+        "en": "Joensuu · 1",
+        "sv": "Joensuu · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              29.7709,
+              62.602
+            ],
+            [
+              29.7674,
+              62.6050311
+            ],
+            [
+              29.7604,
+              62.6050311
+            ],
+            [
+              29.7569,
+              62.602
+            ],
+            [
+              29.7604,
+              62.5989689
+            ],
+            [
+              29.7674,
+              62.5989689
+            ],
+            [
+              29.7709,
+              62.602
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 81,
+        "jj_grn": 92,
+        "jj_dns": 18,
+        "c15_tr": 29,
+        "c15_srv": 40,
+        "c15_rec": 51,
+        "nd_grn": 62,
+        "nd_wtr": 73,
+        "nd_noi": 84,
+        "nd_lit": 95,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:joensuu:1",
+      "domain": "livability",
+      "municipality_code": "167",
+      "tier": "core",
+      "names": {
+        "fi": "Joensuu · 2",
+        "en": "Joensuu · 2",
+        "sv": "Joensuu · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              29.7859,
+              62.602
+            ],
+            [
+              29.7824,
+              62.6050311
+            ],
+            [
+              29.7754,
+              62.6050311
+            ],
+            [
+              29.7719,
+              62.602
+            ],
+            [
+              29.7754,
+              62.5989689
+            ],
+            [
+              29.7824,
+              62.5989689
+            ],
+            [
+              29.7859,
+              62.602
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 15,
+        "jj_grn": 26,
+        "jj_dns": 37,
+        "c15_tr": 48,
+        "c15_srv": 59,
+        "c15_rec": 70,
+        "nd_grn": 81,
+        "nd_wtr": 92,
+        "nd_noi": 18,
+        "nd_lit": 29,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:joensuu:2",
+      "domain": "livability",
+      "municipality_code": "167",
+      "tier": "core",
+      "names": {
+        "fi": "Joensuu · 3",
+        "en": "Joensuu · 3",
+        "sv": "Joensuu · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              29.8009,
+              62.602
+            ],
+            [
+              29.7974,
+              62.6050311
+            ],
+            [
+              29.7904,
+              62.6050311
+            ],
+            [
+              29.7869,
+              62.602
+            ],
+            [
+              29.7904,
+              62.5989689
+            ],
+            [
+              29.7974,
+              62.5989689
+            ],
+            [
+              29.8009,
+              62.602
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 34,
+        "jj_grn": 45,
+        "jj_dns": 56,
+        "c15_tr": 67,
+        "c15_srv": 78,
+        "c15_rec": 89,
+        "nd_grn": 15,
+        "nd_wtr": 26,
+        "nd_noi": 37,
+        "nd_lit": 48,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:kouvola:0",
+      "domain": "livability",
+      "municipality_code": "286",
+      "tier": "core",
+      "names": {
+        "fi": "Kouvola · 1",
+        "en": "Kouvola · 1",
+        "sv": "Kouvola · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.7112,
+              60.8691
+            ],
+            [
+              26.7077,
+              60.8721311
+            ],
+            [
+              26.7007,
+              60.8721311
+            ],
+            [
+              26.6972,
+              60.8691
+            ],
+            [
+              26.7007,
+              60.8660689
+            ],
+            [
+              26.7077,
+              60.8660689
+            ],
+            [
+              26.7112,
+              60.8691
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 98,
+        "jj_grn": 24,
+        "jj_dns": 35,
+        "c15_tr": 46,
+        "c15_srv": 57,
+        "c15_rec": 68,
+        "nd_grn": 79,
+        "nd_wtr": 90,
+        "nd_noi": 16,
+        "nd_lit": 27,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:kouvola:1",
+      "domain": "livability",
+      "municipality_code": "286",
+      "tier": "core",
+      "names": {
+        "fi": "Kouvola · 2",
+        "en": "Kouvola · 2",
+        "sv": "Kouvola · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.7262,
+              60.8691
+            ],
+            [
+              26.7227,
+              60.8721311
+            ],
+            [
+              26.7157,
+              60.8721311
+            ],
+            [
+              26.7122,
+              60.8691
+            ],
+            [
+              26.7157,
+              60.8660689
+            ],
+            [
+              26.7227,
+              60.8660689
+            ],
+            [
+              26.7262,
+              60.8691
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 32,
+        "jj_grn": 43,
+        "jj_dns": 54,
+        "c15_tr": 65,
+        "c15_srv": 76,
+        "c15_rec": 87,
+        "nd_grn": 98,
+        "nd_wtr": 24,
+        "nd_noi": 35,
+        "nd_lit": 46,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:kouvola:2",
+      "domain": "livability",
+      "municipality_code": "286",
+      "tier": "core",
+      "names": {
+        "fi": "Kouvola · 3",
+        "en": "Kouvola · 3",
+        "sv": "Kouvola · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.7412,
+              60.8691
+            ],
+            [
+              26.7377,
+              60.8721311
+            ],
+            [
+              26.7307,
+              60.8721311
+            ],
+            [
+              26.7272,
+              60.8691
+            ],
+            [
+              26.7307,
+              60.8660689
+            ],
+            [
+              26.7377,
+              60.8660689
+            ],
+            [
+              26.7412,
+              60.8691
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 51,
+        "jj_grn": 62,
+        "jj_dns": 73,
+        "c15_tr": 84,
+        "c15_srv": 95,
+        "c15_rec": 21,
+        "nd_grn": 32,
+        "nd_wtr": 43,
+        "nd_noi": 54,
+        "nd_lit": 65,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:lappeenranta:0",
+      "domain": "livability",
+      "municipality_code": "405",
+      "tier": "core",
+      "names": {
+        "fi": "Lappeenranta · 1",
+        "en": "Lappeenranta · 1",
+        "sv": "Villmanstrand · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.1957,
+              61.0597
+            ],
+            [
+              28.1922,
+              61.0627311
+            ],
+            [
+              28.1852,
+              61.0627311
+            ],
+            [
+              28.1817,
+              61.0597
+            ],
+            [
+              28.1852,
+              61.0566689
+            ],
+            [
+              28.1922,
+              61.0566689
+            ],
+            [
+              28.1957,
+              61.0597
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 30,
+        "jj_grn": 41,
+        "jj_dns": 52,
+        "c15_tr": 63,
+        "c15_srv": 74,
+        "c15_rec": 85,
+        "nd_grn": 96,
+        "nd_wtr": 22,
+        "nd_noi": 33,
+        "nd_lit": 44,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:lappeenranta:1",
+      "domain": "livability",
+      "municipality_code": "405",
+      "tier": "core",
+      "names": {
+        "fi": "Lappeenranta · 2",
+        "en": "Lappeenranta · 2",
+        "sv": "Villmanstrand · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.2107,
+              61.0597
+            ],
+            [
+              28.2072,
+              61.0627311
+            ],
+            [
+              28.2002,
+              61.0627311
+            ],
+            [
+              28.1967,
+              61.0597
+            ],
+            [
+              28.2002,
+              61.0566689
+            ],
+            [
+              28.2072,
+              61.0566689
+            ],
+            [
+              28.2107,
+              61.0597
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 49,
+        "jj_grn": 60,
+        "jj_dns": 71,
+        "c15_tr": 82,
+        "c15_srv": 93,
+        "c15_rec": 19,
+        "nd_grn": 30,
+        "nd_wtr": 41,
+        "nd_noi": 52,
+        "nd_lit": 63,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:lappeenranta:2",
+      "domain": "livability",
+      "municipality_code": "405",
+      "tier": "core",
+      "names": {
+        "fi": "Lappeenranta · 3",
+        "en": "Lappeenranta · 3",
+        "sv": "Villmanstrand · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.2257,
+              61.0597
+            ],
+            [
+              28.2222,
+              61.0627311
+            ],
+            [
+              28.2152,
+              61.0627311
+            ],
+            [
+              28.2117,
+              61.0597
+            ],
+            [
+              28.2152,
+              61.0566689
+            ],
+            [
+              28.2222,
+              61.0566689
+            ],
+            [
+              28.2257,
+              61.0597
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 68,
+        "jj_grn": 79,
+        "jj_dns": 90,
+        "c15_tr": 16,
+        "c15_srv": 27,
+        "c15_rec": 38,
+        "nd_grn": 49,
+        "nd_wtr": 60,
+        "nd_noi": 71,
+        "nd_lit": 82,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:vaasa:0",
+      "domain": "livability",
+      "municipality_code": "905",
+      "tier": "core",
+      "names": {
+        "fi": "Vaasa · 1",
+        "en": "Vaasa · 1",
+        "sv": "Vasa · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.6228,
+              63.0961
+            ],
+            [
+              21.6193,
+              63.0991311
+            ],
+            [
+              21.6123,
+              63.0991311
+            ],
+            [
+              21.6088,
+              63.0961
+            ],
+            [
+              21.6123,
+              63.0930689
+            ],
+            [
+              21.6193,
+              63.0930689
+            ],
+            [
+              21.6228,
+              63.0961
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 47,
+        "jj_grn": 58,
+        "jj_dns": 69,
+        "c15_tr": 80,
+        "c15_srv": 91,
+        "c15_rec": 17,
+        "nd_grn": 28,
+        "nd_wtr": 39,
+        "nd_noi": 50,
+        "nd_lit": 61,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:vaasa:1",
+      "domain": "livability",
+      "municipality_code": "905",
+      "tier": "core",
+      "names": {
+        "fi": "Vaasa · 2",
+        "en": "Vaasa · 2",
+        "sv": "Vasa · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.6378,
+              63.0961
+            ],
+            [
+              21.6343,
+              63.0991311
+            ],
+            [
+              21.6273,
+              63.0991311
+            ],
+            [
+              21.6238,
+              63.0961
+            ],
+            [
+              21.6273,
+              63.0930689
+            ],
+            [
+              21.6343,
+              63.0930689
+            ],
+            [
+              21.6378,
+              63.0961
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 66,
+        "jj_grn": 77,
+        "jj_dns": 88,
+        "c15_tr": 99,
+        "c15_srv": 25,
+        "c15_rec": 36,
+        "nd_grn": 47,
+        "nd_wtr": 58,
+        "nd_noi": 69,
+        "nd_lit": 80,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:vaasa:2",
+      "domain": "livability",
+      "municipality_code": "905",
+      "tier": "core",
+      "names": {
+        "fi": "Vaasa · 3",
+        "en": "Vaasa · 3",
+        "sv": "Vasa · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.6528,
+              63.0961
+            ],
+            [
+              21.6493,
+              63.0991311
+            ],
+            [
+              21.6423,
+              63.0991311
+            ],
+            [
+              21.6388,
+              63.0961
+            ],
+            [
+              21.6423,
+              63.0930689
+            ],
+            [
+              21.6493,
+              63.0930689
+            ],
+            [
+              21.6528,
+              63.0961
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 85,
+        "jj_grn": 96,
+        "jj_dns": 22,
+        "c15_tr": 33,
+        "c15_srv": 44,
+        "c15_rec": 55,
+        "nd_grn": 66,
+        "nd_wtr": 77,
+        "nd_noi": 88,
+        "nd_lit": 99,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:hameenlinna:0",
+      "domain": "livability",
+      "municipality_code": "109",
+      "tier": "core",
+      "names": {
+        "fi": "Hämeenlinna · 1",
+        "en": "Hämeenlinna · 1",
+        "sv": "Tavastehus · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.4713,
+              60.9969
+            ],
+            [
+              24.4678,
+              60.9999311
+            ],
+            [
+              24.4608,
+              60.9999311
+            ],
+            [
+              24.4573,
+              60.9969
+            ],
+            [
+              24.4608,
+              60.9938689
+            ],
+            [
+              24.4678,
+              60.9938689
+            ],
+            [
+              24.4713,
+              60.9969
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 64,
+        "jj_grn": 75,
+        "jj_dns": 86,
+        "c15_tr": 97,
+        "c15_srv": 23,
+        "c15_rec": 34,
+        "nd_grn": 45,
+        "nd_wtr": 56,
+        "nd_noi": 67,
+        "nd_lit": 78,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:hameenlinna:1",
+      "domain": "livability",
+      "municipality_code": "109",
+      "tier": "core",
+      "names": {
+        "fi": "Hämeenlinna · 2",
+        "en": "Hämeenlinna · 2",
+        "sv": "Tavastehus · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.4863,
+              60.9969
+            ],
+            [
+              24.4828,
+              60.9999311
+            ],
+            [
+              24.4758,
+              60.9999311
+            ],
+            [
+              24.4723,
+              60.9969
+            ],
+            [
+              24.4758,
+              60.9938689
+            ],
+            [
+              24.4828,
+              60.9938689
+            ],
+            [
+              24.4863,
+              60.9969
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 83,
+        "jj_grn": 94,
+        "jj_dns": 20,
+        "c15_tr": 31,
+        "c15_srv": 42,
+        "c15_rec": 53,
+        "nd_grn": 64,
+        "nd_wtr": 75,
+        "nd_noi": 86,
+        "nd_lit": 97,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:hameenlinna:2",
+      "domain": "livability",
+      "municipality_code": "109",
+      "tier": "core",
+      "names": {
+        "fi": "Hämeenlinna · 3",
+        "en": "Hämeenlinna · 3",
+        "sv": "Tavastehus · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.5013,
+              60.9969
+            ],
+            [
+              24.4978,
+              60.9999311
+            ],
+            [
+              24.4908,
+              60.9999311
+            ],
+            [
+              24.4873,
+              60.9969
+            ],
+            [
+              24.4908,
+              60.9938689
+            ],
+            [
+              24.4978,
+              60.9938689
+            ],
+            [
+              24.5013,
+              60.9969
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 17,
+        "jj_grn": 28,
+        "jj_dns": 39,
+        "c15_tr": 50,
+        "c15_srv": 61,
+        "c15_rec": 72,
+        "nd_grn": 83,
+        "nd_wtr": 94,
+        "nd_noi": 20,
+        "nd_lit": 31,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:seinajoki:0",
+      "domain": "livability",
+      "municipality_code": "743",
+      "tier": "core",
+      "names": {
+        "fi": "Seinäjoki · 1",
+        "en": "Seinäjoki · 1",
+        "sv": "Seinäjoki · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.8473,
+              62.7913
+            ],
+            [
+              22.8438,
+              62.7943311
+            ],
+            [
+              22.8368,
+              62.7943311
+            ],
+            [
+              22.8333,
+              62.7913
+            ],
+            [
+              22.8368,
+              62.7882689
+            ],
+            [
+              22.8438,
+              62.7882689
+            ],
+            [
+              22.8473,
+              62.7913
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 81,
+        "jj_grn": 92,
+        "jj_dns": 18,
+        "c15_tr": 29,
+        "c15_srv": 40,
+        "c15_rec": 51,
+        "nd_grn": 62,
+        "nd_wtr": 73,
+        "nd_noi": 84,
+        "nd_lit": 95,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:seinajoki:1",
+      "domain": "livability",
+      "municipality_code": "743",
+      "tier": "core",
+      "names": {
+        "fi": "Seinäjoki · 2",
+        "en": "Seinäjoki · 2",
+        "sv": "Seinäjoki · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.8623,
+              62.7913
+            ],
+            [
+              22.8588,
+              62.7943311
+            ],
+            [
+              22.8518,
+              62.7943311
+            ],
+            [
+              22.8483,
+              62.7913
+            ],
+            [
+              22.8518,
+              62.7882689
+            ],
+            [
+              22.8588,
+              62.7882689
+            ],
+            [
+              22.8623,
+              62.7913
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 15,
+        "jj_grn": 26,
+        "jj_dns": 37,
+        "c15_tr": 48,
+        "c15_srv": 59,
+        "c15_rec": 70,
+        "nd_grn": 81,
+        "nd_wtr": 92,
+        "nd_noi": 18,
+        "nd_lit": 29,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:seinajoki:2",
+      "domain": "livability",
+      "municipality_code": "743",
+      "tier": "core",
+      "names": {
+        "fi": "Seinäjoki · 3",
+        "en": "Seinäjoki · 3",
+        "sv": "Seinäjoki · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.8773,
+              62.7913
+            ],
+            [
+              22.8738,
+              62.7943311
+            ],
+            [
+              22.8668,
+              62.7943311
+            ],
+            [
+              22.8633,
+              62.7913
+            ],
+            [
+              22.8668,
+              62.7882689
+            ],
+            [
+              22.8738,
+              62.7882689
+            ],
+            [
+              22.8773,
+              62.7913
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 34,
+        "jj_grn": 45,
+        "jj_dns": 56,
+        "c15_tr": 67,
+        "c15_srv": 78,
+        "c15_rec": 89,
+        "nd_grn": 15,
+        "nd_wtr": 26,
+        "nd_noi": 37,
+        "nd_lit": 48,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:rovaniemi:0",
+      "domain": "livability",
+      "municipality_code": "698",
+      "tier": "core",
+      "names": {
+        "fi": "Rovaniemi · 1",
+        "en": "Rovaniemi · 1",
+        "sv": "Rovaniemi · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7364,
+              66.5049
+            ],
+            [
+              25.7329,
+              66.5079311
+            ],
+            [
+              25.7259,
+              66.5079311
+            ],
+            [
+              25.7224,
+              66.5049
+            ],
+            [
+              25.7259,
+              66.5018689
+            ],
+            [
+              25.7329,
+              66.5018689
+            ],
+            [
+              25.7364,
+              66.5049
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 98,
+        "jj_grn": 24,
+        "jj_dns": 35,
+        "c15_tr": 46,
+        "c15_srv": 57,
+        "c15_rec": 68,
+        "nd_grn": 79,
+        "nd_wtr": 90,
+        "nd_noi": 16,
+        "nd_lit": 27,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:rovaniemi:1",
+      "domain": "livability",
+      "municipality_code": "698",
+      "tier": "core",
+      "names": {
+        "fi": "Rovaniemi · 2",
+        "en": "Rovaniemi · 2",
+        "sv": "Rovaniemi · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7514,
+              66.5049
+            ],
+            [
+              25.7479,
+              66.5079311
+            ],
+            [
+              25.7409,
+              66.5079311
+            ],
+            [
+              25.7374,
+              66.5049
+            ],
+            [
+              25.7409,
+              66.5018689
+            ],
+            [
+              25.7479,
+              66.5018689
+            ],
+            [
+              25.7514,
+              66.5049
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 32,
+        "jj_grn": 43,
+        "jj_dns": 54,
+        "c15_tr": 65,
+        "c15_srv": 76,
+        "c15_rec": 87,
+        "nd_grn": 98,
+        "nd_wtr": 24,
+        "nd_noi": 35,
+        "nd_lit": 46,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:rovaniemi:2",
+      "domain": "livability",
+      "municipality_code": "698",
+      "tier": "core",
+      "names": {
+        "fi": "Rovaniemi · 3",
+        "en": "Rovaniemi · 3",
+        "sv": "Rovaniemi · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7664,
+              66.5049
+            ],
+            [
+              25.7629,
+              66.5079311
+            ],
+            [
+              25.7559,
+              66.5079311
+            ],
+            [
+              25.7524,
+              66.5049
+            ],
+            [
+              25.7559,
+              66.5018689
+            ],
+            [
+              25.7629,
+              66.5018689
+            ],
+            [
+              25.7664,
+              66.5049
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 51,
+        "jj_grn": 62,
+        "jj_dns": 73,
+        "c15_tr": 84,
+        "c15_srv": 95,
+        "c15_rec": 21,
+        "nd_grn": 32,
+        "nd_wtr": 43,
+        "nd_noi": 54,
+        "nd_lit": 65,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:porvoo:0",
+      "domain": "livability",
+      "municipality_code": "638",
+      "tier": "core",
+      "names": {
+        "fi": "Porvoo · 1",
+        "en": "Porvoo · 1",
+        "sv": "Borgå · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.6705,
+              60.3938
+            ],
+            [
+              25.667,
+              60.3968311
+            ],
+            [
+              25.66,
+              60.3968311
+            ],
+            [
+              25.6565,
+              60.3938
+            ],
+            [
+              25.66,
+              60.3907689
+            ],
+            [
+              25.667,
+              60.3907689
+            ],
+            [
+              25.6705,
+              60.3938
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 30,
+        "jj_grn": 41,
+        "jj_dns": 52,
+        "c15_tr": 63,
+        "c15_srv": 74,
+        "c15_rec": 85,
+        "nd_grn": 96,
+        "nd_wtr": 22,
+        "nd_noi": 33,
+        "nd_lit": 44,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:porvoo:1",
+      "domain": "livability",
+      "municipality_code": "638",
+      "tier": "core",
+      "names": {
+        "fi": "Porvoo · 2",
+        "en": "Porvoo · 2",
+        "sv": "Borgå · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.6855,
+              60.3938
+            ],
+            [
+              25.682,
+              60.3968311
+            ],
+            [
+              25.675,
+              60.3968311
+            ],
+            [
+              25.6715,
+              60.3938
+            ],
+            [
+              25.675,
+              60.3907689
+            ],
+            [
+              25.682,
+              60.3907689
+            ],
+            [
+              25.6855,
+              60.3938
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 49,
+        "jj_grn": 60,
+        "jj_dns": 71,
+        "c15_tr": 82,
+        "c15_srv": 93,
+        "c15_rec": 19,
+        "nd_grn": 30,
+        "nd_wtr": 41,
+        "nd_noi": 52,
+        "nd_lit": 63,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:porvoo:2",
+      "domain": "livability",
+      "municipality_code": "638",
+      "tier": "core",
+      "names": {
+        "fi": "Porvoo · 3",
+        "en": "Porvoo · 3",
+        "sv": "Borgå · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.7005,
+              60.3938
+            ],
+            [
+              25.697,
+              60.3968311
+            ],
+            [
+              25.69,
+              60.3968311
+            ],
+            [
+              25.6865,
+              60.3938
+            ],
+            [
+              25.69,
+              60.3907689
+            ],
+            [
+              25.697,
+              60.3907689
+            ],
+            [
+              25.7005,
+              60.3938
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 68,
+        "jj_grn": 79,
+        "jj_dns": 90,
+        "c15_tr": 16,
+        "c15_srv": 27,
+        "c15_rec": 38,
+        "nd_grn": 49,
+        "nd_wtr": 60,
+        "nd_noi": 71,
+        "nd_lit": 82,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:mikkeli:0",
+      "domain": "livability",
+      "municipality_code": "491",
+      "tier": "core",
+      "names": {
+        "fi": "Mikkeli · 1",
+        "en": "Mikkeli · 1",
+        "sv": "S:t Michel · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.2809,
+              61.6885
+            ],
+            [
+              27.2774,
+              61.6915311
+            ],
+            [
+              27.2704,
+              61.6915311
+            ],
+            [
+              27.2669,
+              61.6885
+            ],
+            [
+              27.2704,
+              61.6854689
+            ],
+            [
+              27.2774,
+              61.6854689
+            ],
+            [
+              27.2809,
+              61.6885
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 47,
+        "jj_grn": 58,
+        "jj_dns": 69,
+        "c15_tr": 80,
+        "c15_srv": 91,
+        "c15_rec": 17,
+        "nd_grn": 28,
+        "nd_wtr": 39,
+        "nd_noi": 50,
+        "nd_lit": 61,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:mikkeli:1",
+      "domain": "livability",
+      "municipality_code": "491",
+      "tier": "core",
+      "names": {
+        "fi": "Mikkeli · 2",
+        "en": "Mikkeli · 2",
+        "sv": "S:t Michel · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.2959,
+              61.6885
+            ],
+            [
+              27.2924,
+              61.6915311
+            ],
+            [
+              27.2854,
+              61.6915311
+            ],
+            [
+              27.2819,
+              61.6885
+            ],
+            [
+              27.2854,
+              61.6854689
+            ],
+            [
+              27.2924,
+              61.6854689
+            ],
+            [
+              27.2959,
+              61.6885
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 66,
+        "jj_grn": 77,
+        "jj_dns": 88,
+        "c15_tr": 99,
+        "c15_srv": 25,
+        "c15_rec": 36,
+        "nd_grn": 47,
+        "nd_wtr": 58,
+        "nd_noi": 69,
+        "nd_lit": 80,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:mikkeli:2",
+      "domain": "livability",
+      "municipality_code": "491",
+      "tier": "core",
+      "names": {
+        "fi": "Mikkeli · 3",
+        "en": "Mikkeli · 3",
+        "sv": "S:t Michel · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.3109,
+              61.6885
+            ],
+            [
+              27.3074,
+              61.6915311
+            ],
+            [
+              27.3004,
+              61.6915311
+            ],
+            [
+              27.2969,
+              61.6885
+            ],
+            [
+              27.3004,
+              61.6854689
+            ],
+            [
+              27.3074,
+              61.6854689
+            ],
+            [
+              27.3109,
+              61.6885
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 85,
+        "jj_grn": 96,
+        "jj_dns": 22,
+        "c15_tr": 33,
+        "c15_srv": 44,
+        "c15_rec": 55,
+        "nd_grn": 66,
+        "nd_wtr": 77,
+        "nd_noi": 88,
+        "nd_lit": 99,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:salo:0",
+      "domain": "livability",
+      "municipality_code": "734",
+      "tier": "core",
+      "names": {
+        "fi": "Salo · 1",
+        "en": "Salo · 1",
+        "sv": "Salo · 1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.1326,
+              60.3846
+            ],
+            [
+              23.1291,
+              60.3876311
+            ],
+            [
+              23.1221,
+              60.3876311
+            ],
+            [
+              23.1186,
+              60.3846
+            ],
+            [
+              23.1221,
+              60.3815689
+            ],
+            [
+              23.1291,
+              60.3815689
+            ],
+            [
+              23.1326,
+              60.3846
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 64,
+        "jj_grn": 75,
+        "jj_dns": 86,
+        "c15_tr": 97,
+        "c15_srv": 23,
+        "c15_rec": 34,
+        "nd_grn": 45,
+        "nd_wtr": 56,
+        "nd_noi": 67,
+        "nd_lit": 78,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:salo:1",
+      "domain": "livability",
+      "municipality_code": "734",
+      "tier": "core",
+      "names": {
+        "fi": "Salo · 2",
+        "en": "Salo · 2",
+        "sv": "Salo · 2"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.1476,
+              60.3846
+            ],
+            [
+              23.1441,
+              60.3876311
+            ],
+            [
+              23.1371,
+              60.3876311
+            ],
+            [
+              23.1336,
+              60.3846
+            ],
+            [
+              23.1371,
+              60.3815689
+            ],
+            [
+              23.1441,
+              60.3815689
+            ],
+            [
+              23.1476,
+              60.3846
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 83,
+        "jj_grn": 94,
+        "jj_dns": 20,
+        "c15_tr": 31,
+        "c15_srv": 42,
+        "c15_rec": 53,
+        "nd_grn": 64,
+        "nd_wtr": 75,
+        "nd_noi": 86,
+        "nd_lit": 97,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    },
+    {
+      "id": "fixture-hex:salo:2",
+      "domain": "livability",
+      "municipality_code": "734",
+      "tier": "core",
+      "names": {
+        "fi": "Salo · 3",
+        "en": "Salo · 3",
+        "sv": "Salo · 3"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.1626,
+              60.3846
+            ],
+            [
+              23.1591,
+              60.3876311
+            ],
+            [
+              23.1521,
+              60.3876311
+            ],
+            [
+              23.1486,
+              60.3846
+            ],
+            [
+              23.1521,
+              60.3815689
+            ],
+            [
+              23.1591,
+              60.3815689
+            ],
+            [
+              23.1626,
+              60.3846
+            ]
+          ]
+        ]
+      },
+      "metrics": {
+        "jj_mix": 17,
+        "jj_grn": 28,
+        "jj_dns": 39,
+        "c15_tr": 50,
+        "c15_srv": 61,
+        "c15_rec": 72,
+        "nd_grn": 83,
+        "nd_wtr": 94,
+        "nd_noi": 20,
+        "nd_lit": 31,
+        "vis_fr": null,
+        "vis_gv": null,
+        "vis_cd": null,
+        "ntl_un": null,
+        "ntl_wm": null,
+        "ntl_sf": null,
+        "ntl_ds": null
+      },
+      "confidence": {
+        "image_count": 0,
+        "season": null
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic demonstration only: all new Atlas and Livability values and polygons are fictional; they must not guide property or safety decisions.",
+    "Postal identifiers and city names locate UI examples; polygons are schematic and are not official postal boundaries. Hex-like shapes are not H3 cells.",
+    "National Paavo/StatFin ETL, population-clipped H3 grids, PMTiles, satellite scenes and street imagery have not been ingested by this fixture command.",
+    "Core cities have null street-vision and nighttime metrics. No photographs were evaluated; confidence.image_count is zero even where fixture scores exist.",
+    "Demo years are synthetic, and source links identify intended open-data context rather than provenance for these fabricated values."
+  ]
+}

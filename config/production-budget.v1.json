@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "policy_status": "User-directed constraints; future imagery acquisition and deployment accounting are not implemented by this configuration",
+  "bytes_unit": "decimal bytes",
+  "storage": {
+    "active_map_data_max_bytes": 4000000000,
+    "retained_map_data_max_bytes": 5000000000,
+    "cloudflare_account_target_max_bytes": 8000000000,
+    "r2_standard_free_tier_bytes": 10000000000,
+    "other_account_storage_status": "Unmeasured; include public site objects, private canonical data, other buckets, staging and retained editions",
+    "online_retention": "Keep the active release and a bounded previous release only while their union fits; keep long-term archives outside hosted R2",
+    "exclude_from_hosting": ["street photo binaries and thumbnails", "raw satellite imagery", "source caches and spatial indexes", "tile build spools", "npm tarballs and development preview copies", "unreferenced and failed development releases"]
+  },
+  "street_image_analysis": {
+    "initial_scope": "Existing six enriched cities; no enlargement of the city cohort implied",
+    "target_photos_per_100m": 4,
+    "target_photos_per_km": 40,
+    "sampling_unit": "100 m sections of de-duplicated analysis road/footway corridors, sampled before H3 aggregation",
+    "selection": ["Prefer distinct capture locations spread along the section, approximately 25 m apart", "Choose eligible pedestrian-relevant, geolocated, sharp and unobstructed images with useful heading", "Prefer recent leaf-on imagery; retain capture dates and seasonal fallback flags", "De-duplicate image IDs and avoid treating multiple crops/views from one panorama as independent locations"],
+    "insufficient_coverage": "Use available eligible images only; retain actual counts, covered length and confidence, leave unavailable values null, never duplicate or invent photos to fill the target",
+    "binary_retention": "Transient processing only; no permanent photo archive or deployed thumbnails",
+    "persist": ["source image IDs and source links", "attribution and capture metadata", "analysis/model/prompt versions", "derived observations", "sample counts, covered road length and confidence"]
+  },
+  "cloudflare_reference": {
+    "checked_on": "2026-11-21",
+    "r2_pricing": "https://developers.cloudflare.com/r2/pricing/",
+    "r2_public_buckets": "https://developers.cloudflare.com/r2/buckets/public-buckets/",
+    "pages_limits": "https://developers.cloudflare.com/pages/platform/limits/",
+    "workers_limits": "https://developers.cloudflare.com/workers/platform/limits/",
+    "r2_standard_monthly_class_a_free": 1000000,
+    "r2_standard_monthly_class_b_free": 10000000,
+    "pages_free_max_files": 20000,
+    "pages_max_file_bytes": 26214400,
+    "note": "Provider allowances can change and are shared with other usage. Local storage compliance does not establish live-account or request-quota compliance."
+  }
+}

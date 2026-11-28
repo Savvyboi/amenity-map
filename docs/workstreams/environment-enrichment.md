@@ -1,0 +1,49 @@
+# Environmental H3 and Atlas spatial enrichment
+
+**Atlas companion completed:** `atlas-spatial-enrichment-e492beda92ea11115c78` contains exact compatible postal housing, LIPAS inventory, Ryhti plan and EU Lnight joins. It has 3,018 postal identities, three serving objects, **6,458,064 decoded / 578,252 Brotli bytes**. See [the source/coverage and native-geography limits](atlas-extended.md#current-compatible-spatial-sidecar--24-november-2026). Its independent offline validator passed alongside this H3 supplement. Current 104-field workspace and native unsupported price/rent observations remain intact.
+
+Local review increment verified on 24 November 2026. The 0.7.0 Livability core, the CORINE/Lden sidecar, the 104-field Atlas workspace and the existing pointers are the input editions.
+
+## Six-city Livability measurements
+
+The immutable development manifest is `public/data/environment-enrichment/releases/environment-enrichment-6d86410c2d37a9f09136/manifest.json`. Its SHA-256 is `aede9a4f2250703595aa2c1c29a7e24842bcce9886b2a5e070e2321e9c9bcdbf` and its size is **226,010 bytes**. The validator compares the exact ID and resolution of every row to core `core-55c06ba75ee58025e355`. The supplement has **49,850 fragments in 16 shards**, **36,692,188 identity bytes** including manifest, and **682,556 bytes** with the production Brotli quality-5 encoder applied separately to each of the 17 objects. The largest decoded shard is **4,359,654 bytes**. These standalone figures precede vector/delivery integration.
+
+| City | Exact H3 rows | Summer NDVI mean | EU Lnight contour overlap | EU Lnight point band | Nature tower walk | Public beach walk |
+|---|---:|---:|---:|---:|---:|---:|
+| Helsinki | 4,177 | 4,172 | 2,169 | 820 | 242 | 300 |
+| Espoo | 5,315 | 5,305 | 1,992 | 649 | 155 | 172 |
+| Tampere | 9,329 | 9,311 | 1,709 | 714 | 83 | 513 |
+| Vantaa | 3,606 | 3,597 | 2,049 | 994 | 0 | 190 |
+| Oulu | 22,715 | 22,654 | 1,707 | 751 | 136 | 120 |
+| Turku | 4,708 | 4,704 | 1,398 | 488 | 43 | 102 |
+| **Total** | **49,850** | **49,743** | **11,024** | **4,416** | **659** | **1,397** |
+
+Each table column counts non-null observations. Vantaa had two connected nature-tower destinations in the retained halo and zero origins able to reach them within the directed 15-minute rule. A null route row carries `no_origin` or `no_connected_destination_within_15min`.
+
+- **Summer vegetation.** Syke/FMI delivered 148 native EPSG:3067 GeoTIFF tiles, covering 37 unique 20 km squares at four 2026 summer mosaic dates, 15 and 31 July and 15 and 31 August. The source chooses the maximum NDVI observation inside each half-month window. Decode byte values as DN/100 − 1 with explicit no-data 0. Each pixel needs at least three of the four mosaics. A published mean needs at least 80% valid native pixel centres within its H3 fragment. Publish the valid and total pixel counts alongside the coverage percentage. The observed reflectance index includes water pixels inside retained footprints and has no tree-canopy, street greenery or built-up interpretation. Original data from ESA Copernicus Sentinel Program, processing by Syke and FMI. CC BY 4.0. [S2ind source and scaling](https://ckanfeo.ymparisto.fi/fi/dataset/sentinel-2-image-index-mosaics-s2ind-sentinel-2-kuvamosaiikit-s2ind)
+- **EU night noise.** Read five modelled 2022 contours for urban streets, urban rail, airports, major roads and major rail. A positive overlap describes the union of source contours at Lnight ≥50 dB. Keep the highest published band lower bound at the fragment representative point and retain contributing source groups. Outside a contour the result is null with no verified below-threshold estimate. The shapefile reader flagged two rings in source shapes as orphaned by its orientation/containment rule and treated them as exterior rings. This is an input-geometry QA caveat, and no resident exposure or legal sound-limit claim is derived. CC BY 4.0. [Syke environmental noise maps](https://www.syke.fi/en/environmental-data/downloadable-spatial-datasets#environmental-noise-maps)
+- **Helsinki day and national-method night noise.** The City of Helsinki WFS provided **10,081** modelled LAeq,7–22 combined transport contours at ≥55 dB and **9,099** LAeq,22–7 contours at ≥50 dB. City data model these at 2 m with the Nordic method. Day overlap is observed on **2,261** fragments and the point band on **866**. National-method night overlap is observed on **2,156** fragments and the point band on **685**. Other municipalities are null for these Helsinki-specific fields. Lden and EU Lnight remain separate source metrics. CC BY 4.0. [Helsinki noise study and WFS layers](https://avoindata.suomi.fi/data/fi/dataset/helsingin-kaupungin-meluselvitys-2017)
+- **Walking estimates.** Rebuild the retained directed OSM graph with its 2.5 km halo. Reuse each exact core origin node after checking projected coordinates. Public-sector ownership and active status select LIPAS types 204 (nature observation tower) and 3220 (public bathing beach). Each selected point can use an inferred land-checked connector up to 80 m. Use a 15-minute cutoff; the numbers reflect the available LIPAS inventory and network, not wider public nature, protected lands, forest blocks, shoreline or field-surveyed entrances. Beach opening, permitted access season, and bathing safety require separate data. Neighboring destinations are included only when present among the 20 retained city extracts. LIPAS CC BY 4.0; OSM ODbL 1.0. [University of Jyväskylä LIPAS open data](https://www.jyu.fi/fi/liikunta/yhteistyo/lipas-liikunnan-paikkatietojarjestelma/avoimet-rajapinnat-ja-ladattavat-lipas-aineistot), [OpenStreetMap copyright](https://www.openstreetmap.org/copyright)
+
+## Source and release checks
+
+Run from the repository root with the existing geospatial environment.
+
+```powershell
+.venv/Scripts/python.exe -m pipeline.environment_enrichment.sources noise
+.venv/Scripts/python.exe -m pipeline.environment_enrichment.sources vegetation
+.venv/Scripts/python.exe -m pipeline.environment_enrichment.sources atlas
+.venv/Scripts/python.exe -m pipeline.environment_enrichment build
+.venv/Scripts/python.exe -m pipeline.environment_enrichment validate --manifest public/data/environment-enrichment/releases/environment-enrichment-6d86410c2d37a9f09136/manifest.json
+.venv/Scripts/python.exe -m pipeline.environment_enrichment.atlas build
+.venv/Scripts/python.exe -m unittest discover -s tests -p test_environment_enrichment.py -v
+```
+
+Only the acquisitions use public HTTP GET. Re-run them with `--offline` to check the retained files with the source IDs, pagination totals, WFS CRS and GeoTIFF grid. Independent validation checks source pins, exact core H3 alignment, field bounds, masks/denominators, scope and missingness. The six focused tests pass, including contour union, positive-area and boundary semantics, NDVI no-data and negative values, postal equality, and unique service-site counting. The new retained responses amount to **787,493,059 source payload bytes**, including **620,904,387** for the vegetation snapshot, **45,576,778** for the Helsinki noise snapshot and **121,011,894** for Atlas spatial joins. The already-retained Syke noise source occupies **213,251,659 bytes** and is shared. Caches, rasters, raw planning documents and source archives stay local.
+
+## Remaining source and field gates
+
+- **National road/rail day and night increment completed.** The separate [noise-enrichment supplement](noise-enrichment.md) now pins and validates the official 2022 LAeq,7–22 and LAeq,22–7 contours on all 383,020 H3 identities, with separate road/rail fields, source repairs, top-censoring and outside-contour nulls. Railway observations occur in nine cities; acquisition bounds do not imply complete model coverage. It is integrated in the final [514.9 MB review](data-followons-2026-11-24.md). Broader ambient-noise coverage and field/model acceptance remain open.
+- **Fine nighttime illumination in all six cities.** The 10 m panchromatic / 40 m RGB SDGSAT-1 scene portal requires sign-in and authorized scene downloads. The verified open JRC MAXIFICO example covers Northern Italy. EOG VIIRS has 15 arc-second pixels and the direct annual download redirects to login. Its data would describe coarser regional radiance and does not establish the requested snow-free autumn pedestrian-scale colour, uniformity, evening safety or efficiency. All `ntl_*` fields remain null. A supplied permitted Finnish scene archive or an approved accessible source with its snow/cloud, radiometric and geography metadata can advance the implementation. [CBAS data query](https://www.sdgsat.ac.cn/dataQuery), [JRC experiment](https://human-settlement.emergency.copernicus.eu/GHS_SDGSAT.php), [EOG VIIRS product scope](https://eogdata.mines.edu/products/vnl/)
+- **Vegetation and access.** Extend numeric vegetation beyond these six cities after confirming source quality and seasonal coverage. Built-up index and land-only or canopy statistics remain separate source/method gates. Verify examples of each routing status in the field and add mapped public entrances and accepted access rules for continuous forest blocks and additional shores. The current tower/beach endpoints are narrow pilot evidence.
+- **Atlas environmental evidence.** FMI/HSY air-quality records describe stations and model products, with source-dependent footprints. An address or postal exposure variable needs a validated coverage/allocation method. Radon, national canopy and population-weighted exposure remain separate gates. [FMI air quality](https://en.ilmatieteenlaitos.fi/air-quality), [HSY observation and service description](https://www.hsy.fi/en/air-quality-and-climate/air-quality-in-the-helsinki-metropolitan-area/where-can-you-find-air-quality-information/)

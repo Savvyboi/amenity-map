@@ -1,0 +1,155 @@
+[
+  {
+    "id": "fixture:market",
+    "names": {
+      "en": "Test Market",
+      "fi": "Testi: Market",
+      "sv": "Test: Market"
+    },
+    "coordinates": [
+      22.23125,
+      60.4356125
+    ],
+    "municipality_code": "fixture-west",
+    "category": "groceries",
+    "source_id": "market",
+    "public_access": "yes",
+    "operational_status": "synthetic"
+  },
+  {
+    "id": "fixture:food-shop",
+    "names": {
+      "en": "Test Food shop",
+      "fi": "Testi: Food shop",
+      "sv": "Test: Food shop"
+    },
+    "coordinates": [
+      22.22675,
+      60.4378575
+    ],
+    "municipality_code": "fixture-west",
+    "category": "groceries",
+    "source_id": "food-shop",
+    "public_access": "yes",
+    "operational_status": "synthetic"
+  },
+  {
+    "id": "fixture:parcel",
+    "names": {
+      "en": "Test Parcel counter",
+      "fi": "Testi: Parcel counter",
+      "sv": "Test: Parcel counter"
+    },
+    "coordinates": [
+      22.23125,
+      60.4356125
+    ],
+    "municipality_code": "fixture-west",
+    "category": "errands",
+    "source_id": "parcel",
+    "public_access": "yes",
+    "operational_status": "synthetic"
+  },
+  {
+    "id": "fixture:pharmacy",
+    "names": {
+      "en": "Test Pharmacy",
+      "fi": "Testi: Pharmacy",
+      "sv": "Test: Pharmacy"
+    },
+    "coordinates": [
+      22.23125,
+      60.4378575
+    ],
+    "municipality_code": "fixture-west",
+    "category": "health",
+    "source_id": "pharmacy",
+    "public_access": "yes",
+    "operational_status": "synthetic"
+  },
+  {
+    "id": "fixture:library",
+    "names": {
+      "en": "Test Public library",
+      "fi": "Testi: Public library",
+      "sv": "Test: Public library"
+    },
+    "coordinates": [
+      22.23575,
+      60.4356125
+    ],
+    "municipality_code": "fixture-west",
+    "category": "community",
+    "source_id": "library",
+    "public_access": "yes",
+    "operational_status": "synthetic"
+  },
+  {
+    "id": "fixture:cafe",
+    "names": {
+      "en": "Test Café",
+      "fi": "Testi: Café",
+      "sv": "Test: Café"
+    },
+    "coordinates": [
+      22.23125,
+      60.4333675
+    ],
+    "municipality_code": "fixture-west",
+    "category": "food_drink",
+    "source_id": "cafe",
+    "public_access": "yes",
+    "operational_status": "synthetic"
+  },
+  {
+    "id": "fixture:restaurant",
+    "names": {
+      "en": "Test Restaurant",
+      "fi": "Testi: Restaurant",
+      "sv": "Test: Restaurant"
+    },
+    "coordinates": [
+      22.22675,
+      60.4356125
+    ],
+    "municipality_code": "fixture-west",
+    "category": "food_drink",
+    "source_id": "restaurant",
+    "public_access": "yes",
+    "operational_status": "synthetic"
+  },
+  {
+    "id": "fixture:park",
+    "names": {
+      "en": "Test Park entrance",
+      "fi": "Testi: Park entrance",
+      "sv": "Test: Park entrance"
+    },
+    "coordinates": [
+      22.23575,
+      60.4378575
+    ],
+    "municipality_code": "fixture-west",
+    "category": "recreation",
+    "source_id": "park",
+    "public_access": "yes",
+    "operational_status": "synthetic"
+  },
+  {
+    "id": "fixture:playground",
+    "names": {
+      "en": "Test Playground",
+      "fi": "Testi: Playground",
+      "sv": "Test: Playground"
+    },
+    "coordinates": [
+      22.24475,
+      60.4356125
+    ],
+    "municipality_code": "fixture-east",
+    "category": "recreation",
+    "source_id": "playground",
+    "public_access": "yes",
+    "operational_status": "synthetic"
+  }
+]

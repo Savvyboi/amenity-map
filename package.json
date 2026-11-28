@@ -1,0 +1,86 @@
+{
+  "name": "@kotihiiri/amenity-map",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified Finnish map platform for amenity access, neighbourhood statistics and livability",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "fixture": "python -m pipeline.build_fixture",
+    "fixture:platform": "python -m pipeline.platform_fixture --out-dir public/data/platform",
+    "atlas:fetch": "node scripts/run-python.mjs pipeline.atlas_core fetch",
+    "atlas:build": "node scripts/run-python.mjs pipeline.atlas_core build --offline",
+    "atlas:validate": "node scripts/run-python.mjs pipeline.atlas_core validate",
+    "livability:grid": "node scripts/run-python.mjs pipeline.livability_grid",
+    "platform:publish": "node --experimental-strip-types scripts/publish-platform.mjs",
+    "platform:validate": "node --experimental-strip-types scripts/check-platform-release.mjs",
+    "platform:stage": "node --experimental-strip-types scripts/stage-platform-tiles.mjs",
+    "tiles:build": "node pipeline/platform_tiles/build.mjs",
+    "tiles:validate": "node scripts/check-platform-tiles.mjs",
+    "discover": "python -m pipeline.statfin --output data/discovery",
+    "sources:preview": "python -m pipeline.build_source_preview",
+    "heatmap:build": "node scripts/run-python.mjs pipeline.build_pilot",
+    "heatmap:style": "node scripts/run-python.mjs pipeline.restyle_pilot",
+    "regions:build": "node scripts/run-python.mjs pipeline.build_regions",
+    "regions:catalog": "node scripts/run-python.mjs pipeline.build_regions --catalog-only",
+    "check:regions": "node --experimental-strip-types scripts/check-regional-loads.mjs",
+    "audit:storage": "python scripts/audit-storage.py",
+    "production:package": "node scripts/package-production-data.mjs",
+    "production:check": "node --experimental-strip-types scripts/check-production-data.mjs",
+    "street-vision": "node scripts/run-python.mjs pipeline.street_vision",
+    "transit": "node scripts/run-python.mjs pipeline.transit_expansion",
+    "package:integration": "node scripts/package-integration.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:pipeline": "node scripts/run-python.mjs unittest discover -s tests -p test_*.py -v",
+    "notices": "node scripts/generate-notices.mjs",
+    "check:package": "tsc --ignoreConfig --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler --noUncheckedSideEffectImports tests/package-smoke.mts",
+    "build": "npm run check && npm run notices && vite build && vite build --config vite.library.config.ts && tsc -p tsconfig.library.json && node scripts/prepare-package.mjs"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.19.0",
+    "pmtiles": "4.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "3.0.0",
+    "@maplibre/geojson-vt": "6.3.3",
+    "@maplibre/vt-pbf": "4.3.3",
+    "@types/node": "^24.0.0",
+    "pbf": "5.1.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/widget/index.d.ts",
+      "import": "./dist/widget/amenity-map.js"
+    },
+    "./style.css": "./dist/widget/amenity-map.css",
+    "./platform": {
+      "types": "./dist/widget/platform/index.d.ts",
+      "import": "./dist/widget/map-platform.js"
+    }
+  },
+  "files": [
+    "dist/widget",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/INTEGRATION.md",
+    "docs/PLATFORM-WORKSTREAMS.md",
+    "docs/PRODUCTION-DATA.md",
+    "docs/KOTIHIIRI-HOST-AUDIT.md",
+    "docs/specifications",
+    "docs/workstreams",
+    "docs/STATUS.md",
+    "docs/STORAGE.md",
+    "docs/COVERAGE.md",
+    "docs/NATIONAL-EXPANSION.md",
+    "docs/CHANGELOG.md",
+    "docs/RUNBOOK.md",
+    "Finnish-Amenity-Atlas-Coding-Agent-Plan.md"
+  ]
+}

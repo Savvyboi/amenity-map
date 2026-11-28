@@ -1,0 +1,40 @@
+[
+  {
+    "code": "fixture-west",
+    "names": {
+      "en": "Test area: west",
+      "fi": "Testialue: west",
+      "sv": "Testområde: west"
+    },
+    "population": null,
+    "rank": null,
+    "population_reference_date": null,
+    "boundary_reference_date": null,
+    "bounds": [
+      22.22,
+      60.43,
+      22.238,
+      60.44347
+    ],
+    "coverage": "fixture"
+  },
+  {
+    "code": "fixture-east",
+    "names": {
+      "en": "Test area: east",
+      "fi": "Testialue: east",
+      "sv": "Testområde: east"
+    },
+    "population": null,
+    "rank": null,
+    "population_reference_date": null,
+    "boundary_reference_date": null,
+    "bounds": [
+      22.238,
+      60.43,
+      22.256,
+      60.44347
+    ],
+    "coverage": "fixture"
+  }
+]

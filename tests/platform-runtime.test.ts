@@ -1,0 +1,541 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
+import vm from 'node:vm';
+import { validateStyleMin, type ExpressionSpecification } from '@maplibre/maplibre-gl-style-spec';
+import { test } from 'node:test';
+import ts from 'typescript';
+import { normalizeMetric, qualityIndex } from '../src/platform/engine.ts';
+import { vectorScoreExpression } from '../src/platform/vector.ts';
+import { DOMAINS, normalizePlatformState } from '../src/platform/state.ts';
+import { categoryNames, displayName } from '../src/locales.ts';
+import type { MapPlatformInstance } from '../src/platform/index.ts';
+import type { PlatformDataset } from '../src/platform/contracts.ts';
+import { platformDatasetSchema, platformSearchIndexSchema } from '../src/platform/contracts.ts';
+import { loadPlatformDataset, loadPlatformMunicipality } from '../src/platform/data.ts';
+import type { PlatformState } from '../src/platform/state.ts';
+
+class Element {
+  tagName: string;
+  className = '';
+  children: Element[] = [];
+  parent?: Element;
+  ownerDocument?: { activeElement: Element; body: Element };
+  dataset: Record<string, string> = {};
+  attributes: Record<string, string> = {};
+  style = {};
+  classList = { toggle() {} };
+  value = '';
+  type = '';
+  hidden = false;
+  disabled = false;
+  checked = false;
+  private text = '';
+  events: Record<string, ((event: unknown) => void)[]> = {};
+  constructor(tag: string) { this.tagName = tag; }
+  get textContent(): string { return this.text + this.children.map(child => child.textContent).join(''); }
+  set textContent(value: string) { this.text = value; this.children = []; }
+  append(...children: Element[]) { for (const child of children) { child.parent = this; this.children.push(child); } }
+  replaceChildren(...children: Element[]) {
+    if (this.ownerDocument && this.children.some(child => child.contains(this.ownerDocument!.activeElement))) this.ownerDocument.activeElement = this.ownerDocument.body;
+    this.text = ''; this.children = []; this.append(...children);
+  }
+  setAttribute(name: string, value: string) { this.attributes[name] = value; }
+  addEventListener(name: string, callback: (event: unknown) => void) { (this.events[name] ??= []).push(callback); }
+  dispatch(name: string) { for (const callback of this.events[name] ?? []) callback({ target: this }); }
+  contains(node: Element): boolean { return this === node || this.children.some(child => child.contains(node)); }
+  focus() { if (this.ownerDocument) this.ownerDocument.activeElement = this; }
+  querySelector(selector: string): Element | undefined {
+    const focusKey = selector.match(/^\[data-focus-key="([^"]+)"\]$/)?.[1];
+    return find(this, node => selector.startsWith('.') ? node.className.split(' ').includes(selector.slice(1)) : focusKey !== undefined && node.dataset.focusKey === focusKey);
+  }
+  remove() { if (this.parent) this.parent.children = this.parent.children.filter(child => child !== this); }
+}
+function find(root: Element, predicate: (node: Element) => boolean): Element | undefined {
+  if (predicate(root)) return root;
+  for (const child of root.children) { const match = find(child, predicate); if (match) return match; }
+}
+function deferred<T>() {
+  let resolve!: (value: T) => void, reject!: (error: Error) => void;
+  const promise = new Promise<T>((a, b) => { resolve = a; reject = b; });
+  return { promise, resolve, reject };
+}
+const tick = () => new Promise<void>(resolve => setImmediate(resolve));
+async function waitFor(predicate: () => boolean, description: string) {
+  const deadline = Date.now() + 2000;
+  while (!predicate() && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 5));
+  assert.ok(predicate(), description);
+}
+const categories = ['groceries', 'errands', 'health', 'community', 'food_drink', 'recreation'];
+const municipalities = ['853', '049', '092', '091'].map(code => ({ code, names: { en: code }, coverage: 'walking_pilot', bounds: [22, 60, 23, 61] }));
+const catalog = { municipalities, manifest: { regions: municipalities.map(m => ({ municipality_codes: [m.code] })) } };
+function dataset(code: string) {
+  return {
+    catalog, municipalities,
+    manifest: { kind: 'walking_pilot', release_id: `test:${code}`, pilot_codes: [code], limitations: [], attribution: [], artifacts: {} },
+    cells: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[22, 60], [22.01, 60], [22.01, 60.01], [22, 60]]] }, properties: { cell_id: `cell:${code}`, municipality_code: code, land_context: 'residential_mixed', score: 72, category_scores: { groceries: .4 } } }] },
+    details: {}, places: [], context: { type: 'FeatureCollection', features: [] },
+  };
+}
+type Data = ReturnType<typeof dataset>;
+const fixture = () => JSON.parse(readFileSync('public/data/platform/platform.json', 'utf8'));
+
+function harness(options: {
+  initial?: Promise<Data>;
+  platform?: Promise<ReturnType<typeof fixture>>;
+  loadRegion?: (catalog: unknown, code: string, signal: AbortSignal) => Promise<Data>;
+  platformEntry?: string;
+  platformFetcher?: typeof fetch;
+  initialState?: Partial<PlatformState>;
+  mapFailure?: boolean;
+} = {}) {
+  const maps: MockMap[] = [];
+  class MockMap {
+    sources = new Map<string, { data: unknown; specification: Record<string, unknown>; setData: (value: unknown) => void }>();
+    layers = new Map<string, unknown>();
+    layout = new Map<string, unknown>();
+    paint = new Map<string, unknown>();
+    events: Record<string, (() => void)[]> = {};
+    zoom = 10;
+    boundsFits = 0;
+    removed = false;
+    constructor() { maps.push(this); if (options.mapFailure) throw new Error('WebGL unavailable'); }
+    once(name: string, callback: () => void) { if (name === 'load') setImmediate(callback); }
+    on(name: string, callback: () => void) { (this.events[name] ??= []).push(callback); }
+    emit(name: string) { for (const callback of this.events[name] ?? []) callback(); }
+    getZoom() { return this.zoom; }
+    addControl() {}
+    addSource(id: string, source: { data: unknown }) { const state = { data: source.data, specification: source, setData(value: unknown) { state.data = value; } }; this.sources.set(id, state); }
+    getSource(id: string) { return this.sources.get(id); }
+    removeSource(id: string) { this.sources.delete(id); }
+    removeLayer(id: string) { this.layers.delete(id); }
+    addLayer(layer: { id: string }) { this.layers.set(layer.id, layer); }
+    getLayer(id: string) { return this.layers.get(id); }
+    setPaintProperty(id: string, key: string, value: unknown) { this.paint.set(`${id}:${key}`, value); }
+    setLayoutProperty(id: string, key: string, value: unknown) { this.layout.set(`${id}:${key}`, value); }
+    moveLayer() {}
+    fitBounds() { this.boundsFits++; }
+    getContainer() { return { getBoundingClientRect: () => ({ width: 1000, height: 700 }) }; }
+    project() { return { x: 300, y: 300 }; }
+    easeTo() {}
+    queryRenderedFeatures() { return []; }
+    remove() { this.removed = true; }
+  }
+  const container = new Element('div');
+  const body = new Element('body');
+  const document = {
+    body, activeElement: body,
+    baseURI: 'https://test.invalid/',
+    createElement: (tag: string): Element => Object.assign(new Element(tag), { ownerDocument: document }),
+    createTextNode: (text: string) => { const node = new Element('#text'); node.textContent = text; return node; },
+  };
+  container.ownerDocument = document;
+  const mod = { exports: {} as { mountMapPlatform: (options: unknown) => MapPlatformInstance } };
+  const code = ts.transpileModule(readFileSync('src/platform/view.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: false } }).outputText;
+  vm.runInNewContext(code, {
+    exports: mod.exports, document, AbortController, URL, Intl, console, structuredClone, fetch: options.platformFetcher ?? (() => {}),
+    require(name: string) {
+      if (name === 'maplibre-gl') return { Map: MockMap, NavigationControl: class {} };
+      if (name.endsWith('.css')) return {};
+      if (name === '../contracts.ts') return { CATEGORIES: categories };
+      if (name === '../data.ts') return { loadDataset: () => options.initial ?? Promise.resolve(dataset('853')), loadMunicipality: options.loadRegion ?? (async (_: unknown, code: string) => dataset(code)), loadDetailBlock: async () => {}, loadImageArtifact: async () => new Blob() };
+      if (name === '../locales.ts') return { categoryNames, displayName };
+      if (name === '../state.ts') return { normaliseSearch: (value: string) => value.toLowerCase() };
+      if (name === '../atlas-art.ts') return { compassSvg: '' };
+      if (name === '../map-theme.json') return { default: JSON.parse(readFileSync('src/map-theme.json', 'utf8')) };
+      if (name === './data.ts') return options.platformFetcher ? { loadPlatformDataset, loadPlatformMunicipality, loadPlatformRowEvidence: async () => {} } : { loadPlatformDataset: () => options.platform ?? Promise.resolve(fixture()), loadPlatformMunicipality: async (data: unknown) => data, loadPlatformRowEvidence: async () => {} };
+      if (name === './engine.ts') return { normalizeMetric, qualityIndex };
+      if (name === './vector.ts') return { vectorScoreExpression, acquireVectorProtocol: () => ({ use() {}, destroy() {} }) };
+      if (name === './state.ts') return { DOMAINS, normalizePlatformState };
+      throw new Error(`Unexpected platform import ${name}`);
+    },
+  });
+  const instance = mod.exports.mountMapPlatform({ container, amenityManifestUrl: 'amenity.json', platformDataUrl: options.platformEntry ?? 'platform.json', locale: 'en', initialState: options.initialState });
+  return { instance, container, maps, document };
+}
+
+test('real vector release switches cities and zooms on one renderer with bounded cache and text fallback', async () => {
+  const requests: string[] = [];
+  const fetcher = (async (input: string | URL | Request) => { const path = new URL(String(input)).pathname; requests.push(path); return new Response(readFileSync(join('public', path))); }) as typeof fetch;
+  const { instance, maps, container } = harness({ platformEntry: 'https://test.invalid/data/platform-live/candidate.json', platformFetcher: fetcher, initialState: { domain: 'livability', municipalityCode: '853' } });
+  await instance.ready;
+  assert.equal(maps.length, 1);
+  assert.equal(maps[0].getSource('mp-livability')?.specification.type, 'vector');
+  for (const code of ['091', '297', '698', '853']) {
+    instance.setState({ municipalityCode: code });
+    await waitFor(() => (maps[0].getSource('mp-livability')?.specification.tiles as string[] | undefined)?.[0].includes(code === '091' ? 'helsinki' : code === '297' ? 'kuopio' : code === '698' ? 'rovaniemi' : 'turku') ?? false, `Loaded vector city ${code}`);
+    for (const zoom of [13, 10]) { maps[0].zoom = zoom; maps[0].emit('zoomend'); await tick(); await tick(); }
+  }
+  assert.equal(maps.length, 1);
+  assert.ok(!requests.some(path => /artifacts\/livability-/.test(path)));
+  assert.match(container.textContent, /Mapped pedestrian junction density/);
+  maps[0].emit('error'); assert.match(container.textContent, /Explore areas using the list/);
+  assert.ok(find(container, node => node.className === 'mp-list')!.children.length > 0);
+  instance.destroy(); assert.equal(maps[0].removed, true);
+});
+
+test('WebGL startup failure leaves real vector text rows and attribution usable', async () => {
+  const fetcher = (async (input: string | URL | Request) => new Response(readFileSync(join('public', new URL(String(input)).pathname)))) as typeof fetch;
+  const { instance, container } = harness({ platformEntry: 'https://test.invalid/data/platform-live/candidate.json', platformFetcher: fetcher, initialState: { domain: 'livability', municipalityCode: '853' }, mapFailure: true });
+  await instance.ready;
+  assert.match(container.textContent, /Explore areas using the list/);
+  assert.match(container.textContent, /OpenStreetMap/);
+  assert.ok(find(container, node => node.className === 'mp-list')!.children.length > 0);
+  instance.destroy();
+});
+
+test('complete vector fill colours validate for observed and unavailable metrics in both presentations', async () => {
+  const fetcher = (async (input: string | URL | Request) => new Response(readFileSync(join('public', new URL(String(input)).pathname)))) as typeof fetch;
+  const data = await loadPlatformDataset('https://test.invalid/data/platform-live/candidate.json', undefined, fetcher, '853');
+  const { instance, maps } = harness({ platformEntry: 'https://test.invalid/data/platform-live/candidate.json', platformFetcher: fetcher, initialState: { domain: 'livability', municipalityCode: '853' } });
+  try {
+    await instance.ready;
+    for (const presentation of ['professional', 'playful'] as const) {
+      instance.setPresentation(presentation);
+      for (const metricId of [null, ...data.metrics.filter(m => m.domain === 'livability').map(m => m.id)]) {
+        instance.setState({ metricId });
+        const colour = maps[0].paint.get('mp-livability-fill:fill-color') as ExpressionSpecification;
+        const errors = validateStyleMin({ version: 8, sources: { cells: { type: 'vector', tiles: ['https://test.invalid/{z}/{x}/{y}'] } }, layers: [{ id: 'cells', type: 'fill', source: 'cells', 'source-layer': 'livability', paint: { 'fill-color': colour } }] });
+        assert.deepEqual(errors, [], `${presentation}/${metricId}: ${JSON.stringify(errors)}`);
+      }
+    }
+  } finally { instance.destroy(); }
+});
+
+test('the shared runtime preserves one map across lenses, modes and locale changes', async () => {
+  const { instance, maps } = harness();
+  await instance.ready;
+  instance.setState({ domain: 'atlas', featureId: 'atlas:20100' });
+  instance.setPresentation('professional');
+  instance.setState({ domain: 'livability', overlays: ['atlas'] });
+  instance.setLocale('sv');
+  instance.setPresentation('playful');
+  assert.equal(maps.length, 1);
+  assert.equal(maps[0].removed, false);
+  assert.ok(maps[0].getSource('mp-amenity'));
+  assert.ok(maps[0].getSource('mp-atlas'));
+  assert.ok(maps[0].getSource('mp-livability'));
+  assert.equal(maps[0].layout.get('mp-livability-fill:visibility'), 'visible');
+  assert.equal(maps[0].layout.get('mp-atlas-fill:visibility'), 'visible');
+  instance.destroy();
+  assert.equal(maps[0].removed, true);
+});
+
+test('Atlas missing years and PO-box metrics remain no-data on the actual map source', async () => {
+  const { instance, maps } = harness(); await instance.ready;
+  instance.setState({ domain: 'atlas', municipalityCode: '091', year: 1990 });
+  const source = () => maps[0].getSource('mp-atlas')?.data as { features: { properties: { id: string; score: number | null } }[] };
+  assert.ok(source().features.length > 0);
+  assert.ok(source().features.every(feature => feature.properties.score === null));
+  instance.setState({ year: null });
+  assert.equal(source().features.find(feature => feature.properties.id === 'atlas:00002')?.properties.score, null);
+  assert.ok(source().features.some(feature => typeof feature.properties.score === 'number'));
+  instance.destroy();
+});
+
+test('core-tier quality excludes enrichment, while selecting an unavailable enriched metric yields null', async () => {
+  const { instance, maps } = harness(); await instance.ready;
+  instance.setState({ domain: 'livability', municipalityCode: '179' });
+  const source = () => maps[0].getSource('mp-livability')?.data as { features: { properties: { id: string; score: number | null } }[] };
+  assert.equal(source().features.length, 3);
+  assert.ok(source().features.every(feature => typeof feature.properties.score === 'number'));
+  instance.setState({ metricId: 'vis_fr' });
+  assert.ok(source().features.every(feature => feature.properties.score === null));
+  instance.destroy();
+});
+
+test('weight sliders and historical years use the shared scoring engine without changing map identity', async () => {
+  const { instance, maps, container } = harness(); await instance.ready;
+  instance.setState({ domain: 'atlas', municipalityCode: '853' });
+  const input = find(container, node => node.type === 'range' && node.parent?.textContent.startsWith('Median income') === true);
+  assert.ok(input, 'Income weight control is present');
+  input.value = '25'; input.dispatch('input');
+  assert.equal(instance.getState().weights.atlas_income, .25);
+  const data = fixture() as PlatformDataset;
+  const feature = data.features.find(feature => feature.id === 'atlas:20100')!;
+  const metrics = data.metrics.filter(metric => metric.domain === 'atlas');
+  const source = () => maps[0].getSource('mp-atlas')?.data as { features: { properties: { id: string; score: number | null } }[] };
+  assert.equal(source().features.find(feature => feature.properties.id === 'atlas:20100')?.properties.score, qualityIndex(feature.metrics, metrics, { atlas_income: .25 }));
+  instance.setState({ year: 2020 });
+  assert.equal(source().features.find(feature => feature.properties.id === 'atlas:20100')?.properties.score, qualityIndex(feature.years!['2020'], metrics, { atlas_income: .25 }));
+  assert.equal(maps.length, 1);
+  instance.destroy();
+});
+
+test('keyboard focus follows rebuilt lens and presentation controls', async () => {
+  const { instance, container, document } = harness(); await instance.ready;
+  const atlasTab = find(container, node => node.dataset.focusKey === 'domain-atlas'); assert.ok(atlasTab);
+  atlasTab.focus(); atlasTab.dispatch('click');
+  assert.equal(document.activeElement.dataset.focusKey, 'domain-atlas');
+  assert.notEqual(document.activeElement, atlasTab);
+  const professional = find(container, node => node.dataset.focusKey === 'mode-professional'); assert.ok(professional);
+  professional.focus(); professional.dispatch('click');
+  assert.equal(document.activeElement.dataset.focusKey, 'mode-professional');
+  instance.destroy();
+});
+
+test('destroy before initial responses prevents any late map creation or DOM update', async () => {
+  const initial = deferred<Data>(), platform = deferred<ReturnType<typeof fixture>>();
+  const { instance, maps, container } = harness({ initial: initial.promise, platform: platform.promise });
+  instance.destroy(); initial.resolve(dataset('853')); platform.resolve(fixture());
+  await instance.ready; await tick();
+  assert.equal(maps.length, 0);
+  assert.equal(container.children.length, 0);
+});
+
+test('a regional response arriving after destroy cannot update removed map sources', async () => {
+  const pending = deferred<Data>();
+  const { instance, maps, container } = harness({ loadRegion: async () => pending.promise });
+  await instance.ready;
+  const context = maps[0].getSource('mp-context')!;
+  const before = context.data;
+  instance.setState({ municipalityCode: '049' }); instance.destroy();
+  pending.resolve(dataset('049')); await tick();
+  assert.equal(maps[0].removed, true);
+  assert.equal(context.data, before);
+  assert.equal(container.children.length, 0);
+});
+
+test('a newer startup municipality wins over an out-of-order regional response', async () => {
+  const initial = deferred<Data>(), esp = deferred<Data>(), van = deferred<Data>();
+  const requests: string[] = [];
+  const { instance, maps } = harness({ initial: initial.promise, loadRegion: async (_, code) => { requests.push(code); return code === '049' ? esp.promise : van.promise; } });
+  instance.setState({ municipalityCode: '049' });
+  initial.resolve(dataset('853')); await tick(); await tick();
+  assert.deepEqual(requests, ['049']);
+  instance.setState({ municipalityCode: '092' });
+  van.resolve(dataset('092')); await tick();
+  esp.resolve(dataset('049')); await instance.ready; await tick();
+  assert.equal(instance.getState().municipalityCode, '092');
+  const source = maps[0].getSource('mp-amenity')?.data as { features: { properties: { id: string } }[] };
+  assert.equal(source.features[0]?.properties.id, 'cell:092');
+  assert.equal(maps.length, 1);
+  instance.destroy();
+});
+
+test('ready waits for the latest startup municipality after an obsolete follow-up finishes', async () => {
+  const initial = deferred<Data>(), esp = deferred<Data>(), van = deferred<Data>();
+  const { instance } = harness({ initial: initial.promise, loadRegion: async (_, code) => code === '049' ? esp.promise : van.promise });
+  let ready = false; void instance.ready.then(() => { ready = true; });
+  instance.setState({ municipalityCode: '049' }); initial.resolve(dataset('853')); await tick(); await tick();
+  instance.setState({ municipalityCode: '092' }); esp.resolve(dataset('049')); await tick(); await tick();
+  assert.equal(ready, false, 'Latest startup region must finish before ready resolves');
+  van.resolve(dataset('092')); await instance.ready;
+  assert.equal(ready, true);
+  instance.destroy();
+});
+
+test('regional success preserves an independently failed statistics load', async () => {
+  const { instance, container } = harness({ platform: Promise.reject(new Error('Statistics unavailable')) });
+  await instance.ready;
+  instance.setState({ municipalityCode: '049' }); await tick();
+  const status = find(container, node => node.className === 'mp-status'); assert.ok(status);
+  assert.equal(status.hidden, false);
+  assert.match(status.textContent, /could not be loaded/);
+  instance.destroy();
+});
+
+test('returning to the loaded municipality cancels obsolete loading status', async () => {
+  const pending = deferred<Data>();
+  const { instance, container } = harness({ loadRegion: async () => pending.promise });
+  await instance.ready;
+  instance.setState({ municipalityCode: '049' });
+  instance.setState({ municipalityCode: '853' });
+  const status = find(container, node => node.className === 'mp-status');
+  assert.ok(status);
+  assert.equal(status.hidden, true, 'Returning to loaded data must end the abandoned request loading state');
+  pending.resolve(dataset('049')); await tick();
+  assert.equal(instance.getState().municipalityCode, '853');
+  instance.destroy();
+});
+
+function observedRelease() {
+  const sourceRoot = 'public/data/atlas';
+  const pointer = JSON.parse(readFileSync(join(sourceRoot, 'current.json'), 'utf8'));
+  const manifestPath = join(sourceRoot, pointer.manifest_url);
+  const source = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const prefix = '/observed/releases/test-v1';
+  const files = new Map<string, string>(), requests: string[] = [];
+  const reference = (url: string, body: string, codes?: string[]) => ({ url, sha256: createHash('sha256').update(body).digest('hex'), bytes: Buffer.byteLength(body), ...(codes ? { municipality_codes: codes } : {}) });
+  const atlasArtifacts = source.artifacts.map((artifact: { url: string; municipality_codes: string[] }) => {
+    const body = readFileSync(join(dirname(manifestPath), artifact.url), 'utf8');
+    const url = `atlas-${artifact.municipality_codes[0]}.json`; files.set(`${prefix}/${url}`, body);
+    return reference(url, body, artifact.municipality_codes);
+  });
+  const search = readFileSync(join(dirname(manifestPath), source.search_index.url), 'utf8');
+  files.set(`${prefix}/search-index.json`, search);
+  // Use small subsets of the real H3 backbone to exercise both native resolutions.
+  const h3 = (['r8', 'r9'] as const).map(resolution => {
+    const data = platformDatasetSchema.parse(JSON.parse(readFileSync(`public/data/livability/turku_${resolution}_0.json`, 'utf8')));
+    return { ...data, features: data.features.slice(0, 2) };
+  });
+  const h3Artifacts = h3.map((payload, index) => {
+    const body = JSON.stringify(payload), url = `turku-h3-${index}.json`; files.set(`${prefix}/${url}`, body);
+    return { ...reference(url, body, ['853']), spatial_resolution: index === 0 ? 'h3_r8' : 'h3_r9' };
+  });
+  const index = platformSearchIndexSchema.parse(JSON.parse(search));
+  const manifest = { schema_version: 1, kind: 'platform_release', release_id: 'observed-test-v1', generated_at: source.generated_at,
+    search_index: reference('search-index.json', search),
+    domains: [
+      { domain: 'atlas', publication_state: 'development', feature_count: source.area_count, municipality_codes: index.municipalities!.map(row => row.code), limitations: [], artifacts: atlasArtifacts },
+      { domain: 'livability', publication_state: 'development', feature_count: h3.reduce((count, payload) => count + payload.features.length, 0), municipality_codes: ['853'], limitations: ['Real population-grid geometry; indicators unavailable'], artifacts: h3Artifacts },
+    ] };
+  const body = JSON.stringify(manifest);
+  files.set(`${prefix}/manifest.json`, body);
+  const pin = reference('ignored', body);
+  files.set('/observed/current.json', JSON.stringify({ schema_version: 1, manifest_url: 'releases/test-v1/manifest.json', sha256: pin.sha256, bytes: pin.bytes }));
+  const fetcher = (async (input: string | URL | Request) => {
+    const pathname = new URL(String(input)).pathname; requests.push(pathname);
+    return new Response(files.get(pathname), { status: files.has(pathname) ? 200 : 404 });
+  }) as typeof fetch;
+  return { fetcher, requests, index, files, prefix, h3 };
+}
+
+test('official Atlas defaults to population with raw units and no inferred quality index', async () => {
+  const release = observedRelease();
+  const { instance, maps, container } = harness({ platformFetcher: release.fetcher, platformEntry: 'https://test.invalid/observed/current.json', initialState: { domain: 'atlas', municipalityCode: '091', featureId: 'atlas:00100', presentation: 'professional' } });
+  await instance.ready;
+  assert.equal(instance.getState().metricId, 'atlas_population');
+  const details = find(container, node => node.className === 'mp-details')!;
+  assert.match(details.textContent, /18,492 persons/);
+  assert.doesNotMatch(details.textContent, /Synthetic demo/);
+  assert.equal(find(container, node => node.type === 'range'), undefined, 'Neutral census data must not become preference weights');
+  const source = maps[0].getSource('mp-atlas')?.data as { features: { properties: { id: string; score: number | null } }[] };
+  assert.equal(typeof source.features.find(feature => feature.properties.id === 'atlas:00100')?.properties.score, 'number');
+  assert.ok(!release.requests.some(url => url.endsWith('atlas-853.json')), 'Startup loads only the chosen municipality');
+  instance.destroy();
+});
+
+test('national Åbo/20100 search loads the selected municipal shard and reuses the pinned search index', async () => {
+  const release = observedRelease();
+  const { instance, container, maps } = harness({ platformFetcher: release.fetcher, platformEntry: 'https://test.invalid/observed/current.json', initialState: { domain: 'atlas', municipalityCode: '091' } });
+  await instance.ready;
+  const municipality = find(container, node => node.dataset.focusKey === 'municipality')!;
+  assert.equal(municipality.children.length, 308);
+  const search = find(container, node => node.type === 'search')!;
+  search.value = 'Åbo'; search.dispatch('input');
+  const hit = find(container, node => node.tagName === 'button' && node.className === 'mp-result' && node.textContent.startsWith('20100 '));
+  assert.ok(hit, 'National bilingual search includes Turku from a Helsinki-only loaded shard');
+  hit.dispatch('click');
+  await waitFor(() => find(container, node => node.className === 'mp-details')!.textContent.includes('31,156 persons'), 'Selecting national search result loads its real observed area');
+  assert.equal(instance.getState().municipalityCode, '853');
+  assert.equal(instance.getState().featureId, 'atlas:20100');
+  assert.equal(instance.getState().metricId, 'atlas_population');
+  assert.match(find(container, node => node.className === 'mp-details')!.textContent, /31,156 persons/);
+  assert.equal(release.requests.filter(url => url.endsWith('search-index.json')).length, 1);
+  assert.equal(release.requests.filter(url => url.endsWith('atlas-853.json')).length, 1);
+  instance.setState({ municipalityCode: '091' }); await waitFor(() => (maps[0].getSource('mp-atlas')?.data as {features:{id:string}[]}).features.some(feature => feature.id === 'atlas:00100'), 'Helsinki reload completes');
+  instance.setState({ municipalityCode: '853' }); await waitFor(() => (maps[0].getSource('mp-atlas')?.data as {features:{id:string}[]}).features.some(feature => feature.id === 'atlas:20100'), 'Turku cache reload completes');
+  assert.equal(release.requests.filter(url => url.endsWith('atlas-853.json')).length, 1, 'Returning to a municipality reuses verified cached observations');
+  assert.equal(maps.length, 1);
+  instance.destroy();
+});
+
+test('Atlas polygons and real populated H3 cells retain their native geography at each zoom', async () => {
+  const release = observedRelease();
+  const { instance, maps, container } = harness({ platformFetcher: release.fetcher, platformEntry: 'https://test.invalid/observed/current.json', initialState: { domain: 'atlas', municipalityCode: '853', overlays: ['livability'] } });
+  await instance.ready;
+  const map = maps[0];
+  const source = (domain: string) => map.getSource(`mp-${domain}`)?.data as { features: { id: string; geometry: unknown; properties: { score: number | null } }[] };
+  const postalGeometry = source('atlas').features.find(feature => feature.id === 'atlas:20100')!.geometry;
+  assert.equal(source('livability').features.length, 2);
+  assert.ok(source('livability').features.every(feature => release.h3[0].features.some(original => original.id === feature.id)));
+  assert.ok(source('livability').features.every(feature => feature.properties.score === null));
+  const fitsBeforeZoom = map.boundsFits;
+  map.zoom = 13; map.emit('zoomend');
+  await waitFor(() => source('livability').features.some(feature => release.h3[1].features.some(original => original.id === feature.id)), 'Zoomed view loads native resolution9 artifacts');
+  assert.equal(source('livability').features.length, 2);
+  assert.ok(source('livability').features.every(feature => release.h3[1].features.some(original => original.id === feature.id)));
+  assert.equal(JSON.stringify(source('atlas').features.find(feature => feature.id === 'atlas:20100')!.geometry), JSON.stringify(postalGeometry));
+  assert.equal(map.layout.get('mp-atlas-fill:visibility'), 'visible');
+  assert.equal(map.layout.get('mp-livability-fill:visibility'), 'visible');
+  assert.equal(map.boundsFits, fitsBeforeZoom, 'Resolution-only loads preserve the user camera');
+  const attribution = find(container, node => node.className === 'mp-attribution')!;
+  assert.match(attribution.textContent, /National Land Survey of Finland/);
+  assert.match(attribution.textContent, /2025/);
+  assert.match(attribution.textContent, /CC BY 4.0/);
+  instance.setState({ domain: 'livability', overlays: ['atlas'] });
+  assert.ok(source('atlas').features.some(feature => typeof feature.properties.score === 'number'), 'Inactive neutral Atlas overlay retains population colour rather than an invented quality score');
+  instance.setPresentation('professional');
+  assert.match(attribution.textContent, /National Land Survey of Finland/);
+  assert.equal(maps.length, 1);
+  instance.destroy();
+});
+
+test('a late resolution9 response cannot replace the visible resolution8 after zooming back', async () => {
+  const release = observedRelease(), pending = deferred<Response>();
+  let requested = false;
+  const fetcher = (async (input: string | URL | Request, init?: RequestInit) => {
+    if (new URL(String(input)).pathname.endsWith('turku-h3-1.json')) { requested = true; return pending.promise; }
+    return release.fetcher(input, init);
+  }) as typeof fetch;
+  const { instance, maps, container } = harness({ platformFetcher: fetcher, platformEntry: 'https://test.invalid/observed/current.json', initialState: { domain: 'livability', municipalityCode: '853' } });
+  await instance.ready;
+  const map = maps[0];
+  map.zoom = 13; map.emit('zoomend');
+  await waitFor(() => requested, 'Resolution9 request starts');
+  map.zoom = 10; map.emit('zoomend');
+  pending.resolve(new Response(release.files.get(`${release.prefix}/turku-h3-1.json`)));
+  await waitFor(() => find(container, node => node.className === 'mp-status')!.hidden, 'Obsolete resolution request settles');
+  const source = map.getSource('mp-livability')!.data as { features: { id: string }[] };
+  assert.equal(source.features.length, 2);
+  assert.ok(source.features.every(feature => release.h3[0].features.some(original => original.id === feature.id)));
+  instance.destroy();
+});
+
+test('all official postal search summaries match their polygon shard and 2026 municipal name', () => {
+  const release = observedRelease();
+  const byId = new Map(release.index.areas.map(area => [area.id, area]));
+  const municipalities = new Set(release.index.municipalities!.map(row => row.code));
+  let count = 0;
+  for (const [path, body] of release.files) {
+    if (!/\/atlas-\d{3}\.json$/.test(path)) continue;
+    const data = platformDatasetSchema.parse(JSON.parse(body));
+    for (const feature of data.features) {
+      const summary = byId.get(feature.id); assert.ok(summary);
+      assert.equal(summary.pno, feature.pno); assert.equal(summary.municipality_code, feature.municipality_code);
+      assert.deepEqual(summary.names, feature.names); assert.ok(municipalities.has(feature.municipality_code)); count++;
+      if (feature.pno === '00100' || feature.pno === '20100') {
+        const positions = (value: unknown): number[][] => Array.isArray(value) && typeof value[0] === 'number' ? [value as number[]] : (value as unknown[]).flatMap(positions);
+        const coordinates = positions(feature.geometry.coordinates);
+        const bounds = feature.pno === '00100' ? [24.5, 60, 25.5, 60.5] : [21.9, 60.2, 22.7, 60.8];
+        assert.ok(coordinates.every(([lon, lat]) => lon >= bounds[0] && lon <= bounds[2] && lat >= bounds[1] && lat <= bounds[3]), 'Projected postal geometry remains in its actual Helsinki/Turku location');
+      }
+    }
+  }
+  assert.equal(count, 3018); assert.equal(byId.size, 3018); assert.equal(municipalities.size, 308);
+});
+
+test('an officially suppressed Paavo income value stays null in the map and area evidence', async () => {
+  const release = observedRelease();
+  const payloads = [...release.files].filter(([path]) => /\/atlas-\d{3}\.json$/.test(path)).map(([, body]) => platformDatasetSchema.parse(JSON.parse(body)));
+  const suppressed = payloads.flatMap(payload => payload.features).find(feature => feature.metrics.atlas_income === null)!;
+  assert.ok(suppressed);
+  const { instance, maps, container } = harness({ platformFetcher: release.fetcher, platformEntry: 'https://test.invalid/observed/current.json', initialState: { domain: 'atlas', municipalityCode: suppressed.municipality_code, featureId: suppressed.id, metricId: 'atlas_income' } });
+  await instance.ready;
+  const source = maps[0].getSource('mp-atlas')!.data as { features: { id: string; properties: { score: number | null } }[] };
+  assert.equal(source.features.find(feature => feature.id === suppressed.id)?.properties.score, null);
+  assert.equal(find(container, node => node.className === 'mp-score')!.textContent, 'No data');
+  instance.destroy();
+});
+
+test('real Atlas remains usable while an independent amenity startup failure stays visible', async () => {
+  const release = observedRelease();
+  const { instance, maps, container } = harness({ initial: Promise.reject(new Error('Walking catalog unavailable')), platformFetcher: release.fetcher, platformEntry: 'https://test.invalid/observed/current.json', initialState: { domain: 'atlas', municipalityCode: '091', featureId: 'atlas:00100' } });
+  await instance.ready;
+  assert.equal(maps.length, 1);
+  assert.match(find(container, node => node.className === 'mp-details')!.textContent, /18,492 persons/);
+  const status = () => find(container, node => node.className === 'mp-status')!;
+  assert.equal(status().hidden, false);
+  assert.match(status().textContent, /could not be loaded/);
+  const attribution = find(container, node => node.className === 'mp-attribution')!;
+  assert.match(attribution.textContent, /Statistics Finland/);
+  assert.match(attribution.textContent, /CC BY 4.0/);
+  instance.setState({ municipalityCode: '853', featureId: 'atlas:20100' });
+  await waitFor(() => find(container, node => node.className === 'mp-details')!.textContent.includes('31,156 persons'), 'Atlas city remains loadable while amenity data is missing');
+  assert.equal(status().hidden, false, 'Successful Atlas load cannot erase an independent amenity failure');
+  instance.setState({ domain: 'amenity' });
+  assert.equal(status().hidden, false);
+  instance.destroy();
+});

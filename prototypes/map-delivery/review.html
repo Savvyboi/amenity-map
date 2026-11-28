@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amenity Access delivery review</title>
+  <style>
+    :root { color-scheme: light; color: #172820; background: #f3f6f0; font: 100%/1.5 system-ui, sans-serif; }
+    body { margin: 0 auto; padding: 24px; max-width: 1180px }
+    h1 { margin: 0 0 16px; font-size: clamp(1.5rem, 4vw, 2.2rem) }
+    label { display: inline-grid; gap: 4px; font-weight: 600; }
+    select, input, button { font: inherit; color: inherit; border: 1px solid #637768; border-radius: 5px; padding: 5px 8px; background: white }
+    button { cursor: pointer; } button:focus-visible, canvas:focus-visible { outline: 3px solid #0e684d; outline-offset: 2px }
+    .controls { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; align-items: end; }
+    main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start }
+    canvas { display: block; width: 100%; height: auto; background: #183844; border-radius: 8px; cursor: crosshair }
+    .map { display: grid; gap: 8px; }
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 }
+    .legend span::before { content: ''; display: inline-block; width: .8em; height: .8em; background: var(--swatch); border: 1px solid #627164; margin-right: 5px }
+    aside { display: grid; gap: 8px; background: white; padding: 16px; border-radius: 8px; min-width: 0; overflow-wrap: anywhere }
+    aside h2 { margin: 0; font-size: 1.2rem; }
+    #results { display: grid; gap: 4px; max-height: 12rem; overflow: auto; }
+    #results button { text-align: left; }
+    #result-count, #status, #detail p { margin: 0 }
+    @media (max-width: 760px) { body { padding: 12px } main { grid-template-columns: minmax(0, 1fr) } }
+  </style>
+</head>
+<body>
+  <h1>Amenity Access delivery review</h1>
+  <div class="controls">
+    <label>Region<select id="region"><option value="helsinki">Helsinki</option><option value="turku-raisio">Turku–Raisio</option><option value="pedersore">Pedersöre</option></select></label>
+    <label>Delivery<select id="variant"><option value="hybrid">Baked overview and exact cells</option><option value="baked">Baked overview with approximate clicks</option><option value="compressed">Original data, stored Brotli</option><option value="identity">Original data, identity</option><option value="nearest">Hybrid with one facility per category</option></select></label>
+    <label>Category<select id="category"></select></label>
+    <button type="button" id="zoom-in">Zoom in</button>
+    <button type="button" id="zoom-out">Zoom out</button>
+    <button type="button" id="exact" aria-pressed="false">Exact cells</button>
+  </div>
+  <p id="status" role="status">Loading region…</p>
+  <main>
+    <section class="map" aria-label="Amenity map">
+      <canvas id="map" width="840" height="620" aria-label="Amenity overview. Use the cell search for a keyboard alternative."></canvas>
+      <p class="legend" aria-label="Score legend">
+        <span style="--swatch:#763b25">0</span><span style="--swatch:#9da963">45</span><span style="--swatch:#91e5b5">100</span><span style="--swatch:#44483d">Unknown cell</span><span style="--swatch:#183844">No overlay</span>
+      </p>
+    </section>
+    <aside aria-label="Cell lookup">
+      <h2>Cell lookup</h2>
+      <label>Search by cell ID or area name<input type="search" id="query"></label>
+      <p id="result-count"></p>
+      <div id="results"></div>
+      <button type="button" id="more">Show more</button>
+      <section id="detail" aria-live="polite"><p>Select a cell to inspect its evidence.</p></section>
+      <a id="sources-link" href="#sources">Sources and limitations</a>
+    </aside>
+  </main>
+  <section id="sources" aria-label="Sources and limitations"></section>
+  <script type="module" src="/review.mjs"></script>
+</body>
+</html>
