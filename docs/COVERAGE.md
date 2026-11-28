@@ -4,6 +4,8 @@ Catalogue: `cohort-2025-44292352a5a88f8f`. **100/100** selected municipalities h
 
 Internal artifact and evidence checks pass for 852,350 display fragments, including 6,938 withheld fragments. Targeted independent HSY population, Helsinki Digiroad/entrance and official-facility candidate checks now exist in [service-enrichment.md](workstreams/service-enrichment.md); full cohort-wide and field source/route acceptance remain pending. The 100-municipality Amenity scores below are unchanged. National/public readiness and actual Kotihiiri integration are not established.
 
+The walking evidence panel reports published, provisionally estimated and withheld grid fragments for the selected municipality. Those counts have no denominator for unsampled land. The address lookup uses the delivered fragment polygons, including clipped municipal and coastal edges, and marks destinations across municipal boundaries when the destination has a published municipality code. The internal audit checked 7,440 shared-grid comparisons across 99 compatible regional releases and measured zero score difference. It compares scores from the same source and routing build. Independent checks of physical routes and entrances remain pending. [Boundary audit script](../scripts/verify-boundary-seams.mjs)
+
 Timings and graph counts are per regional release; the new PBF Turku–Raisio region is shared by its two municipalities. Memory is the cumulative peak of its build process, not an isolated per-municipality measurement. Source acquisition and extraction add time beyond the listed analysis build.
 
 | Rank | Code | Municipality | Coverage | Fragments | Withheld | Build seconds |

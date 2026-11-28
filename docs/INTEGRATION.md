@@ -55,7 +55,7 @@ The worker import is Vite-specific. Inspect the actual host before adapting it a
 
 ## One platform mount
 
-Configure both static data URLs. The supplied data requires no API key or visitor requests to upstream source APIs.
+Configure both static data URLs. They use published artifacts and require no API key.
 
 ```ts
 const { createMapPlatform, readPlatformState, writePlatformState } =
@@ -85,6 +85,12 @@ platform.destroy();
 ```
 
 `createMapPlatform` is asynchronous because it loads its implementation. If navigation occurs during import, destroy the returned instance instead of attaching a late map to an obsolete route. `ready` covers initial data/render setup, not finished GPU drawing or accepted upstream data. Preserve visible errors and retries.
+
+To enable street-address lookup in an embedded map, pass `addressSearch` with a displayed provider name, an optional `attributionUrl`, and an async `lookup(query, locale, signal)` that returns `AddressMatch` objects. Each result requires `label` and WGS 84 `coordinates` in `[longitude, latitude]` order. Include `locality` or the three-digit `municipalityCode` when the provider supplies it. Lookup runs only when a visitor submits the form, and the adapter should honour the abort signal. The standalone preview sends submitted addresses to Photon, which searches OpenStreetMap data. Photon may throttle requests and offers no assurance of availability. [Photon demo server documentation](https://github.com/komoot/photon#demo-server)
+
+Shared map links preserve the current map state, including layer order and a pinned observation. CSV and GeoJSON exports contain one selected or pinned observation with its measure, available release and vintage, coverage notes and source credits. For features whose verified index supplies a centre only, the GeoJSON uses `geometry: null` and records the representative coordinates separately. The comparison dialog uses the active domain and exposes years available in its loaded release. Each pane can select compatible measures in the same unit and uses the shared scale.
+
+Selecting a match opens the published walking fragment that contains the geocoded point. The panel shows walking times from the fragment's representative network origin. The 60 m/min slower and 50 m/min winter scenarios rescale the published times from 80 m/min on the same routes. The published score and route cutoff still use 80 m/min. The winter scenario includes no live maintenance, closures, snow or ice. Geocoding and walking data have separate coverage, so a matched address can have an unavailable or withheld walking estimate.
 
 The shared `PlatformState` contains `domain` (`amenity`, `atlas`, `livability`), `presentation` (`professional`, `playful`), nullable `municipalityCode`, `featureId`, `metricId` and `year`, `overlays` (Atlas/Livability domains), and a metric-ID-to-number `weights` map. Use `getState()` and `setState(patch)` for host updates. Municipal codes stay strings with leading zeroes. Weight overrides use the same fractional scale as metric defaults (`0..1`); the UI displays percentages. A zero override disables a metric, and an omitted override keeps its default. The selected historical year applies to Atlas data; Livability retains its own current dataset values.
 

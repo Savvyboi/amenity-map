@@ -1,6 +1,7 @@
 import { createMapPlatform, readPlatformState, writePlatformState } from './platform/index.ts';
 import type { MapPlatformInstance } from './platform/index.ts';
 import type { Locale } from './contracts.ts';
+import { createPhotonAddressSearch } from './platform/walking.ts';
 import { createPagesDataFetch } from './pages-data.ts';
 import './preview.css';
 import { setWorkerUrl } from 'maplibre-gl';
@@ -29,11 +30,13 @@ async function mount() {
   instance?.destroy(); instance = undefined;
   const initial = readPlatformState(new URL(location.href));
   if (datasetSelect.value === 'fixture') initial.municipalityCode = 'fixture-west';
+  const fetcher = pages ? createPagesDataFetch(dataRoot) : fetch;
   const mounted = await createMapPlatform({
     container: document.querySelector('#atlas')!,
     amenityManifestUrl: new URL(`${datasetSelect.value}/current.json`, dataRoot).href,
     platformDataUrl: new URL(platformPath, dataRoot).href,
-    ...(pages ? { fetch: createPagesDataFetch(dataRoot) } : {}),
+    fetch: fetcher,
+    addressSearch: createPhotonAddressSearch(fetcher),
     locale: localeSelect.value as Locale,
     initialState: initial,
     onStateChange(state) { if (current === generation) history.replaceState(null, '', writePlatformState(new URL(location.href), state)); },
@@ -52,4 +55,5 @@ localeSelect.addEventListener('change', () => {
 window.addEventListener('popstate', () => instance?.setState(readPlatformState(new URL(location.href))));
 document.documentElement.lang = localeSelect.value;
 void mount();
-window.addEventListener('pagehide', () => { generation++; instance?.destroy(); });
+window.addEventListener('pagehide', () => { generation++; instance?.destroy(); instance = undefined; });
+window.addEventListener('pageshow', event => { if (event.persisted) void mount(); });

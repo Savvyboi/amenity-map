@@ -1,0 +1,12 @@
+.map-platform .mp-address-search { display: grid; gap: .45rem; margin-block: 0 .95rem; }
+.map-platform .mp-address-search .mp-label { margin: 0; }
+.map-platform .mp-address-search > .mp-button { justify-self: start; }
+.map-platform .mp-address-search .mp-muted { margin: 0; }
+.map-platform .mp-walk-audit { padding-block: .5rem; }
+.map-platform .mp-walk-audit summary { cursor: pointer; font-weight: 600; }
+.map-platform .mp-walk-category { padding-block: .6rem; border-bottom: 1px solid var(--mp-line); }
+.map-platform .mp-walk-category h4 { margin-block: 0 .3rem; }
+.map-platform .mp-walk-places { list-style: none; padding: 0; margin: 0; font-size: .875rem; }
+.map-platform .mp-walk-places li + li { margin-top: .45rem; }
+.map-platform .mp-walk-cross { display: block; }
+.map-platform .mp-address-marker { width: 1rem; height: 1rem; border-radius: 50%; background: #a63230; border: 2px solid white; box-shadow: 0 0 0 1px #762220; pointer-events: none; }
