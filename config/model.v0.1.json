@@ -1,0 +1,16 @@
+{
+  "model_id": "fi-amenity-access-v0.1",
+  "analysis_crs": "EPSG:3067",
+  "access_grid_m": 250,
+  "population_source_grid_m": 1000,
+  "walking_speed_m_per_min": 80,
+  "amenity_cutoff_s": 1800,
+  "nearby_cutoff_s": 900,
+  "nearest_share": 0.85,
+  "choice_share": 0.15,
+  "weights": { "groceries": 0.25, "errands": 0.1, "health": 0.1, "community": 0.25, "food_drink": 0.15, "recreation": 0.15 },
+  "choice_targets": { "groceries": 2, "errands": 2, "health": 1, "community": 1, "food_drink": 3, "recreation": 2 },
+  "decay_points_s": [[0, 1], [300, 1], [900, 0.5], [1800, 0]],
+  "access_band_upper_bounds": [[25, "poor"], [45, "limited"], [65, "moderate"], [80, "strong"], [101, "very_strong"]],
+  "oasis": { "min_score": 70, "min_categories": 4, "required_categories": ["groceries", "community"], "min_distinct_places": 5 }
+}

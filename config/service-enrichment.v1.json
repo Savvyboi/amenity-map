@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "core_manifest": "public/data/livability-core/releases/core-55c06ba75ee58025e355/manifest.json",
+  "core_manifest_sha256": "9b6d25cce07b2b7b20a0f8ab63fc65944d7dfdfb0c62e6edeeb33b0cb63ecb64",
+  "cities_config": "config/livability-cities.json",
+  "schools_year": 2025,
+  "school_registry_types": ["11", "19"],
+  "school_operating_status": "0",
+  "metro_city_codes": ["049", "091", "092", "235"],
+  "metro_taxonomy": {
+    "daycare": {
+      "58": "arabiankielinen päivähoito",
+      "151": "englanninkielinen päivähoito",
+      "164": "espanjankielinen päivähoito",
+      "188": "hepreankielinen päivähoito",
+      "569": "ranskankielinen päivähoito",
+      "603": "ruotsinkielinen päivähoito",
+      "607": "saamenkielinen päivähoito",
+      "614": "saksankielinen päivähoito",
+      "663": "suomenkielinen päivähoito",
+      "773": "venäjänkielinen päivähoito",
+      "795": "vironkielinen päivähoito"
+    },
+    "primary_care": {"703": "terveysasemat"},
+    "civic_counter": {"809": "asiointipisteet, yleisneuvonta ja yhteispalvelu"},
+    "public_library": {"813": "yleiset kirjastot"}
+  },
+  "tampere_code": "837",
+  "metro_general_civic_counter_ids": [28457, 43141, 44459, 44462, 50581, 53503, 53542, 53543, 53545, 61461, 63873, 73317, 7411, 78730],
+  "metro_health_excluded_ids": [69221],
+  "metro_library_excluded_ids": [8231, 8253, 8336, 8360, 8367],
+  "max_shard_bytes": 5000000
+}

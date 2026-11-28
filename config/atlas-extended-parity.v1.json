@@ -1,0 +1,33 @@
+{
+  "metrics": [
+    {"id":"aa","direction":"higher_is_better","default_weight":0.3,"p05":0,"p95":100},
+    {"id":"bb","direction":"lower_is_better","default_weight":0.3,"p05":10,"p95":90},
+    {"id":"cc","direction":"higher_is_better","default_weight":0.4,"p05":5,"p95":5},
+    {"id":"nn","direction":"neutral","default_weight":1,"p05":0,"p95":100}
+  ],
+  "quality_cases": [
+    {"values":{"aa":100,"bb":10,"cc":5,"nn":99},"weights":{},"expected":{"score":80,"coverage":1}},
+    {"values":{"aa":100,"bb":null,"cc":null},"weights":{},"expected":{"score":null,"coverage":0.3}},
+    {"values":{"aa":100,"bb":90,"cc":null},"weights":{},"expected":{"score":50,"coverage":0.6}},
+    {"values":{"aa":80,"bb":30,"cc":null},"weights":{},"expected":{"score":77.5,"coverage":0.6}},
+    {"values":{"aa":42},"weights":{"aa":0.5,"bb":0.5,"cc":0},"expected":{"score":42,"coverage":0.5}},
+    {"values":{"aa":42},"weights":{"aa":0.499,"bb":0.501,"cc":0},"expected":{"score":null,"coverage":0.499}},
+    {"values":{"aa":0,"bb":90,"cc":null},"weights":{"aa":0,"bb":0,"cc":0},"expected":{"score":null,"coverage":0}},
+    {"values":{"aa":1000,"bb":-100,"cc":999},"weights":{},"expected":{"score":80,"coverage":1}},
+    {"values":{"aa":0.05},"weights":{"aa":1,"bb":0,"cc":0},"expected":{"score":0.1,"coverage":1}}
+  ],
+  "compare_cases": [
+    [100,100.4,"higher_is_better","tie"], [100,101,"higher_is_better","b"],
+    [100,101,"lower_is_better","a"], [0,0,"higher_is_better","tie"],
+    [0,0.001,"lower_is_better","a"], [-100,-100.4,"higher_is_better","tie"],
+    [-100,-102,"higher_is_better","a"], [null,0,"higher_is_better","tie"],
+    [0,null,"lower_is_better","tie"], [10,100,"neutral","tie"]
+  ],
+  "rows": [
+    {"pno":"00100","names":{"fi":"A","en":"A","sv":"A"},"municipality_code":"091","subregion_code":"011","region_code":"01","quality_index":null,"metrics":{"aa":0,"bb":0,"cc":1,"nn":null}},
+    {"pno":"00120","names":{"fi":"B","en":"B","sv":"B"},"municipality_code":"091","subregion_code":"011","region_code":"01","quality_index":null,"metrics":{"aa":10,"bb":10,"cc":1,"nn":null}},
+    {"pno":"00130","names":{"fi":"C","en":"C","sv":"C"},"municipality_code":"091","subregion_code":"011","region_code":"01","quality_index":null,"metrics":{"aa":null,"bb":5,"cc":1,"nn":null}},
+    {"pno":"00140","names":{"fi":"D","en":"D","sv":"D"},"municipality_code":"091","subregion_code":"011","region_code":"01","quality_index":null,"metrics":{"aa":5,"bb":5,"cc":1,"nn":null}},
+    {"pno":"00150","names":{"fi":"E","en":"E","sv":"E"},"municipality_code":"091","subregion_code":"011","region_code":"01","quality_index":null,"metrics":{"aa":null,"bb":null,"cc":null,"nn":null}}
+  ]
+}

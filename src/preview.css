@@ -1,0 +1,11 @@
+:root { font-family: 'Segoe UI', system-ui, sans-serif; color: #f0e0b9; background: #17241d; font-synthesis: none; }
+body { margin: 0; background: radial-gradient(ellipse at 40% 15%, #3b4733, #18271f 65%, #101b17); min-height: 100vh; }
+.preview-header { display: flex; justify-content: space-between; gap: 2rem; align-items: center; max-width: 1440px; padding: 1.5rem 2rem; margin: auto; }
+.preview-brand { color: #e5cc8c; font-family: Georgia, 'Times New Roman', serif; font-size: 1.2rem; font-weight: 500; text-decoration: none; letter-spacing: .025em; }
+.preview-brand span { display: block; margin-top: .25rem; color: #bbbea5; font-family: 'Segoe UI',sans-serif; font-size: .875rem; font-weight: 400; letter-spacing: 0; }
+.preview-header nav { display: flex; gap: 1rem; }
+.preview-header label { font-size: .875rem; color: #c4bd9f; }
+.preview-header select { display: block; padding: .5rem .7rem; border: 1px solid #9f8954; border-radius: .2rem; background: #eaddb5; color: #3f3724; font: inherit; min-height: 2.75rem; box-shadow: 0 1px 3px #0a130d; }
+main { max-width: 1440px; margin: auto; padding: 0 2rem 1rem; }
+.preview-note { max-width: 60rem; font-size: .875rem; line-height: 1.6; color: #b4baa7; margin-top: 1.3rem; }
+@media (max-width: 760px) { .preview-header { flex-direction: column; align-items: flex-start; padding: 1rem; gap: 1rem; } main { padding: 0 .65rem 1rem; } .preview-header nav { flex-wrap: wrap; } }

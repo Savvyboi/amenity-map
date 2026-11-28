@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "scope": "Twenty target municipalities from the supplied specification. Bounding boxes are approximate preview extents, not official municipal boundaries.",
+  "cities": [
+    {"slug":"helsinki","kunta":"091","names":{"fi":"Helsinki","en":"Helsinki","sv":"Helsingfors"},"center":[24.9384,60.1699],"bbox":[24.75,60.10,25.25,60.35],"tier":"enriched"},
+    {"slug":"espoo","kunta":"049","names":{"fi":"Espoo","en":"Espoo","sv":"Esbo"},"center":[24.6559,60.2055],"bbox":[24.35,60.10,24.94,60.45],"tier":"enriched"},
+    {"slug":"tampere","kunta":"837","names":{"fi":"Tampere","en":"Tampere","sv":"Tammerfors"},"center":[23.761,61.4978],"bbox":[23.50,61.40,24.10,61.70],"tier":"enriched"},
+    {"slug":"vantaa","kunta":"092","names":{"fi":"Vantaa","en":"Vantaa","sv":"Vanda"},"center":[25.0378,60.2934],"bbox":[24.70,60.20,25.25,60.45],"tier":"enriched"},
+    {"slug":"oulu","kunta":"564","names":{"fi":"Oulu","en":"Oulu","sv":"Uleåborg"},"center":[25.4651,65.0121],"bbox":[25.20,64.85,25.85,65.25],"tier":"enriched"},
+    {"slug":"turku","kunta":"853","names":{"fi":"Turku","en":"Turku","sv":"Åbo"},"center":[22.2666,60.4518],"bbox":[22.05,60.30,22.50,60.65],"tier":"enriched"},
+    {"slug":"jyvaskyla","kunta":"179","names":{"fi":"Jyväskylä","en":"Jyväskylä","sv":"Jyväskylä"},"center":[25.7473,62.2426],"bbox":[25.50,62.10,26.00,62.45],"tier":"core"},
+    {"slug":"kuopio","kunta":"297","names":{"fi":"Kuopio","en":"Kuopio","sv":"Kuopio"},"center":[27.6782,62.8924],"bbox":[27.40,62.70,27.95,63.15],"tier":"core"},
+    {"slug":"lahti","kunta":"398","names":{"fi":"Lahti","en":"Lahti","sv":"Lahtis"},"center":[25.6615,60.9827],"bbox":[25.40,60.85,25.95,61.20],"tier":"core"},
+    {"slug":"pori","kunta":"609","names":{"fi":"Pori","en":"Pori","sv":"Björneborg"},"center":[21.7974,61.4851],"bbox":[21.55,61.30,22.10,61.70],"tier":"core"},
+    {"slug":"joensuu","kunta":"167","names":{"fi":"Joensuu","en":"Joensuu","sv":"Joensuu"},"center":[29.7639,62.601],"bbox":[29.50,62.40,30.05,62.80],"tier":"core"},
+    {"slug":"kouvola","kunta":"286","names":{"fi":"Kouvola","en":"Kouvola","sv":"Kouvola"},"center":[26.7042,60.8681],"bbox":[26.40,60.65,27.00,61.10],"tier":"core"},
+    {"slug":"lappeenranta","kunta":"405","names":{"fi":"Lappeenranta","en":"Lappeenranta","sv":"Villmanstrand"},"center":[28.1887,61.0587],"bbox":[27.95,60.90,28.55,61.25],"tier":"core"},
+    {"slug":"vaasa","kunta":"905","names":{"fi":"Vaasa","en":"Vaasa","sv":"Vasa"},"center":[21.6158,63.0951],"bbox":[21.40,62.95,21.95,63.30],"tier":"core"},
+    {"slug":"hameenlinna","kunta":"109","names":{"fi":"Hämeenlinna","en":"Hämeenlinna","sv":"Tavastehus"},"center":[24.4643,60.9959],"bbox":[24.20,60.80,24.80,61.20],"tier":"core"},
+    {"slug":"seinajoki","kunta":"743","names":{"fi":"Seinäjoki","en":"Seinäjoki","sv":"Seinäjoki"},"center":[22.8403,62.7903],"bbox":[22.55,62.60,23.15,63.00],"tier":"core"},
+    {"slug":"rovaniemi","kunta":"698","names":{"fi":"Rovaniemi","en":"Rovaniemi","sv":"Rovaniemi"},"center":[25.7294,66.5039],"bbox":[25.40,66.30,26.10,66.75],"tier":"core"},
+    {"slug":"porvoo","kunta":"638","names":{"fi":"Porvoo","en":"Porvoo","sv":"Borgå"},"center":[25.6635,60.3928],"bbox":[25.40,60.25,25.95,60.60],"tier":"core"},
+    {"slug":"mikkeli","kunta":"491","names":{"fi":"Mikkeli","en":"Mikkeli","sv":"S:t Michel"},"center":[27.2739,61.6875],"bbox":[27.00,61.50,27.60,61.90],"tier":"core"},
+    {"slug":"salo","kunta":"734","names":{"fi":"Salo","en":"Salo","sv":"Salo"},"center":[23.1256,60.3836],"bbox":[22.85,60.20,23.45,60.60],"tier":"core"}
+  ]
+}

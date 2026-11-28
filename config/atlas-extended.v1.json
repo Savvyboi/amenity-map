@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "measurement_year": 2024,
+  "boundary_year": 2026,
+  "summary_fields": ["he_vakiy", "he_kika", "hr_mtu", "tr_mtu", "te_taly", "te_takk", "te_as_valj", "ra_asunn", "ra_as_kpa", "pt_tyoll", "pt_tyott"],
+  "similarity_fields": ["he_vakiy", "he_kika", "hr_mtu", "tr_mtu", "te_taly", "te_takk", "te_as_valj", "ra_asunn", "ra_as_kpa", "pt_tyoll", "pt_tyott"],
+  "quality_policy": "All Paavo contextual metrics are neutral with zero default weight; no demographic quality index is published.",
+  "similarity_min_shared_fraction": 0.5,
+  "artifact_max_bytes": 5000000,
+  "summary_max_gzip_bytes": 500000,
+  "detail_max_gzip_bytes": 500000,
+  "native_join_policy": {
+    "prices_postal": "native-only: postal classification 2022; no identity join to 2026",
+    "prices_municipal": "native-only: municipality classification 2015; no identity join to 2026",
+    "rents": "native-only: source-defined 2026 rental markets, including combined Espoo-Kauniainen; do not infer municipality/postal coverage",
+    "vital": "municipality-context-only: official 2026 municipal series, not postal estimates"
+  }
+}

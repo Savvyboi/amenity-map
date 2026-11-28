@@ -1,0 +1,14 @@
+certifi==2026.10.23
+h3==4.5.1
+charset-normalizer==3.5.2
+idna==3.20
+numpy==2.5.5
+osmium==4.3.2
+pillow==13.0.0
+pmtiles==3.8.1
+pyproj==3.8.0
+pyshp==3.0.3
+requests==2.34.2
+scipy==1.18.1
+shapely==2.2.0
+urllib3==2.8.0

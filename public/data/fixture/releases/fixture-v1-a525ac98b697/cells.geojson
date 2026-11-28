@@ -1,0 +1,1925 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "fixture-0-0",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.22,
+              60.43
+            ],
+            [
+              22.2245,
+              60.43
+            ],
+            [
+              22.2245,
+              60.432245
+            ],
+            [
+              22.22,
+              60.432245
+            ],
+            [
+              22.22,
+              60.43
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-0-0",
+        "municipality_code": "fixture-west",
+        "score": 54.81770833333333,
+        "band": "moderate",
+        "land_context": "water",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-0-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.22,
+              60.432245
+            ],
+            [
+              22.2245,
+              60.432245
+            ],
+            [
+              22.2245,
+              60.43449
+            ],
+            [
+              22.22,
+              60.43449
+            ],
+            [
+              22.22,
+              60.432245
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-0-1",
+        "municipality_code": "fixture-west",
+        "score": 69.0625,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-0-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.22,
+              60.43449
+            ],
+            [
+              22.2245,
+              60.43449
+            ],
+            [
+              22.2245,
+              60.436735
+            ],
+            [
+              22.22,
+              60.436735
+            ],
+            [
+              22.22,
+              60.43449
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-0-2",
+        "municipality_code": "fixture-west",
+        "score": 82.75,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-0-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.22,
+              60.436735
+            ],
+            [
+              22.2245,
+              60.436735
+            ],
+            [
+              22.2245,
+              60.43898
+            ],
+            [
+              22.22,
+              60.43898
+            ],
+            [
+              22.22,
+              60.436735
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-0-3",
+        "municipality_code": "fixture-west",
+        "score": 81.203125,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-0-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.22,
+              60.43898
+            ],
+            [
+              22.2245,
+              60.43898
+            ],
+            [
+              22.2245,
+              60.441225
+            ],
+            [
+              22.22,
+              60.441225
+            ],
+            [
+              22.22,
+              60.43898
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-0-4",
+        "municipality_code": "fixture-west",
+        "score": 68.30729166666666,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-0-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.22,
+              60.441225
+            ],
+            [
+              22.2245,
+              60.441225
+            ],
+            [
+              22.2245,
+              60.44347
+            ],
+            [
+              22.22,
+              60.44347
+            ],
+            [
+              22.22,
+              60.441225
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-0-5",
+        "municipality_code": "fixture-west",
+        "score": 54.57682291666667,
+        "band": "moderate",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-1-0",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2245,
+              60.43
+            ],
+            [
+              22.229,
+              60.43
+            ],
+            [
+              22.229,
+              60.432245
+            ],
+            [
+              22.2245,
+              60.432245
+            ],
+            [
+              22.2245,
+              60.43
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-1-0",
+        "municipality_code": "fixture-west",
+        "score": 69.0625,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-1-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2245,
+              60.432245
+            ],
+            [
+              22.229,
+              60.432245
+            ],
+            [
+              22.229,
+              60.43449
+            ],
+            [
+              22.2245,
+              60.43449
+            ],
+            [
+              22.2245,
+              60.432245
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-1-1",
+        "municipality_code": "fixture-west",
+        "score": 82.9140625,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-1-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2245,
+              60.43449
+            ],
+            [
+              22.229,
+              60.43449
+            ],
+            [
+              22.229,
+              60.436735
+            ],
+            [
+              22.2245,
+              60.436735
+            ],
+            [
+              22.2245,
+              60.43449
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-1-2",
+        "municipality_code": "fixture-west",
+        "score": 92.80859375,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-1-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2245,
+              60.436735
+            ],
+            [
+              22.229,
+              60.436735
+            ],
+            [
+              22.229,
+              60.43898
+            ],
+            [
+              22.2245,
+              60.43898
+            ],
+            [
+              22.2245,
+              60.436735
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-1-3",
+        "municipality_code": "fixture-west",
+        "score": 90.71875,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-1-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2245,
+              60.43898
+            ],
+            [
+              22.229,
+              60.43898
+            ],
+            [
+              22.229,
+              60.441225
+            ],
+            [
+              22.2245,
+              60.441225
+            ],
+            [
+              22.2245,
+              60.43898
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-1-4",
+        "municipality_code": "fixture-west",
+        "score": 81.203125,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-1-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2245,
+              60.441225
+            ],
+            [
+              22.229,
+              60.441225
+            ],
+            [
+              22.229,
+              60.44347
+            ],
+            [
+              22.2245,
+              60.44347
+            ],
+            [
+              22.2245,
+              60.441225
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-1-5",
+        "municipality_code": "fixture-west",
+        "score": 68.30729166666666,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-2-0",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.229,
+              60.43
+            ],
+            [
+              22.2335,
+              60.43
+            ],
+            [
+              22.2335,
+              60.432245
+            ],
+            [
+              22.229,
+              60.432245
+            ],
+            [
+              22.229,
+              60.43
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-2-0",
+        "municipality_code": "fixture-west",
+        "score": 82.1640625,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-2-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.229,
+              60.432245
+            ],
+            [
+              22.2335,
+              60.432245
+            ],
+            [
+              22.2335,
+              60.43449
+            ],
+            [
+              22.229,
+              60.43449
+            ],
+            [
+              22.229,
+              60.432245
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-2-1",
+        "municipality_code": "fixture-west",
+        "score": 92.3984375,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-2-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.229,
+              60.43449
+            ],
+            [
+              22.2335,
+              60.43449
+            ],
+            [
+              22.2335,
+              60.436735
+            ],
+            [
+              22.229,
+              60.436735
+            ],
+            [
+              22.229,
+              60.43449
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-2-2",
+        "municipality_code": "fixture-west",
+        "score": 97.26953125,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-2-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.229,
+              60.436735
+            ],
+            [
+              22.2335,
+              60.436735
+            ],
+            [
+              22.2335,
+              60.43898
+            ],
+            [
+              22.229,
+              60.43898
+            ],
+            [
+              22.229,
+              60.436735
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-2-3",
+        "municipality_code": "fixture-west",
+        "score": 95.625,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-2-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.229,
+              60.43898
+            ],
+            [
+              22.2335,
+              60.43898
+            ],
+            [
+              22.2335,
+              60.441225
+            ],
+            [
+              22.229,
+              60.441225
+            ],
+            [
+              22.229,
+              60.43898
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-2-4",
+        "municipality_code": "fixture-west",
+        "score": 86.3203125,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-2-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.229,
+              60.441225
+            ],
+            [
+              22.2335,
+              60.441225
+            ],
+            [
+              22.2335,
+              60.44347
+            ],
+            [
+              22.229,
+              60.44347
+            ],
+            [
+              22.229,
+              60.441225
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-2-5",
+        "municipality_code": "fixture-west",
+        "score": 71.92578125,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-3-0",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2335,
+              60.43
+            ],
+            [
+              22.238,
+              60.43
+            ],
+            [
+              22.238,
+              60.432245
+            ],
+            [
+              22.2335,
+              60.432245
+            ],
+            [
+              22.2335,
+              60.43
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-3-0",
+        "municipality_code": "fixture-west",
+        "score": 80.546875,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-3-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2335,
+              60.432245
+            ],
+            [
+              22.238,
+              60.432245
+            ],
+            [
+              22.238,
+              60.43449
+            ],
+            [
+              22.2335,
+              60.43449
+            ],
+            [
+              22.2335,
+              60.432245
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-3-1",
+        "municipality_code": "fixture-west",
+        "score": 92.30859375,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-3-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2335,
+              60.43449
+            ],
+            [
+              22.238,
+              60.43449
+            ],
+            [
+              22.238,
+              60.436735
+            ],
+            [
+              22.2335,
+              60.436735
+            ],
+            [
+              22.2335,
+              60.43449
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-3-2",
+        "municipality_code": "fixture-west",
+        "score": 96.50390625,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-3-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2335,
+              60.436735
+            ],
+            [
+              22.238,
+              60.436735
+            ],
+            [
+              22.238,
+              60.43898
+            ],
+            [
+              22.2335,
+              60.43898
+            ],
+            [
+              22.2335,
+              60.436735
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-3-3",
+        "municipality_code": "fixture-west",
+        "score": 92.99609375,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-3-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2335,
+              60.43898
+            ],
+            [
+              22.238,
+              60.43898
+            ],
+            [
+              22.238,
+              60.441225
+            ],
+            [
+              22.2335,
+              60.441225
+            ],
+            [
+              22.2335,
+              60.43898
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-3-4",
+        "municipality_code": "fixture-west",
+        "score": 83.0546875,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-3-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2335,
+              60.441225
+            ],
+            [
+              22.238,
+              60.441225
+            ],
+            [
+              22.238,
+              60.44347
+            ],
+            [
+              22.2335,
+              60.44347
+            ],
+            [
+              22.2335,
+              60.441225
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-3-5",
+        "municipality_code": "fixture-west",
+        "score": 69.125,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-4-0",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.238,
+              60.43
+            ],
+            [
+              22.2425,
+              60.43
+            ],
+            [
+              22.2425,
+              60.432245
+            ],
+            [
+              22.238,
+              60.432245
+            ],
+            [
+              22.238,
+              60.43
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-4-0",
+        "municipality_code": "fixture-east",
+        "score": 63.631510416666664,
+        "band": "moderate",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-4-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.238,
+              60.432245
+            ],
+            [
+              22.2425,
+              60.432245
+            ],
+            [
+              22.2425,
+              60.43449
+            ],
+            [
+              22.238,
+              60.43449
+            ],
+            [
+              22.238,
+              60.432245
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-4-1",
+        "municipality_code": "fixture-east",
+        "score": 78.671875,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-4-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.238,
+              60.43449
+            ],
+            [
+              22.2425,
+              60.43449
+            ],
+            [
+              22.2425,
+              60.436735
+            ],
+            [
+              22.238,
+              60.436735
+            ],
+            [
+              22.238,
+              60.43449
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-4-2",
+        "municipality_code": "fixture-east",
+        "score": 90.3984375,
+        "band": "very_strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-4-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.238,
+              60.436735
+            ],
+            [
+              22.2425,
+              60.436735
+            ],
+            [
+              22.2425,
+              60.43898
+            ],
+            [
+              22.238,
+              60.43898
+            ],
+            [
+              22.238,
+              60.436735
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-4-3",
+        "municipality_code": "fixture-east",
+        "score": 78.671875,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-4-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.238,
+              60.43898
+            ],
+            [
+              22.2425,
+              60.43898
+            ],
+            [
+              22.2425,
+              60.441225
+            ],
+            [
+              22.238,
+              60.441225
+            ],
+            [
+              22.238,
+              60.43898
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-4-4",
+        "municipality_code": "fixture-east",
+        "score": 63.631510416666664,
+        "band": "moderate",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-4-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.238,
+              60.441225
+            ],
+            [
+              22.2425,
+              60.441225
+            ],
+            [
+              22.2425,
+              60.44347
+            ],
+            [
+              22.238,
+              60.44347
+            ],
+            [
+              22.238,
+              60.441225
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-4-5",
+        "municipality_code": "fixture-east",
+        "score": 49.95052083333333,
+        "band": "moderate",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-5-0",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2425,
+              60.43
+            ],
+            [
+              22.247,
+              60.43
+            ],
+            [
+              22.247,
+              60.432245
+            ],
+            [
+              22.2425,
+              60.432245
+            ],
+            [
+              22.2425,
+              60.43
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-5-0",
+        "municipality_code": "fixture-east",
+        "score": 54.28645833333333,
+        "band": "moderate",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-5-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2425,
+              60.432245
+            ],
+            [
+              22.247,
+              60.432245
+            ],
+            [
+              22.247,
+              60.43449
+            ],
+            [
+              22.2425,
+              60.43449
+            ],
+            [
+              22.2425,
+              60.432245
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-5-1",
+        "municipality_code": "fixture-east",
+        "score": 66.66666666666666,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-5-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2425,
+              60.43449
+            ],
+            [
+              22.247,
+              60.43449
+            ],
+            [
+              22.247,
+              60.436735
+            ],
+            [
+              22.2425,
+              60.436735
+            ],
+            [
+              22.2425,
+              60.43449
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-5-2",
+        "municipality_code": "fixture-east",
+        "score": 79.5390625,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-5-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2425,
+              60.436735
+            ],
+            [
+              22.247,
+              60.436735
+            ],
+            [
+              22.247,
+              60.43898
+            ],
+            [
+              22.2425,
+              60.43898
+            ],
+            [
+              22.2425,
+              60.436735
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-5-3",
+        "municipality_code": "fixture-east",
+        "score": 66.66666666666666,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-5-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2425,
+              60.43898
+            ],
+            [
+              22.247,
+              60.43898
+            ],
+            [
+              22.247,
+              60.441225
+            ],
+            [
+              22.2425,
+              60.441225
+            ],
+            [
+              22.2425,
+              60.43898
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-5-4",
+        "municipality_code": "fixture-east",
+        "score": 54.28645833333333,
+        "band": "moderate",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-5-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2425,
+              60.441225
+            ],
+            [
+              22.247,
+              60.441225
+            ],
+            [
+              22.247,
+              60.44347
+            ],
+            [
+              22.2425,
+              60.44347
+            ],
+            [
+              22.2425,
+              60.441225
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-5-5",
+        "municipality_code": "fixture-east",
+        "score": 42.26171875,
+        "band": "limited",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-6-0",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.247,
+              60.43
+            ],
+            [
+              22.2515,
+              60.43
+            ],
+            [
+              22.2515,
+              60.432245
+            ],
+            [
+              22.247,
+              60.432245
+            ],
+            [
+              22.247,
+              60.43
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-6-0",
+        "municipality_code": "fixture-east",
+        "score": 42.26171875,
+        "band": "limited",
+        "land_context": "countryside",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-6-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.247,
+              60.432245
+            ],
+            [
+              22.2515,
+              60.432245
+            ],
+            [
+              22.2515,
+              60.43449
+            ],
+            [
+              22.247,
+              60.43449
+            ],
+            [
+              22.247,
+              60.432245
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-6-1",
+        "municipality_code": "fixture-east",
+        "score": 54.28645833333333,
+        "band": "moderate",
+        "land_context": "countryside",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-6-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.247,
+              60.43449
+            ],
+            [
+              22.2515,
+              60.43449
+            ],
+            [
+              22.2515,
+              60.436735
+            ],
+            [
+              22.247,
+              60.436735
+            ],
+            [
+              22.247,
+              60.43449
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-6-2",
+        "municipality_code": "fixture-east",
+        "score": 66.66666666666666,
+        "band": "strong",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-6-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.247,
+              60.436735
+            ],
+            [
+              22.2515,
+              60.436735
+            ],
+            [
+              22.2515,
+              60.43898
+            ],
+            [
+              22.247,
+              60.43898
+            ],
+            [
+              22.247,
+              60.436735
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-6-3",
+        "municipality_code": "fixture-east",
+        "score": 54.28645833333333,
+        "band": "moderate",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-6-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.247,
+              60.43898
+            ],
+            [
+              22.2515,
+              60.43898
+            ],
+            [
+              22.2515,
+              60.441225
+            ],
+            [
+              22.247,
+              60.441225
+            ],
+            [
+              22.247,
+              60.43898
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-6-4",
+        "municipality_code": "fixture-east",
+        "score": 42.26171875,
+        "band": "limited",
+        "land_context": "natural",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-6-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.247,
+              60.441225
+            ],
+            [
+              22.2515,
+              60.441225
+            ],
+            [
+              22.2515,
+              60.44347
+            ],
+            [
+              22.247,
+              60.44347
+            ],
+            [
+              22.247,
+              60.441225
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-6-5",
+        "municipality_code": "fixture-east",
+        "score": 31.278645833333336,
+        "band": "limited",
+        "land_context": "natural",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-7-0",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2515,
+              60.43
+            ],
+            [
+              22.256,
+              60.43
+            ],
+            [
+              22.256,
+              60.432245
+            ],
+            [
+              22.2515,
+              60.432245
+            ],
+            [
+              22.2515,
+              60.43
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-7-0",
+        "municipality_code": "fixture-east",
+        "score": 31.278645833333336,
+        "band": "limited",
+        "land_context": "countryside",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-7-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2515,
+              60.432245
+            ],
+            [
+              22.256,
+              60.432245
+            ],
+            [
+              22.256,
+              60.43449
+            ],
+            [
+              22.2515,
+              60.43449
+            ],
+            [
+              22.2515,
+              60.432245
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-7-1",
+        "municipality_code": "fixture-east",
+        "score": 42.26171875,
+        "band": "limited",
+        "land_context": "countryside",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-7-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2515,
+              60.43449
+            ],
+            [
+              22.256,
+              60.43449
+            ],
+            [
+              22.256,
+              60.436735
+            ],
+            [
+              22.2515,
+              60.436735
+            ],
+            [
+              22.2515,
+              60.43449
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-7-2",
+        "municipality_code": "fixture-east",
+        "score": 54.28645833333333,
+        "band": "moderate",
+        "land_context": "residential_mixed",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-7-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2515,
+              60.436735
+            ],
+            [
+              22.256,
+              60.436735
+            ],
+            [
+              22.256,
+              60.43898
+            ],
+            [
+              22.2515,
+              60.43898
+            ],
+            [
+              22.2515,
+              60.436735
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-7-3",
+        "municipality_code": "fixture-east",
+        "score": null,
+        "band": "unknown",
+        "land_context": "residential_mixed",
+        "quality": "limited",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-7-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2515,
+              60.43898
+            ],
+            [
+              22.256,
+              60.43898
+            ],
+            [
+              22.256,
+              60.441225
+            ],
+            [
+              22.2515,
+              60.441225
+            ],
+            [
+              22.2515,
+              60.43898
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-7-4",
+        "municipality_code": "fixture-east",
+        "score": 31.278645833333336,
+        "band": "limited",
+        "land_context": "natural",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fixture-7-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.2515,
+              60.441225
+            ],
+            [
+              22.256,
+              60.441225
+            ],
+            [
+              22.256,
+              60.44347
+            ],
+            [
+              22.2515,
+              60.44347
+            ],
+            [
+              22.2515,
+              60.441225
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "cell_id": "fixture-7-5",
+        "municipality_code": "fixture-east",
+        "score": 20.518229166666668,
+        "band": "poor",
+        "land_context": "natural",
+        "quality": "complete",
+        "oasis_eligible": false
+      }
+    }
+  ]
+}

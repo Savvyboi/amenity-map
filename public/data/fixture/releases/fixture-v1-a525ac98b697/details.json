@@ -1,0 +1,5135 @@
+{
+  "fixture-0-0": {
+    "cell_id": "fixture-0-0",
+    "municipality_code": "fixture-west",
+    "score": 54.81770833333333,
+    "band": "moderate",
+    "land_context": "water",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.578125,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.7421875,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.3671875,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 1312.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-0-1": {
+    "cell_id": "fixture-0-1",
+    "municipality_code": "fixture-west",
+    "score": 69.0625,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.72265625,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.890625,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.4713541666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 1125.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-0-2": {
+    "cell_id": "fixture-0-2",
+    "municipality_code": "fixture-west",
+    "score": 82.75,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.8671875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.9390624999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.6140625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-0-3": {
+    "cell_id": "fixture-0-3",
+    "municipality_code": "fixture-west",
+    "score": 81.203125,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9835937499999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.72265625,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.75078125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 1125.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-0-4": {
+    "cell_id": "fixture-0-4",
+    "municipality_code": "fixture-west",
+    "score": 68.30729166666666,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.9140625,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.578125,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.7270833333333333,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.5984375,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 1312.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-0-5": {
+    "cell_id": "fixture-0-5",
+    "municipality_code": "fixture-west",
+    "score": 54.57682291666667,
+    "band": "moderate",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.75859375,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.4432291666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.58125,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.4557291666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 1500.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-1-0": {
+    "cell_id": "fixture-1-0",
+    "municipality_code": "fixture-west",
+    "score": 69.0625,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.72265625,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.890625,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.4713541666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 1125.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-1-1": {
+    "cell_id": "fixture-1-1",
+    "municipality_code": "fixture-west",
+    "score": 82.9140625,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.8671875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.95,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.6140625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-1-2": {
+    "cell_id": "fixture-1-2",
+    "municipality_code": "fixture-west",
+    "score": 92.80859375,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 1.0,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.9249999999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.9468749999999999,
+        "nearest_time_s": 0.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 0.0
+          },
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.76953125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 750.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-1-3": {
+    "cell_id": "fixture-1-3",
+    "municipality_code": "fixture-west",
+    "score": 90.71875,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9953124999999999,
+        "nearest_time_s": 0.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 0.0
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.8671875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "health": {
+        "score": 1.0,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.9390624999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.903125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-1-4": {
+    "cell_id": "fixture-1-4",
+    "municipality_code": "fixture-west",
+    "score": 81.203125,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9835937499999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.72265625,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.75078125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 1125.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-1-5": {
+    "cell_id": "fixture-1-5",
+    "municipality_code": "fixture-west",
+    "score": 68.30729166666666,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.9140625,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.578125,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.7270833333333333,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.5984375,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 1312.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-2-0": {
+    "cell_id": "fixture-2-0",
+    "municipality_code": "fixture-west",
+    "score": 82.1640625,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9140625,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.8671875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.9390624999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.6140625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-2-1": {
+    "cell_id": "fixture-2-1",
+    "municipality_code": "fixture-west",
+    "score": 92.3984375,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9835937499999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.9249999999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.9468749999999999,
+        "nearest_time_s": 0.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 0.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.76953125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 750.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-2-2": {
+    "cell_id": "fixture-2-2",
+    "municipality_code": "fixture-west",
+    "score": 97.26953125,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9953124999999999,
+        "nearest_time_s": 0.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 0.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.9249999999999999,
+        "nearest_time_s": 0.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 0.0
+          }
+        ]
+      },
+      "health": {
+        "score": 1.0,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "community": {
+        "score": 1.0,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.95,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.92578125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 562.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-2-3": {
+    "cell_id": "fixture-2-3",
+    "municipality_code": "fixture-west",
+    "score": 95.625,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 1.0,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.9249999999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "health": {
+        "score": 1.0,
+        "nearest_time_s": 0.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 0.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.890625,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.9718749999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 750.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-2-4": {
+    "cell_id": "fixture-2-4",
+    "municipality_code": "fixture-west",
+    "score": 86.3203125,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.8671875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "health": {
+        "score": 1.0,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.7421875,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.903125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-2-5": {
+    "cell_id": "fixture-2-5",
+    "municipality_code": "fixture-west",
+    "score": 71.92578125,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.72265625,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.59375,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.75078125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 1125.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-3-0": {
+    "cell_id": "fixture-3-0",
+    "municipality_code": "fixture-west",
+    "score": 80.546875,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.75859375,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.72265625,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.76953125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 750.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-3-1": {
+    "cell_id": "fixture-3-1",
+    "municipality_code": "fixture-west",
+    "score": 92.30859375,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9140625,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.8671875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "community": {
+        "score": 1.0,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.9390624999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.92578125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 562.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-3-2": {
+    "cell_id": "fixture-3-2",
+    "municipality_code": "fixture-west",
+    "score": 96.50390625,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9835937499999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.9249999999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "community": {
+        "score": 1.0,
+        "nearest_time_s": 0.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 0.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.890625,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.9953124999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 375.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-3-3": {
+    "cell_id": "fixture-3-3",
+    "municipality_code": "fixture-west",
+    "score": 92.99609375,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.8671875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "health": {
+        "score": 1.0,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "community": {
+        "score": 1.0,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.7421875,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.9835937499999999,
+        "nearest_time_s": 0.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 0.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 562.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-3-4": {
+    "cell_id": "fixture-3-4",
+    "municipality_code": "fixture-west",
+    "score": 83.0546875,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.72265625,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.59375,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.9718749999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 750.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-3-5": {
+    "cell_id": "fixture-3-5",
+    "municipality_code": "fixture-west",
+    "score": 69.125,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.578125,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.4552083333333333,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.903125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-4-0": {
+    "cell_id": "fixture-4-0",
+    "municipality_code": "fixture-east",
+    "score": 63.631510416666664,
+    "band": "moderate",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.60625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.578125,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.4552083333333333,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.76953125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 750.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-4-1": {
+    "cell_id": "fixture-4-1",
+    "municipality_code": "fixture-east",
+    "score": 78.671875,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.75859375,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.72265625,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.59375,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.92578125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 562.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-4-2": {
+    "cell_id": "fixture-4-2",
+    "municipality_code": "fixture-east",
+    "score": 90.3984375,
+    "band": "very_strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.9140625,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.8671875,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "community": {
+        "score": 1.0,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 187.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.7421875,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.9953124999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 375.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-4-3": {
+    "cell_id": "fixture-4-3",
+    "municipality_code": "fixture-east",
+    "score": 78.671875,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.75859375,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.72265625,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.59375,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.92578125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 562.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-4-4": {
+    "cell_id": "fixture-4-4",
+    "municipality_code": "fixture-east",
+    "score": 63.631510416666664,
+    "band": "moderate",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.60625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.578125,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.4552083333333333,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.76953125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 750.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-4-5": {
+    "cell_id": "fixture-4-5",
+    "municipality_code": "fixture-east",
+    "score": 49.95052083333333,
+    "band": "moderate",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.46354166666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.4432291666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.35624999999999996,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.6140625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-5-0": {
+    "cell_id": "fixture-5-0",
+    "municipality_code": "fixture-east",
+    "score": 54.28645833333333,
+    "band": "moderate",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.46354166666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.4432291666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.35624999999999996,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.903125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-5-1": {
+    "cell_id": "fixture-5-1",
+    "municipality_code": "fixture-east",
+    "score": 66.66666666666666,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.60625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.578125,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.4552083333333333,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.9718749999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 750.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-5-2": {
+    "cell_id": "fixture-5-2",
+    "municipality_code": "fixture-east",
+    "score": 79.5390625,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": true,
+    "categories": {
+      "groceries": {
+        "score": 0.75859375,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.72265625,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.9375,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 375.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.59375,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.9835937499999999,
+        "nearest_time_s": 0.0,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 0.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 562.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-5-3": {
+    "cell_id": "fixture-5-3",
+    "municipality_code": "fixture-east",
+    "score": 66.66666666666666,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.60625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.578125,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.4552083333333333,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.9718749999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 750.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-5-4": {
+    "cell_id": "fixture-5-4",
+    "municipality_code": "fixture-east",
+    "score": 54.28645833333333,
+    "band": "moderate",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.46354166666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.4432291666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.35624999999999996,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.903125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-5-5": {
+    "cell_id": "fixture-5-5",
+    "municipality_code": "fixture-east",
+    "score": 42.26171875,
+    "band": "limited",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.359375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.346875,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.27083333333333337,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.2572916666666667,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1312.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.75078125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 1125.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-6-0": {
+    "cell_id": "fixture-6-0",
+    "municipality_code": "fixture-east",
+    "score": 42.26171875,
+    "band": "limited",
+    "land_context": "countryside",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.359375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.346875,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.27083333333333337,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.2572916666666667,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1312.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.75078125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 1125.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-6-1": {
+    "cell_id": "fixture-6-1",
+    "municipality_code": "fixture-east",
+    "score": 54.28645833333333,
+    "band": "moderate",
+    "land_context": "countryside",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.46354166666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.4432291666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.35624999999999996,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.903125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-6-2": {
+    "cell_id": "fixture-6-2",
+    "municipality_code": "fixture-east",
+    "score": 66.66666666666666,
+    "band": "strong",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.60625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.578125,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.78125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 562.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.4552083333333333,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.9718749999999999,
+        "nearest_time_s": 187.5,
+        "status": "reachable",
+        "within_15_min": 2,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 187.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 750.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-6-3": {
+    "cell_id": "fixture-6-3",
+    "municipality_code": "fixture-east",
+    "score": 54.28645833333333,
+    "band": "moderate",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.46354166666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.4432291666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.35624999999999996,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.903125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-6-4": {
+    "cell_id": "fixture-6-4",
+    "municipality_code": "fixture-east",
+    "score": 42.26171875,
+    "band": "limited",
+    "land_context": "natural",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.359375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.346875,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.27083333333333337,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.2572916666666667,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1312.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.75078125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 1125.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-6-5": {
+    "cell_id": "fixture-6-5",
+    "municipality_code": "fixture-east",
+    "score": 31.278645833333336,
+    "band": "limited",
+    "land_context": "natural",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.25520833333333337,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 1312.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1687.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.25052083333333336,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.16666666666666669,
+        "nearest_time_s": 1500.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.15833333333333335,
+        "nearest_time_s": 1500.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1500.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.5984375,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 1312.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-7-0": {
+    "cell_id": "fixture-7-0",
+    "municipality_code": "fixture-east",
+    "score": 31.278645833333336,
+    "band": "limited",
+    "land_context": "countryside",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.25520833333333337,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 1312.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1687.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.25052083333333336,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.16666666666666669,
+        "nearest_time_s": 1500.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.15833333333333335,
+        "nearest_time_s": 1500.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1500.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.5984375,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 1312.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-7-1": {
+    "cell_id": "fixture-7-1",
+    "municipality_code": "fixture-east",
+    "score": 42.26171875,
+    "band": "limited",
+    "land_context": "countryside",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.359375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.346875,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.27083333333333337,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.47916666666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.2572916666666667,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1312.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.75078125,
+        "nearest_time_s": 562.5,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 562.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 1125.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-7-2": {
+    "cell_id": "fixture-7-2",
+    "municipality_code": "fixture-east",
+    "score": 54.28645833333333,
+    "band": "moderate",
+    "land_context": "residential_mixed",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.46354166666666663,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.4432291666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 937.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.625,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 750.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.35624999999999996,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1125.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.903125,
+        "nearest_time_s": 375.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 375.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 937.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-7-3": {
+    "cell_id": "fixture-7-3",
+    "municipality_code": "fixture-east",
+    "score": null,
+    "band": "unknown",
+    "land_context": "residential_mixed",
+    "quality": "limited",
+    "oasis_eligible": false,
+    "categories": {},
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-7-4": {
+    "cell_id": "fixture-7-4",
+    "municipality_code": "fixture-east",
+    "score": 31.278645833333336,
+    "band": "limited",
+    "land_context": "natural",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.25520833333333337,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 1312.5
+          },
+          {
+            "place_id": "fixture:food-shop",
+            "name": "Food shop",
+            "time_s": 1687.5
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.25052083333333336,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "health": {
+        "score": 0.16666666666666669,
+        "nearest_time_s": 1500.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "community": {
+        "score": 0.375,
+        "nearest_time_s": 1125.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 1125.0
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.15833333333333335,
+        "nearest_time_s": 1500.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1500.0
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.5984375,
+        "nearest_time_s": 750.0,
+        "status": "reachable",
+        "within_15_min": 1,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 750.0
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 1312.5
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  },
+  "fixture-7-5": {
+    "cell_id": "fixture-7-5",
+    "municipality_code": "fixture-east",
+    "score": 20.518229166666668,
+    "band": "poor",
+    "land_context": "natural",
+    "quality": "complete",
+    "oasis_eligible": false,
+    "categories": {
+      "groceries": {
+        "score": 0.1541666666666667,
+        "nearest_time_s": 1500.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:market",
+            "name": "Market",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "errands": {
+        "score": 0.1541666666666667,
+        "nearest_time_s": 1500.0,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:parcel",
+            "name": "Parcel counter",
+            "time_s": 1500.0
+          }
+        ]
+      },
+      "health": {
+        "score": 0.0625,
+        "nearest_time_s": 1687.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:pharmacy",
+            "name": "Pharmacy",
+            "time_s": 1687.5
+          }
+        ]
+      },
+      "community": {
+        "score": 0.27083333333333337,
+        "nearest_time_s": 1312.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:library",
+            "name": "Public library",
+            "time_s": 1312.5
+          }
+        ]
+      },
+      "food_drink": {
+        "score": 0.059375,
+        "nearest_time_s": 1687.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:cafe",
+            "name": "Café",
+            "time_s": 1687.5
+          },
+          {
+            "place_id": "fixture:restaurant",
+            "name": "Restaurant",
+            "time_s": 1687.5
+          }
+        ]
+      },
+      "recreation": {
+        "score": 0.4557291666666667,
+        "nearest_time_s": 937.5,
+        "status": "reachable",
+        "within_15_min": 0,
+        "places": [
+          {
+            "place_id": "fixture:playground",
+            "name": "Playground",
+            "time_s": 937.5
+          },
+          {
+            "place_id": "fixture:park",
+            "name": "Park entrance",
+            "time_s": 1500.0
+          }
+        ]
+      }
+    },
+    "population": {
+      "source_resolution_m": 1000,
+      "residents": null,
+      "status": "not_loaded"
+    }
+  }
+}

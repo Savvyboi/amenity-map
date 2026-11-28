@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "release_id": "fixture-v1-a525ac98b697",
+  "kind": "fixture",
+  "publication_state": "development",
+  "model_id": "fi-amenity-access-v0.1",
+  "artifacts": {
+    "municipalities": {
+      "url": "municipalities.json",
+      "sha256": "d673ed036d5a51ed8b4046b200da868437006566b902e7e68ad42ccc8b426690",
+      "bytes": 794
+    },
+    "places": {
+      "url": "places.json",
+      "sha256": "b4dcf0dfc2de3b12b975d0a779b0dc9c8f464ce41b5bd27c609055c9ff49d196",
+      "bytes": 3576
+    },
+    "cells": {
+      "url": "cells.geojson",
+      "sha256": "1fe5f88fec30c44e4815596a52f3b5f300d8a05ebc27fe876b7d352f541fa525",
+      "bytes": 41667
+    },
+    "details": {
+      "url": "details.json",
+      "sha256": "35c5af4f00b063a942f33c2a78b129e47c958735c704078e83c8393462b4cee7",
+      "bytes": 129352
+    },
+    "context": {
+      "url": "context.geojson",
+      "sha256": "da4fdef8cb9af02eeb06a62210de10379d8883934dfa84b3ba6ea5ce77d1f148",
+      "bytes": 24006
+    }
+  },
+  "sources": [
+    {
+      "id": "synthetic-network-v1",
+      "provider": "Synthetic fixture",
+      "state": "complete",
+      "record_count": 9,
+      "scope": "fictional network only"
+    }
+  ],
+  "limitations": [
+    "Fictional places and walking network. No scores describe real locations.",
+    "Coordinates place a diagram near Finland; they are not a surveyed EPSG:3067 access grid.",
+    "No population allocation, hub clustering or hub-reach model has been implemented."
+  ],
+  "attribution": [
+    {
+      "label": "Synthetic test data",
+      "url": null,
+      "licence": "CC0-1.0"
+    }
+  ]
+}

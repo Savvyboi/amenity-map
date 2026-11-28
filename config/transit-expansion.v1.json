@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "method_version": "transit-expansion-1",
+  "service_date": "2026-11-21",
+  "cities": ["helsinki", "espoo", "vantaa"],
+  "operator": "hsl",
+  "gtfs_url": "https://infopalvelut.storage.hsldev.com/gtfs/hsl.zip",
+  "official_source_page": "https://www.hsl.fi/en/hsl/open-data",
+  "license": "CC BY 4.0",
+  "max_download_bytes": 250000000,
+  "max_uncompressed_bytes": 4000000000,
+  "max_shard_bytes": 5000000,
+  "walking_speed_m_min": 80,
+  "connector_max_m": 80,
+  "walk_cutoff_m": 1200,
+  "reach_m": 400,
+  "halo_m": 2500,
+  "osm_index": "data/intermediate/pbf/fc8c8045b40641eaa46b-v3/features.sqlite",
+  "land_index": "data/intermediate/land/6d43c524e74be446149e/land.sqlite",
+  "core_manifest": "public/data/livability-core/releases/core-55c06ba75ee58025e355/manifest.json",
+  "environment_bundle": "public/data/livability-core/bundles/core-environment-80e912dd1f7a02d23cca.json"
+}
