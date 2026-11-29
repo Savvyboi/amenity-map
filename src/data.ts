@@ -44,8 +44,8 @@ async function bytes(url: string, signal: AbortSignal, fetcher: typeof fetch, ex
 async function json(url: string, signal: AbortSignal, fetcher: typeof fetch, expected?: { sha256: string; bytes: number }): Promise<unknown> {
   return JSON.parse(new TextDecoder().decode(await bytes(url, signal, fetcher, expected)));
 }
-export async function loadImageArtifact(artifact: { url: string; sha256: string; bytes: number }, base: string, signal: AbortSignal): Promise<Blob> {
-  return new Blob([await bytes(resolveDataUrl(artifact.url, base), signal, fetch, artifact)], { type: 'image/png' });
+export async function loadImageArtifact(artifact: { url: string; sha256: string; bytes: number }, base: string, signal: AbortSignal, fetcher: typeof fetch = fetch): Promise<Blob> {
+  return new Blob([await bytes(resolveDataUrl(artifact.url, base), signal, fetcher, artifact)], { type: 'image/png' });
 }
 
 export async function loadMunicipality(catalog: Catalog, code: string, signal: AbortSignal, fetcher: typeof fetch = fetch): Promise<Dataset> {
@@ -88,25 +88,36 @@ export async function loadDataset(entry: string, signal: AbortSignal, fetcher: t
 
 async function loadManifest(manifestUrl: string, manifest: Dataset['manifest'], signal: AbortSignal, fetcher: typeof fetch): Promise<Dataset> {
   const schemas = { municipalities: municipalitiesSchema, places: placesSchema, cells: cellsSchema, details: detailsSchema, context: contextSchema };
-  const values = await Promise.all(Object.entries(schemas).map(async ([key, schema]) => {
-    const artifact = manifest.artifacts[key as keyof typeof schemas];
-    return [key, (schema as z.ZodType).parse(await json(resolveDataUrl(artifact.url, manifestUrl), signal, fetcher, artifact))] as const;
-  }));
-  const dataset = { manifest, manifestUrl, ...Object.fromEntries(values) } as Dataset;
-  for (const key of ['places', 'cells', 'context'] as const) {
+  function readArtifact(name: string, schema: z.ZodType) {
+    const artifact = manifest.artifacts[name];
+    if (!artifact) throw new Error('Missing collection artifact');
+    return json(resolveDataUrl(artifact.url, manifestUrl), signal, fetcher, artifact).then(raw => schema.parse(raw));
+  }
+  const optional = {
+    detail_index: z.record(z.string(), z.string().regex(/^detail_block_\d+_\d+$/)),
+    oases: oasesSchema,
+  };
+  async function readCollection(key: keyof typeof schemas) {
+    const schema = schemas[key];
+    const data = await readArtifact(key, schema);
+    if (key !== 'places' && key !== 'cells' && key !== 'context') return [key, data] as const;
     const shards = manifest.collection_shards?.[key] ?? [];
     if (shards.length > 128 || new Set(shards).size !== shards.length) throw new Error('Invalid regional shard list');
     for (const name of shards) {
-      const artifact = manifest.artifacts[name];
-      if (!artifact) throw new Error('Missing collection shard');
-      const raw = await json(resolveDataUrl(artifact.url, manifestUrl), signal, fetcher, artifact);
-      if (key === 'places') dataset.places.push(...placesSchema.parse(raw));
-      else if (key === 'cells') dataset.cells.features.push(...cellsSchema.parse(raw).features);
-      else dataset.context.features.push(...contextSchema.parse(raw).features);
+      const shard = await readArtifact(name, schema);
+      if (key === 'places') (data as Dataset['places']).push(...shard as Dataset['places']);
+      else if (key === 'cells' || key === 'context') {
+        (data as GeoJSON.FeatureCollection).features.push(...(shard as GeoJSON.FeatureCollection).features);
+      }
     }
+    return [key, data] as const;
   }
-  if (manifest.artifacts.detail_index) dataset.detailIndex = z.record(z.string(), z.string().regex(/^detail_block_\d+_\d+$/)).parse(await json(resolveDataUrl(manifest.artifacts.detail_index.url, manifestUrl), signal, fetcher, manifest.artifacts.detail_index));
-  if (manifest.artifacts.oases) dataset.oases = oasesSchema.parse(await json(resolveDataUrl(manifest.artifacts.oases.url, manifestUrl), signal, fetcher, manifest.artifacts.oases));
+  const [collections, detailIndex, oases] = await Promise.all([
+    Promise.all((Object.keys(schemas) as (keyof typeof schemas)[]).map(readCollection)),
+    manifest.artifacts.detail_index && readArtifact('detail_index', optional.detail_index),
+    manifest.artifacts.oases && readArtifact('oases', optional.oases),
+  ]);
+  const dataset = { manifest, manifestUrl, ...Object.fromEntries(collections), detailIndex, oases } as Dataset;
   const codes = new Set(dataset.municipalities.map(m => m.code));
   if (codes.size !== dataset.municipalities.length) throw new Error('Duplicate municipality codes');
   if (new Set(dataset.places.map(p => p.id)).size !== dataset.places.length) throw new Error('Duplicate place IDs');

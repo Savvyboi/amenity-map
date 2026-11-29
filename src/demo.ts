@@ -29,7 +29,7 @@ async function mount() {
   const current = ++generation;
   instance?.destroy(); instance = undefined;
   const initial = readPlatformState(new URL(location.href));
-  if (datasetSelect.value === 'fixture') initial.municipalityCode = 'fixture-west';
+  if (datasetSelect.value === 'fixture' && !initial.municipalityCode?.startsWith('fixture-')) initial.municipalityCode = 'fixture-west';
   const fetcher = pages ? createPagesDataFetch(dataRoot) : fetch;
   const mounted = await createMapPlatform({
     container: document.querySelector('#atlas')!,
@@ -43,6 +43,7 @@ async function mount() {
   });
   if (current !== generation) { mounted.destroy(); return; }
   instance = mounted;
+  instance.setLocale(localeSelect.value as Locale);
 }
 datasetSelect.addEventListener('change', () => {
   const next = writePlatformState(new URL(location.href), { ...readPlatformState(new URL(location.href)), municipalityCode: '853', featureId: null, metricId: null });
