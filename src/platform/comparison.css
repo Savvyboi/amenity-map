@@ -30,7 +30,7 @@
 .map-platform .mp-comparison-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .5rem .65rem; align-items: end; }
 .map-platform .mp-comparison-fields .mp-label { min-width: 0; margin: 0; }
 .map-platform .mp-comparison-fields .mp-input { margin-top: .15rem; }
-.map-platform .mp-comparison-map { height: min(50vh, 27rem); min-height: 14rem; min-width: 0; margin-block: .65rem .4rem; border: 1px solid #afc3cb; border-radius: .4rem; background: #dce8ee; }
+.map-platform .mp-comparison-map { height: min(50vh, 27rem); min-height: 14rem; min-width: 0; margin-block: .65rem .4rem; border: 1px solid var(--mp-line); border-radius: .4rem; background: var(--mp-water); }
 .map-platform .mp-comparison-map .maplibregl-canvas:focus-visible { outline: 3px solid var(--mp-accent); outline-offset: -4px; }
 .map-platform .mp-comparison-pane p { margin: .35rem 0 0; overflow-wrap: anywhere; }
 .map-platform .mp-comparison-pane .mp-comparison-result { min-height: 1.5rem; }

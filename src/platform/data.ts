@@ -4,7 +4,8 @@ import type { DomainCoverage, PlatformDataset, PlatformDomain, PlatformFeature, 
 const MAX_BYTES = 5_000_000;
 type Artifact = { sha256: string; bytes: number };
 export type PlatformRow = Omit<PlatformFeature, 'geometry'> & { geometry?: PlatformFeature['geometry']; center?: [number, number]; sourceContext?: Record<string, unknown>; sourceEvidence?: Record<string, unknown> };
-type CatalogContext = { manifestUrl: string; manifest: PlatformRelease; cache: Map<string, { metrics: PlatformDataset['metrics']; features: PlatformRow[]; limitations: string[]; attribution?: PlatformDataset['attribution']; publication_state: PlatformDataset['publication_state'] }>; searchIndex?: PlatformSearchIndex };
+type PlatformPayload = Pick<PlatformDataset, 'metrics' | 'limitations' | 'attribution' | 'publication_state'> & { features: PlatformRow[] };
+type CatalogContext = { manifestUrl: string; manifest: PlatformRelease; cache: Map<string, PlatformPayload>; searchIndex?: PlatformSearchIndex };
 export type LoadedPlatformDataset = Omit<PlatformDataset, 'features'> & {
   features: PlatformRow[];
   vectorSources?: PlatformVectorSource[];
@@ -66,40 +67,63 @@ export async function loadPlatformMunicipality(data: LoadedPlatformDataset, code
 }
 
 async function loadCatalog(catalog: CatalogContext, code: string | null, signal: AbortSignal | undefined, fetcher: typeof fetch, resolution: 'h3_r8' | 'h3_r9', selectedDomain?: PlatformDomain): Promise<LoadedPlatformDataset> {
-  if (catalog.manifest.search_index && !catalog.searchIndex) {
+  async function loadSearchIndex() {
     const artifact = catalog.manifest.search_index;
-    catalog.searchIndex = platformSearchIndexSchema.parse(await readJson(new URL(artifact.url, catalog.manifestUrl).href, signal, fetcher, artifact));
+    if (!artifact || catalog.searchIndex) return;
+    const search = platformSearchIndexSchema.parse(await readJson(new URL(artifact.url, catalog.manifestUrl).href, signal, fetcher, artifact));
     const atlas = catalog.manifest.domains.find(d => d.domain === 'atlas');
-    if (!atlas || catalog.searchIndex.areas.length !== atlas.feature_count || catalog.searchIndex.areas.some(a => !atlas.municipality_codes.includes(a.municipality_code))) throw new Error('Search index differs from platform coverage');
+    if (!atlas || search.areas.length !== atlas.feature_count || search.areas.some(a => !atlas.municipality_codes.includes(a.municipality_code))) throw new Error('Search index differs from platform coverage');
+    catalog.searchIndex = search;
   }
+  const [, loadedDomains] = await Promise.all([
+    loadSearchIndex(),
+    Promise.all(catalog.manifest.domains.map(async domain => {
+      if (selectedDomain && domain.domain !== selectedDomain) return { domain, payloads: [] };
+      const vector = domain.vector_tiles?.find(v => v.municipality_code === code);
+      const selectedArtifacts = vector ? vector.indexes.filter(a => a.spatial_resolution === resolution) : domain.artifacts.filter(a => (!a.municipality_codes || !!code && a.municipality_codes.includes(code)) && (!a.spatial_resolution || a.spatial_resolution === resolution));
+      const payloads: PlatformPayload[] = [];
+      for (const artifact of selectedArtifacts) {
+        const key = artifact.sha256, cached = catalog.cache.get(key);
+        let payload = cached;
+        if (!payload) {
+          const raw = await readJson(new URL(artifact.url, catalog.manifestUrl).href, signal, fetcher, artifact);
+          if (vector) {
+            const index = platformVectorIndexSchema.parse(raw);
+            if (index.municipality_code !== code || index.spatial_resolution !== resolution) throw new Error('Vector index differs from declared coverage');
+            const metadata = platformDatasetSchema.parse({ schema_version: 1, publication_state: index.publication_state, generated_at: index.generated_at, metrics: index.metrics, features: [], limitations: index.limitations, attribution: index.attribution });
+            const names = Object.entries(index.names);
+            payload = { ...metadata, features: index.rows.map(([id, center, observed]) => {
+              const shortId = id.split(':').at(-1);
+              return { id, domain: 'livability', municipality_code: index.municipality_code, names: Object.fromEntries(names.map(([locale, name]) => [locale, `${name} · ${shortId}`])) as PlatformFeature['names'], center, metrics: Object.fromEntries(index.metrics.map(m => [m.id, observed[m.id] ?? null])), tier: index.tier, spatial_resolution: resolution };
+            }) };
+          } else payload = platformDatasetSchema.parse(raw);
+        }
+        if (payload.publication_state !== domain.publication_state || payload.features.some(f => f.domain !== domain.domain) || payload.metrics.some(m => m.domain !== domain.domain)) throw new Error('Platform domain differs from pinned release');
+        if (payload.features.some(f => !domain.municipality_codes.includes(f.municipality_code) || artifact.municipality_codes && !artifact.municipality_codes.includes(f.municipality_code))) throw new Error('Platform features escape declared municipality coverage');
+        if (!cached) {
+          catalog.cache.set(key, payload);
+          while (catalog.cache.size > 16 || [...catalog.cache.values()].reduce((n, p) => n + p.features.length, 0) > 50_000 && catalog.cache.size > 1) catalog.cache.delete(catalog.cache.keys().next().value!);
+        }
+        payloads.push(payload);
+      }
+      return { domain, vector, payloads };
+    })),
+  ]);
   const metrics = new Map<string, PlatformDataset['metrics'][number]>(), features: PlatformRow[] = [], vectorSources: PlatformVectorSource[] = [];
   const domainCoverage: LoadedPlatformDataset['domainCoverage'] = {};
   const limitations: string[] = [];
   const attribution = new Map<string, NonNullable<PlatformDataset['attribution']>[number]>();
-  for (const domain of catalog.manifest.domains) {
-    domainCoverage[domain.domain] = { publication_state: domain.publication_state, feature_count: domain.feature_count, municipality_codes: domain.municipality_codes, limitations: domain.limitations };
-    limitations.push(...domain.limitations);
-    if (selectedDomain && domain.domain !== selectedDomain) continue;
-    const vector = domain.vector_tiles?.find(v => v.municipality_code === code);
+  for (const { domain, vector, payloads } of loadedDomains) {
+    // Some releases carry older backbone notes beside newer municipal observations.
+    const hasObservations = vector && payloads.some(p => p.features.some(f => Object.values(f.metrics).some(v => v !== null)));
+    const hasSatellite = hasObservations && payloads.some(p => p.features.some(f => f.metrics.summer_ndvi_mosaic_mean != null));
+    const notes = domain.limitations.filter(note =>
+      !(hasObservations && note.startsWith('Real H3 populated-grid backbone only. All livability indicators are unavailable')) &&
+      !(hasSatellite && note.includes('satellite measurements have not been acquired')));
+    domainCoverage[domain.domain] = { publication_state: domain.publication_state, feature_count: domain.feature_count, municipality_codes: domain.municipality_codes, limitations: notes };
+    limitations.push(...notes);
     if (vector) vectorSources.push({ ...vector, url: new URL(vector.url, catalog.manifestUrl).href, ...(vector.evidence_index ? { evidence_index: Object.fromEntries(Object.entries(vector.evidence_index).map(([key, ref]) => [key, { ...ref, url: new URL(ref.url, catalog.manifestUrl).href }])) } : {}) });
-    const selectedArtifacts = vector ? vector.indexes.filter(a => a.spatial_resolution === resolution) : domain.artifacts.filter(a => (!a.municipality_codes || !!code && a.municipality_codes.includes(code)) && (!a.spatial_resolution || a.spatial_resolution === resolution));
-    for (const artifact of selectedArtifacts) {
-      const key = artifact.sha256;
-      let payload = catalog.cache.get(key);
-      if (!payload) {
-        const raw = await readJson(new URL(artifact.url, catalog.manifestUrl).href, signal, fetcher, artifact);
-        if (vector) {
-          const index = platformVectorIndexSchema.parse(raw);
-          if (index.municipality_code !== code || index.spatial_resolution !== resolution) throw new Error('Vector index differs from declared coverage');
-          const metadata = platformDatasetSchema.parse({ schema_version: 1, publication_state: index.publication_state, generated_at: index.generated_at, metrics: index.metrics, features: [], limitations: index.limitations, attribution: index.attribution });
-          payload = { ...metadata, features: index.rows.map(([id, center, observed]) => ({ id, domain: 'livability', municipality_code: code!, names: Object.fromEntries(Object.entries(index.names).map(([locale, name]) => [locale, `${name} · ${id.split(':').at(-1)}`])) as PlatformFeature['names'], center, metrics: Object.fromEntries(index.metrics.map(m => [m.id, observed[m.id] ?? null])), tier: index.tier, spatial_resolution: resolution })) };
-        } else payload = platformDatasetSchema.parse(raw);
-        // Cache only a verified artifact; aborted consumers may reuse it on a later selection.
-        catalog.cache.set(key, payload);
-        while (catalog.cache.size > 16 || [...catalog.cache.values()].reduce((n, p) => n + p.features.length, 0) > 50_000 && catalog.cache.size > 1) catalog.cache.delete(catalog.cache.keys().next().value!);
-      }
-      if (payload.publication_state !== domain.publication_state || payload.features.some(f => f.domain !== domain.domain) || payload.metrics.some(m => m.domain !== domain.domain)) throw new Error('Platform domain differs from pinned release');
-      if (payload.features.some(f => !domain.municipality_codes.includes(f.municipality_code) || artifact.municipality_codes && !artifact.municipality_codes.includes(f.municipality_code))) throw new Error('Platform features escape declared municipality coverage');
+    for (const payload of payloads) {
       for (const metric of payload.metrics) {
         const existing = metrics.get(metric.id);
         if (existing && JSON.stringify(existing) !== JSON.stringify(metric)) throw new Error('Conflicting platform metric definitions');

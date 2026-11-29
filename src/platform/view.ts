@@ -22,6 +22,7 @@ import type { MapPlatformInstance, MapPlatformOptions } from './index.ts';
 import { resolveAddressCoverage } from './walking.ts';
 import type { AddressMatch, WalkingProfile } from './walking.ts';
 import { mountAddressSearch, walkingCoveragePanel, walkingEvidence } from './walking-panel.ts';
+import { darkBasemap, heatStops, lightBasemap, mapPixelRatio, scoreStops } from './palette.ts';
 
 const copy = {
   en: { title: 'Finland, in perspective', intro: 'Explore everyday access, neighbourhood statistics and livability in one map.', amenity: 'Everyday access', atlas: 'Neighbourhood atlas', livability: 'Livability', professional: 'Professional', playful: 'Playful', municipality: 'Municipality', search: 'Find a municipality or postal area', layer: 'Map measure', quality: 'Weighted quality index', overlays: 'Combine layers', weights: 'Adjust priorities', balanced: 'Reset priorities', year: 'Year', latest: 'Latest available', details: 'Area evidence', choose: 'Choose an area on the map or in the list.', noData: 'No data', noAreas: 'No areas available for this selection.', fixture: 'Atlas and livability use synthetic demonstration data and approximate geometry. These values do not describe real neighbourhoods.', provisional: 'Amenity scores are provisional walking estimates.', loading: 'Loading map data…', error: 'Some map data could not be loaded. Available layers and the text list remain usable.', retry: 'Retry data loading', mapError: 'The map could not start. Explore areas using the list.', sources: 'Sources and methods', areas: 'Areas', more: 'Show more areas', tierCore: 'Core open data', tierFull: 'Street vision and nighttime indicators', confidence: 'Street-level photos', lowConfidence: 'Limited visual evidence', resolution: 'Layers retain their own spatial resolution. Postal areas and neighbourhood cells are not interchangeable.', score: 'Score', neutral: 'Context only', unavailable: 'This layer has no data in this municipality.', fixtureShort: 'Synthetic demo', legend: 'Lower · 0', legendHigh: 'Higher · 100', native: 'Coloured layers overlap; use the switches to inspect each footprint.', covered: 'Coverage', noYear: 'No data for the selected year', compare: 'Selected data', units: 'Value', disabled: 'Unavailable in core coverage' },
@@ -45,8 +46,14 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
   const node = document.createElement(tag); node.className = cls; node.textContent = text; return node;
 }
 const empty = (): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features: [] });
-const analyticalStops: (number | string)[] = [0, '#b35d54', 25, '#d9a57b', 50, '#e5e5d7', 75, '#69a6aa', 100, '#136a79'];
-const heatmapStops = [[0, 'rgba(182, 225, 220, 0)'], [.12, '#b6e1dc'], [.32, '#6fbdb5'], [.52, '#388f96'], [.75, '#166775'], [1, '#173d5b']] as const;
+const themePreferenceKey = 'kotihiiri-map-theme';
+const appearanceCopy = {
+  en: { dark: 'Dark mode', settings: 'Map settings', more: 'More', normalized: 'Normalized score', low: '0 · Lower', high: '100 · Higher' },
+  fi: { dark: 'Tumma tila', settings: 'Kartan asetukset', more: 'Lisää', normalized: 'Normalisoidut pisteet', low: '0 · Matala', high: '100 · Korkea' },
+  sv: { dark: 'Mörkt läge', settings: 'Kartinställningar', more: 'Mer', normalized: 'Normaliserad poäng', low: '0 · Lägre', high: '100 · Högre' },
+};
+const pageSize = 30;
+let sidebarSequence = 0;
 type MapHit = { layer: MapLayer; id: string };
 type AmenityCell = Dataset['cells']['features'][number];
 
@@ -74,18 +81,34 @@ function polygonPoint(geometry: GeoJSON.Polygon | GeoJSON.MultiPolygon): GeoJSON
 
 export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstance {
   const fetcher = options.fetch ?? fetch;
+  const view = options.container.ownerDocument.defaultView;
+  const systemTheme = view?.matchMedia?.('(prefers-color-scheme: dark)');
+  let preferredTheme: 'light' | 'dark' | undefined;
+  try {
+    const stored = view?.localStorage.getItem(themePreferenceKey);
+    if (stored === 'light' || stored === 'dark') preferredTheme = stored;
+  } catch { /* The map can run in embeds with storage disabled. */ }
+  const isDark = () => state.presentation === 'professional' && (preferredTheme ? preferredTheme === 'dark' : systemTheme?.matches === true);
+  const basemap = () => state.presentation === 'playful' ? { ...mapTheme, outline: '#f3dfb0', missing: '#777866', unmeasured: '#c3ab91' } : isDark() ? darkBasemap : lightBasemap;
   let state = normalizePlatformState(options.initialState ?? {}), locale = options.locale;
   let platform: LoadedPlatformDataset | null = null, amenity: Dataset | null = null, map: LibreMap | null = null;
   let disposed = false, mapLoaded = false, dataError = false, platformDataFailed = false, amenityDataFailed = false, mapFailed = false;
   let initialLoading = true, regionLoading = false;
   let pendingRegion: Promise<void> | null = null, pendingRegionCode: string | null = null;
-  const mapMarkers: { marker: maplibregl.Marker; oasis: boolean }[] = [];
-  let controller = new AbortController(), regionController = new AbortController(), listLimit = 100;
+  const mapMarkers: { marker: maplibregl.Marker; oasis: boolean; width?: number }[] = [];
+  let markerStyle = '';
+  let controller = new AbortController(), regionController = new AbortController(), listLimit = pageSize;
   let surfaceController = new AbortController(), surfaceKey = '', surfaceVisible = false, surfaceFailed = false;
   let settleMapReady: (() => void) | undefined;
   const surfaceUrls = new Map<string, string>();
-  const cellLookup = new Map<string, AmenityCell>(), rowLookup = new Map<string, PlatformRow>(), placeLookup = new Map<string, Dataset['places'][number]>();
+  const cellLookup = new Map<string, AmenityCell>(), placeLookup = new Map<string, Dataset['places'][number]>();
+  const rowLookup = { atlas: new Map<string, PlatformRow>(), livability: new Map<string, PlatformRow>() };
   const heatPoints = new WeakMap<GeoJSON.Polygon | GeoJSON.MultiPolygon, GeoJSON.Position>();
+  const sourceInputs = new Map<string, readonly unknown[]>();
+  const styleProperties = new Map<string, string | number>();
+  const resultButtons = new Map<string, HTMLButtonElement[]>();
+  let layerOrderKey = '', atlasHistoryRevision = 0, searchQuery = '';
+  let hoverFrame: number | undefined;
   let scoreHeatAvailable = false, lastHover = '', dismissedHover = '', renderedResolution = '';
   let hoverLeaveTimer: ReturnType<typeof setTimeout> | undefined;
   let inspectionHits: MapHit[] = [], inspectorDismissed = false, centreWasEmpty = false;
@@ -96,14 +119,18 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   let atlasPanelLoading = false, atlasPanelLocale = locale, atlasPanelPno: string | undefined;
   const atlasHistoryPending = new Set<string>();
   const atlasPanelAbort = new AbortController();
-  let prioritiesOpen = false, placesListOpen = false, placeListLimit = 100;
+  let prioritiesOpen = false, placesListOpen = false, placeListLimit = pageSize;
   const openLayerLegends = new Set<MapLayer>();
   const root = el('section', 'map-platform'); root.setAttribute('aria-label', 'Finland map platform');
   const heading = el('header', 'mp-heading'), tabs = el('nav', 'mp-tabs'), notice = el('p', 'mp-notice');
   const layout = el('div', 'mp-layout'), sidebar = el('aside', 'mp-sidebar'), controls = el('div'), details = el('section', 'mp-details'), list = el('div', 'mp-list');
+  sidebar.id = `mp-settings-${++sidebarSequence}`;
+  const themeButton = el('button', 'mp-button mp-theme-toggle');
+  const settingsButton = el('button', 'mp-button mp-mobile-settings');
   const mapColumn = el('div', 'mp-map-column'), canvas = el('div', 'mp-map'), status = el('p', 'mp-status'); status.setAttribute('role', 'status');
   const mapTools = el('div', 'mp-map-tools'), expandMap = el('button', 'mp-button mp-expand-map');
   const mapActions = el('div', 'mp-map-actions'), sidebarToggle = el('button', 'mp-button');
+  const moreTools = el('details', 'mp-more-tools'), moreSummary = el('summary', 'mp-button'), moreActions = el('div', 'mp-more-actions');
   const compareMaps = el('button', 'mp-button mp-compare-maps');
   const inspectCentre = el('button', 'mp-button mp-inspect-centre'), copyMap = el('button', 'mp-button mp-copy-map');
   const inspector = el('section', 'mp-inspector'), mapLink = el('label', 'mp-map-link'), mapLinkText = el('span'), mapLinkValue = el('input');
@@ -115,15 +142,47 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   const atlasContainer = el('div', 'mp-atlas-workspace'); atlasContainer.hidden = true;
   expandMap.type = sidebarToggle.type = 'button'; expandMap.setAttribute('aria-haspopup', 'dialog');
   wheelToggle.type = 'checkbox'; wheelLabel.append(wheelToggle, wheelText);
-  mapActions.append(sidebarToggle, expandMap); mapTools.setAttribute('role', 'group'); mapTools.append(wheelLabel, mapActions);
+  themeButton.type = settingsButton.type = 'button';
+  settingsButton.setAttribute('aria-controls', sidebar.id);
+  mapActions.append(settingsButton, sidebarToggle, expandMap); mapTools.setAttribute('role', 'group'); mapTools.append(mapActions);
   compareMaps.type = 'button'; compareMaps.setAttribute('aria-haspopup', 'dialog'); mapActions.append(compareMaps);
-  inspectCentre.type = copyMap.type = 'button'; mapActions.append(inspectCentre, copyMap);
+  inspectCentre.type = copyMap.type = 'button';
+  moreActions.append(inspectCentre, copyMap, wheelLabel); moreTools.append(moreSummary, moreActions); mapActions.append(moreTools);
   inspector.hidden = mapLink.hidden = true; mapLinkValue.readOnly = true; mapLinkValue.type = 'url'; mapLink.append(mapLinkText, mapLinkValue);
-  mapColumn.append(mapTools, canvas, compass, legend, status, inspector, mapLink); sidebar.append(controls, details, list); layout.append(mapColumn, sidebar); mapSlot.append(layout);
+  mapColumn.append(mapTools, status, canvas, compass, legend, inspector, mapLink); sidebar.append(controls, details, list); layout.append(mapColumn, sidebar); mapSlot.append(layout);
   root.append(heading, tabs, mapSlot, notice, atlasContainer, attribution, sources, live, expandedMap); options.container.append(root);
   const mapTooltip = el('div', 'mp-map-tooltip'); mapTooltip.hidden = true; mapTooltip.setAttribute('role', 'tooltip'); mapColumn.append(mapTooltip);
   const t = () => copy[locale];
   const mt = () => mapCopy[locale];
+  const at = () => appearanceCopy[locale];
+  const numberFormatters = {
+    en: new Intl.NumberFormat('en', { maximumFractionDigits: 1 }),
+    fi: new Intl.NumberFormat('fi', { maximumFractionDigits: 1 }),
+    sv: new Intl.NumberFormat('sv', { maximumFractionDigits: 1 }),
+  };
+  function formatValue(value: number, unit: string) {
+    const number = value !== 0 && Math.abs(value) < .1
+      ? new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 }).format(value)
+      : numberFormatters[locale].format(value);
+    return `${number}${unit === '%' ? '' : ' '}${unit}`.trim();
+  }
+  function applyTheme() {
+    root.dataset.theme = isDark() ? 'dark' : 'light';
+    themeButton.setAttribute('aria-pressed', String(isDark()));
+    updateMapAppearance();
+    drawLegend();
+    if (comparison?.open) comparison.setDark(isDark());
+  }
+  themeButton.addEventListener('click', () => {
+    preferredTheme = isDark() ? 'light' : 'dark';
+    try { view?.localStorage.setItem(themePreferenceKey, preferredTheme); } catch { /* Storage is optional. */ }
+    applyTheme();
+  });
+  systemTheme?.addEventListener('change', applyTheme);
+  settingsButton.addEventListener('click', () => {
+    sidebar.tabIndex = -1;
+    sidebar.focus();
+  });
   const comparisonLabels = {
     en: { button: 'Compare maps', error: 'Map comparison could not be opened.' },
     fi: { button: 'Vertaile karttoja', error: 'Karttojen vertailua ei voitu avata.' },
@@ -137,7 +196,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     void import('./comparison.ts').then(({ mountMapComparison }) => {
       if (disposed) return;
       comparisonLocale = locale;
-      comparison = mountMapComparison(root, compareMaps, { state, locale, amenity, platform, municipalities: municipalities(), fetcher, hydrateAtlas: atlasPanel?.hydrateHistory });
+      comparison = mountMapComparison(root, compareMaps, { state, locale, amenity, platform, municipalities: municipalities(), fetcher, hydrateAtlas: atlasPanel?.hydrateHistory, dark: isDark() });
     }).catch(() => { if (!disposed) live.textContent = comparisonLabels[locale].error; })
       .finally(() => { comparisonLoading = false; if (!disposed) drawMapTools(); });
   });
@@ -176,6 +235,10 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     sidebarToggle.hidden = !expandedMap.open;
     sidebarToggle.textContent = sidebar.hidden ? mt().showSidebar : mt().hideSidebar;
     sidebarToggle.setAttribute('aria-expanded', String(!sidebar.hidden));
+    settingsButton.textContent = at().settings;
+    moreSummary.textContent = at().more;
+    settingsButton.hidden = !!expandedMap.open;
+    sidebar.setAttribute('aria-label', at().settings);
     wheelText.textContent = mt().wheel;
     wheelToggle.checked = state.scrollZoom;
     wheelToggle.disabled = mapFailed;
@@ -214,6 +277,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   wheelToggle.addEventListener('change', () => setState({ scrollZoom: wheelToggle.checked }));
   inspectCentre.addEventListener('click', () => {
     if (!mapLoaded || !map) return;
+    moreTools.open = false;
     inspectHits(mapHits(new maplibregl.Point(canvas.clientWidth / 2, canvas.clientHeight / 2)), true);
   });
   copyMap.addEventListener('click', async () => {
@@ -226,19 +290,25 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       if (!disposed) { copyMap.textContent = et().copied; live.textContent = et().copied; }
     } catch {
       if (disposed) return;
+      moreTools.open = false;
       mapLink.hidden = false; mapLinkValue.value = href; mapLinkValue.focus(); mapLinkValue.select();
     }
   });
-  mapLink.addEventListener('keydown', event => { if (event.key === 'Escape') { mapLink.hidden = true; copyMap.focus(); } });
+  mapLink.addEventListener('keydown', event => { if (event.key === 'Escape') { mapLink.hidden = true; moreSummary.focus(); } });
   function dismissHoverOnEscape(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || mapTooltip.hidden) return;
+    if (event.key !== 'Escape') return;
+    if (moreTools.open && (moreTools.contains(document.activeElement) || document.activeElement === canvas)) {
+      moreTools.open = false; moreSummary.focus(); event.preventDefault(); return;
+    }
+    if (mapTooltip.hidden) return;
     dismissedHover = lastHover; hideMapHover(); event.preventDefault();
   }
   document.addEventListener?.('keydown', dismissHoverOnEscape);
   mapTooltip.addEventListener('pointerenter', () => clearTimeout(hoverLeaveTimer));
   mapTooltip.addEventListener('pointerleave', deferHoverExit);
   const getState = (): PlatformState => structuredClone(state);
-  const mapResolution = () => map && typeof map.getZoom === 'function' && map.getZoom() >= 12 ? 'h3_r9' as const : 'h3_r8' as const;
+  const mapResolution = () => (map?.getZoom() ?? state.camera?.[2] ?? 0) >= 12 ? 'h3_r9' as const : 'h3_r8' as const;
+  const needsLivabilityResolution = () => state.domain === 'livability' || domainShown('livability');
   function syncAtlasWorkspace() {
     atlasContainer.hidden = state.domain !== 'atlas' || !platform?.atlasWorkspace;
     if (atlasContainer.hidden) return;
@@ -249,7 +319,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       const current = platform, key = platform?.loadedMunicipalityCode ?? '';
       if (current && current.features.some(f => f.domain === 'atlas' && !f.years?.['2010']) && !atlasHistoryPending.has(key)) {
         atlasHistoryPending.add(key);
-        void atlasPanel.hydrateHistory(current.features).then(() => { if (!disposed && platform === current) draw(); }).catch(() => { if (!disposed && platform === current) { dataError = true; drawStatus(); } }).finally(() => atlasHistoryPending.delete(key));
+        void atlasPanel.hydrateHistory(current.features).then(() => { if (!disposed && platform === current) { atlasHistoryRevision++; draw(); } }).catch(() => { if (!disposed && platform === current) { dataError = true; drawStatus(); } }).finally(() => atlasHistoryPending.delete(key));
       }
     } else if (!atlasPanelLoading && platform?.atlasWorkspace) {
       atlasPanelLoading = true;
@@ -264,9 +334,18 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   function metrics(domain: MapDomain = state.domain): PlatformMetric[] { return platform?.metrics.filter(m => m.domain === domain) ?? []; }
   function isFixture(domain: MapDomain) { return domain !== 'amenity' && (platform?.domainCoverage?.[domain]?.publication_state ?? platform?.publication_state) === 'fixture'; }
   function chooseObservedMetric() {
-    if (state.domain === 'amenity' || state.metricId || !platform) return;
+    if (state.domain === 'amenity') {
+      if (state.metricId && !CATEGORIES.some(category => category === state.metricId)) state.metricId = null;
+      return;
+    }
+    if (!platform || platform.catalog && platform.loadedMunicipalityCode !== state.municipalityCode) return;
+    const rows = features();
     const available = metrics();
-    if (!available.some(m => m.direction !== 'neutral' && m.default_weight > 0) && available.length) state.metricId = available[0].id;
+    if (available.some(m => m.id === state.metricId)) return;
+    const eligible = available.filter(m => !m.enriched_only || rows.some(row => row.tier !== 'core'));
+    state.metricId = eligible.some(m => m.direction !== 'neutral' && m.default_weight > 0)
+      ? null
+      : eligible.find(m => rows.some(row => values(row)[m.id] != null))?.id ?? eligible[0]?.id ?? null;
   }
   function municipalities() {
     const rows = new Map((amenity?.municipalities ?? []).map(m => [m.code, { code: m.code, names: m.names }]));
@@ -295,9 +374,12 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     return domainMetrics.every(m => m.direction === 'neutral') ? domainMetrics[0] : undefined;
   }
   function score(feature: PlatformRow, domainMetrics = metrics(feature.domain), metric: PlatformMetric | null | undefined = mappedMetric(feature.domain, domainMetrics), year = state.year, weights = state.weights): number | null {
-    const eligible = domainMetrics.filter(m => feature.tier !== 'core' || !m.enriched_only);
-    if (metric) return eligible.includes(metric) ? normalizeMetric(values(feature, year)[metric.id], metric.direction === 'neutral' ? { ...metric, direction: 'higher_is_better' } : metric) : null;
+    if (metric) {
+      if (feature.tier === 'core' && metric.enriched_only) return null;
+      return normalizeMetric(values(feature, year)[metric.id], metric.direction === 'neutral' ? { ...metric, direction: 'higher_is_better' } : metric);
+    }
     if (metric === undefined && feature.domain === state.domain && state.metricId) return null;
+    const eligible = feature.tier === 'core' ? domainMetrics.filter(m => !m.enriched_only) : domainMetrics;
     return qualityIndex(values(feature, year), eligible, weights);
   }
   function amenityUnmeasured(feature: AmenityCell) { return feature.properties.land_context !== 'residential_mixed'; }
@@ -329,12 +411,9 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     if (bounds) map?.fitBounds([[bounds[0], bounds[1]], [bounds[2], bounds[3]]], { padding: 30, maxZoom: 12, duration: 0 });
     else if (features()[0]?.geometry) fitGeometry(features()[0].geometry!);
   }
-  function coverageColors() {
-    return state.presentation === 'playful' ? { missing: '#777866', unmeasured: '#c3ab91' } : { missing: '#778293', unmeasured: '#bac5a6' };
-  }
   function paint(value: ExpressionSpecification = ['get', 'score'], coverage = false): ExpressionSpecification {
-    const stops = state.presentation === 'playful' ? mapTheme.stops.flat() : analyticalStops;
-    const colors = coverageColors();
+    const stops = (state.presentation === 'playful' ? mapTheme.stops : scoreStops).flat();
+    const colors = basemap();
     const scoreColor = ['case', ['<', ['coalesce', value, -1], 0], colors.missing, ['interpolate', ['linear'], ['coalesce', value, 0], ...stops]] as ExpressionSpecification;
     return coverage ? ['case', ['==', ['get', 'unmeasured'], true], colors.unmeasured, scoreColor] : scoreColor;
   }
@@ -358,9 +437,9 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     if (artifact && coordinates) return { artifact, coordinates, manifestUrl: amenity.manifestUrl, key: `${amenity.manifest.release_id}:${metric}` };
   }
   function scoreHeatHasData() {
-    if (state.domain === 'amenity') return displayedCells().some(f => amenityScore(f) !== null && heatPoint(f.geometry));
+    if (state.domain === 'amenity') return displayedCells().some(f => (amenityScore(f) ?? 0) > 0 && heatPoint(f.geometry));
     const domainMetrics = metrics();
-    return displayedRows(state.domain).some(f => score(f, domainMetrics) !== null && (f.center || f.geometry && heatPoint(f.geometry)));
+    return displayedRows(state.domain).some(f => (score(f, domainMetrics) ?? 0) > 0 && (f.center || f.geometry && heatPoint(f.geometry)));
   }
   function expectsRasterSurface() {
     const surface = rasterSurface();
@@ -380,6 +459,9 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     const ref = domainShown('livability') ? platform?.vectorSources?.find(v => v.municipality_code === state.municipalityCode) : undefined;
     if ((ref?.url ?? '') === vectorUrl) return;
     map.removeLayer('mp-livability-outline'); map.removeLayer('mp-livability-fill'); map.removeSource('mp-livability');
+    sourceInputs.delete('mp-livability'); layerOrderKey = '';
+    for (const key of styleProperties.keys()) if (key.startsWith('mp-livability-')) styleProperties.delete(key);
+    if (mapFailed) { mapFailed = false; drawStatus(); }
     if (ref && !vectorProtocol) vectorProtocol = acquireVectorProtocol(maplibregl);
     vectorProtocol?.use(ref); vectorUrl = ref?.url ?? '';
     map.addSource('mp-livability', ref ? { type: 'vector', tiles: [`pmtiles://${ref.url}/{z}/{x}/{y}`], minzoom: ref.minzoom, maxzoom: ref.maxzoom, bounds: ref.bounds, promoteId: 'id' } : { type: 'geojson', data: empty() });
@@ -387,55 +469,87 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     map.addLayer({ id: 'mp-livability-fill', type: 'fill', source: 'mp-livability', ...sourceLayer, paint: { 'fill-color': paint(), 'fill-opacity': .8 } });
     map.addLayer({ id: 'mp-livability-outline', type: 'line', source: 'mp-livability', ...sourceLayer, paint: { 'line-color': '#159eaf', 'line-width': 1 } });
   }
+  function sourceChanged(id: string, inputs: readonly unknown[]) {
+    const previous = sourceInputs.get(id);
+    if (previous?.length === inputs.length && inputs.every((value, index) => previous[index] === value)) return false;
+    sourceInputs.set(id, inputs);
+    return true;
+  }
   function updateMap() {
     if (!mapLoaded || !map) return;
-    hideMapHover();
     renderedResolution = mapResolution();
     syncVectorSource();
-    const cells = displayedCells(), selectedHeat: GeoJSON.Feature<GeoJSON.Point>[] = [];
-    const addHeatPoint = (value: number | null, geometry?: GeoJSON.Polygon | GeoJSON.MultiPolygon, center?: GeoJSON.Position) => {
-      if (value === null || state.renderMode !== 'heatmap') return;
-      const coordinates = center ?? (geometry && heatPoint(geometry));
-      if (coordinates) selectedHeat.push({ type: 'Feature', geometry: { type: 'Point', coordinates }, properties: { score: value } });
+    const code = state.municipalityCode;
+    const amenityMetric = state.domain === 'amenity' ? state.metricId : null;
+    const setGeoJSON = (id: string, features: GeoJSON.Feature[]) => {
+      (map!.getSource(id) as GeoJSONSource).setData({ type: 'FeatureCollection', features });
     };
-    cellLookup.clear(); rowLookup.clear(); placeLookup.clear();
-    (map.getSource('mp-amenity') as GeoJSONSource).setData({ type: 'FeatureCollection', features: cells.map(f => {
-      const id = f.properties.cell_id, value = amenityScore(f);
-      cellLookup.set(id, f);
-      if (state.domain === 'amenity') addHeatPoint(value, f.geometry);
-      return { ...f, properties: { id, score: value, unmeasured: amenityUnmeasured(f) } };
-    }) });
-    const places = currentAmenityRegion() ? amenity!.places.filter(p => (!state.municipalityCode || p.municipality_code === state.municipalityCode) && (state.domain !== 'amenity' || !state.metricId || (p.categories ?? [p.category]).includes(state.metricId as typeof CATEGORIES[number]))) : [];
-    (map.getSource('mp-place-data') as GeoJSONSource).setData({ type: 'FeatureCollection', features: places.map(p => {
-      placeLookup.set(p.id, p);
-      return { type: 'Feature', geometry: { type: 'Point', coordinates: p.coordinates }, properties: { id: p.id } };
-    }) });
-    for (const domain of ['atlas', 'livability'] as const) {
-      const domainMetrics = metrics(domain), vector = domain === 'livability' && vectorUrl;
-      const geometries: GeoJSON.Feature[] = [];
-      for (const f of displayedRows(domain)) {
-        const value = score(f, domainMetrics);
-        rowLookup.set(f.id, f);
-        if (domain === state.domain) addHeatPoint(value, f.geometry, f.center);
-        if (!vector && f.geometry) geometries.push({ type: 'Feature', id: f.id, geometry: f.geometry, properties: { id: f.id, score: value } });
-      }
-      if (!vector) (map.getSource(`mp-${domain}`) as GeoJSONSource).setData({ type: 'FeatureCollection', features: geometries });
+    if (sourceChanged('mp-amenity', [amenity, code, amenityMetric])) {
+      cellLookup.clear();
+      setGeoJSON('mp-amenity', displayedCells().map(f => {
+        const id = f.properties.cell_id;
+        cellLookup.set(id, f);
+        return { ...f, properties: { id, score: amenityScore(f), unmeasured: amenityUnmeasured(f) } };
+      }));
     }
-    (map.getSource('mp-score-heat') as GeoJSONSource).setData({ type: 'FeatureCollection', features: selectedHeat });
-    scoreHeatAvailable = selectedHeat.length > 0;
+    if (placesShown() && sourceChanged('mp-place-data', [amenity, code, amenityMetric])) {
+      placeLookup.clear();
+      const places = currentAmenityRegion() ? amenity!.places.filter(p => (!code || p.municipality_code === code) && (!amenityMetric || (p.categories ?? [p.category]).includes(amenityMetric as typeof CATEGORIES[number]))) : [];
+      setGeoJSON('mp-place-data', places.map(p => {
+        placeLookup.set(p.id, p);
+        return { type: 'Feature', geometry: { type: 'Point', coordinates: p.coordinates }, properties: { id: p.id } };
+      }));
+    }
+    const weights = JSON.stringify(state.weights);
+    const domainInputs = (domain: 'atlas' | 'livability') => [
+      platform, code, state.domain === domain, state.domain === domain ? state.metricId : null, weights,
+      ...(domain === 'atlas' ? [state.year, atlasHistoryRevision] : [renderedResolution, vectorUrl]),
+    ];
+    for (const domain of ['atlas', 'livability'] as const) {
+      const id = `mp-${domain}`;
+      if (!sourceChanged(id, domainInputs(domain))) continue;
+      const rows = displayedRows(domain);
+      rowLookup[domain] = new Map(rows.map(row => [row.id, row]));
+      if (domain === 'livability' && vectorUrl) continue;
+      const domainMetrics = metrics(domain), metric = mappedMetric(domain, domainMetrics);
+      setGeoJSON(id, rows.flatMap(f => f.geometry ? [{ type: 'Feature', id: f.id, geometry: f.geometry, properties: { id: f.id, score: score(f, domainMetrics, metric) } }] : []));
+    }
+    const useHeat = state.renderMode === 'heatmap' && state.showPrimaryLayer && !expectsRasterSurface();
+    const heatInputs = !useHeat ? [false] : (state.domain === 'amenity' ? [state.domain, amenity, code, amenityMetric] : [state.domain, ...domainInputs(state.domain)]);
+    if (sourceChanged('mp-score-heat', heatInputs)) {
+      const selectedHeat: GeoJSON.Feature<GeoJSON.Point>[] = [];
+      const addHeatPoint = (value: number | null, geometry?: GeoJSON.Polygon | GeoJSON.MultiPolygon, center?: GeoJSON.Position) => {
+        if (value === null || value === 0) return;
+        const coordinates = center ?? (geometry && heatPoint(geometry));
+        if (coordinates) selectedHeat.push({ type: 'Feature', geometry: { type: 'Point', coordinates }, properties: { score: value } });
+      };
+      if (useHeat && state.domain === 'amenity') {
+        for (const cell of cellLookup.values()) addHeatPoint(amenityScore(cell), cell.geometry);
+      } else if (useHeat && state.domain !== 'amenity') {
+        const domainMetrics = metrics(), metric = mappedMetric(state.domain, domainMetrics);
+        for (const row of rowLookup[state.domain].values()) addHeatPoint(score(row, domainMetrics, metric), row.geometry, row.center);
+      }
+      setGeoJSON('mp-score-heat', selectedHeat);
+      scoreHeatAvailable = selectedHeat.length > 0;
+    }
     orderMapLayers();
     void updateSurface();
     updateMapAppearance();
   }
   function orderMapLayers() {
     if (!map) return;
+    const layers = orderedLayers(), raster = !!map.getLayer('mp-heat');
+    const roadsOnTop = raster && state.showPrimaryLayer && state.renderMode === 'heatmap' && expectsRasterSurface();
+    const next = [state.domain, raster, roadsOnTop, ...layers].join(':');
+    if (next === layerOrderKey) return;
+    layerOrderKey = next;
     map.moveLayer('mp-roads', 'mp-amenity-fill');
-    for (const layer of orderedLayers()) {
+    for (const layer of layers) {
       if (layer === 'places') { map.moveLayer('mp-places'); continue; }
       map.moveLayer(`mp-${layer}-fill`);
-      if (layer === 'amenity' && map.getLayer('mp-heat')) {
+      if (layer === 'amenity' && raster) {
         map.moveLayer('mp-heat');
-        if (state.showPrimaryLayer && state.renderMode === 'heatmap' && expectsRasterSurface()) map.moveLayer('mp-roads');
+        if (roadsOnTop) map.moveLayer('mp-roads');
       }
       if (layer === state.domain) map.moveLayer('mp-score-heat');
       map.moveLayer(`mp-${layer}-outline`);
@@ -443,43 +557,55 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   }
   function updateMapAppearance() {
     if (!mapLoaded || !map) return;
-    const playful = state.presentation === 'playful';
+    const colors = basemap();
+    const setStyle = (id: string, property: Parameters<LibreMap['setPaintProperty']>[1] | 'visibility', value: ExpressionSpecification | string | number) => {
+      const key = `${id}:${property}`, signature = Array.isArray(value) ? JSON.stringify(value) : value;
+      if (styleProperties.get(key) === signature) return;
+      styleProperties.set(key, signature);
+      if (property === 'visibility') map!.setLayoutProperty(id, property, value as 'visible' | 'none');
+      else map!.setPaintProperty(id, property, value);
+    };
     const showHeat = usesScoreHeatmap() && state.showPrimaryLayer && layerOpacity(state.domain) > 0;
     const showRaster = surfaceVisible && state.showPrimaryLayer && layerOpacity('amenity') > 0;
-    map.setPaintProperty('mp-background', 'background-color', playful ? mapTheme.water : '#dce8ee');
-    map.setPaintProperty('mp-land', 'fill-color', playful ? mapTheme.land : '#f0f3f4');
-    map.setPaintProperty('mp-roads', 'line-color', playful ? mapTheme.road : '#9aabb4');
-    map.setLayoutProperty('mp-score-heat', 'visibility', showHeat ? 'visible' : 'none');
-    map.setPaintProperty('mp-score-heat', 'heatmap-opacity', layerOpacity(state.domain));
+    setStyle('mp-background', 'background-color', colors.water);
+    setStyle('mp-land', 'fill-color', colors.land);
+    setStyle('mp-roads', 'line-color', colors.road);
+    setStyle('mp-roads', 'line-opacity', state.presentation === 'playful' ? .55 : .38);
+    setStyle('mp-score-heat', 'visibility', showHeat ? 'visible' : 'none');
+    setStyle('mp-score-heat', 'heatmap-opacity', layerOpacity(state.domain));
+    setStyle('mp-score-heat', 'heatmap-intensity', state.domain === 'amenity' ? .55 : 1);
     if (map.getLayer('mp-heat')) {
-      map.setLayoutProperty('mp-heat', 'visibility', showRaster ? 'visible' : 'none');
-      map.setPaintProperty('mp-heat', 'raster-opacity', layerOpacity('amenity'));
+      setStyle('mp-heat', 'visibility', showRaster ? 'visible' : 'none');
+      setStyle('mp-heat', 'raster-opacity', layerOpacity('amenity'));
     }
     for (const domain of DOMAINS) {
       const active = state.domain === domain, opacity = layerOpacity(domain);
       const visibility = domainShown(domain) && opacity > 0 ? 'visible' : 'none';
       const heat = active && (showHeat || showRaster);
       const domainMetrics = metrics(domain);
-      map.setLayoutProperty(`mp-${domain}-fill`, 'visibility', visibility);
-      map.setLayoutProperty(`mp-${domain}-outline`, 'visibility', visibility);
-      map.setPaintProperty(`mp-${domain}-fill`, 'fill-color', paint(domain === 'livability' && vectorUrl ? vectorScoreExpression(domainMetrics, mappedMetric(domain, domainMetrics)?.id ?? null, state.weights, features(domain)[0]?.tier === 'core') : undefined, domain === 'amenity'));
-      map.setPaintProperty(`mp-${domain}-fill`, 'fill-opacity', heat ? 0 : opacity);
-      map.setPaintProperty(`mp-${domain}-outline`, 'line-color', domain === 'atlas' ? '#90568e' : domain === 'livability' ? '#159eaf' : playful ? '#f3dfb0' : '#465a6a');
-      map.setPaintProperty(`mp-${domain}-outline`, 'line-opacity', opacity);
-      map.setPaintProperty(`mp-${domain}-outline`, 'line-width', ['case', ['==', ['get', 'id'], active ? state.featureId ?? '' : ''], 3, heat ? 0 : domain === 'amenity' ? .25 : 1.4]);
+      setStyle(`mp-${domain}-fill`, 'visibility', visibility);
+      setStyle(`mp-${domain}-outline`, 'visibility', visibility);
+      setStyle(`mp-${domain}-fill`, 'fill-color', paint(domain === 'livability' && vectorUrl ? vectorScoreExpression(domainMetrics, mappedMetric(domain, domainMetrics)?.id ?? null, state.weights, rowLookup.livability.values().next().value?.tier === 'core') : undefined, domain === 'amenity'));
+      setStyle(`mp-${domain}-fill`, 'fill-opacity', heat ? 0 : opacity);
+      setStyle(`mp-${domain}-outline`, 'line-color', colors.outline);
+      setStyle(`mp-${domain}-outline`, 'line-opacity', opacity);
+      setStyle(`mp-${domain}-outline`, 'line-width', ['case', ['==', ['get', 'id'], active ? state.featureId ?? '' : ''], 3, heat ? 0 : domain === 'amenity' ? .35 : 1]);
     }
     const placeOpacity = layerOpacity('places');
-    map.setLayoutProperty('mp-places', 'visibility', placesShown() && placeOpacity > 0 ? 'visible' : 'none');
-    map.setPaintProperty('mp-places', 'circle-opacity', placeOpacity);
-    map.setPaintProperty('mp-places', 'circle-stroke-opacity', placeOpacity);
+    setStyle('mp-places', 'visibility', placesShown() && placeOpacity > 0 ? 'visible' : 'none');
+    setStyle('mp-places', 'circle-opacity', placeOpacity);
+    setStyle('mp-places', 'circle-stroke-opacity', placeOpacity);
     if (map.cooperativeGestures.isEnabled() === state.scrollZoom) {
       if (state.scrollZoom) map.cooperativeGestures.disable();
       else map.cooperativeGestures.enable();
     }
-    for (const entry of mapMarkers) {
-      if (entry.oasis) entry.marker.getElement().style.opacity = String(layerOpacity('amenity'));
+    const nextMarkerStyle = [state.presentation, state.municipalityCode, state.domain, state.metricId, state.showPrimaryLayer, layerOpacity('amenity')].join(':');
+    if (nextMarkerStyle !== markerStyle) {
+      if (nextMarkerStyle.split(':', 1)[0] !== markerStyle.split(':', 1)[0]) for (const entry of mapMarkers) entry.width = undefined;
+      markerStyle = nextMarkerStyle;
+      for (const entry of mapMarkers) if (entry.oasis) entry.marker.getElement().style.opacity = String(layerOpacity('amenity'));
+      arrangeMarkers();
     }
-    arrangeMarkers();
   }
   function mapHits(point: Point): MapHit[] {
     const layers = DOMAINS.filter(d => domainShown(d) && layerOpacity(d) > 0).map(d => `mp-${d}-fill`);
@@ -492,7 +618,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       if (typeof id !== 'string' || !layer) continue;
       const key = `${layer}:${id}`;
       if (seen.has(key)) continue;
-      const lookup = layer === 'places' ? placeLookup : layer === 'amenity' ? cellLookup : rowLookup;
+      const lookup = layer === 'places' ? placeLookup : layer === 'amenity' ? cellLookup : rowLookup[layer];
       if (!lookup.has(id)) continue;
       hits.push({ layer, id }); seen.add(key);
     }
@@ -511,16 +637,17 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       const value = amenityScore(cell);
       return { name: cell.properties.nearby_name ?? id, data: `${metric ?? t().score} · ${value === null ? amenityUnmeasured(cell) ? et().unmeasured : t().noData : `${Math.round(value)} / 100`}` };
     }
-    const feature = rowLookup.get(id);
+    const feature = rowLookup[layer].get(id);
     if (!feature) return;
     const metric = mappedMetric(layer, metrics(layer));
     const value = metric ? values(feature)[metric.id] : score(feature);
     const units = metric ? metric.unit : '/ 100';
-    const formatted = value == null ? t().noData : `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)} ${units}`.trim();
+    const formatted = value == null ? t().noData : formatValue(value, units);
     return { name: [feature.pno, displayName(feature.names, locale)].filter(Boolean).join(' '), data: `${metric?.labels[locale] ?? t().quality} · ${formatted}` };
   }
   function hideMapHover() {
     clearTimeout(hoverLeaveTimer);
+    if (hoverFrame !== undefined) { view?.cancelAnimationFrame(hoverFrame); hoverFrame = undefined; }
     const mapCanvas = map?.getCanvas();
     if (mapCanvas) mapCanvas.style.cursor = '';
     mapTooltip.hidden = true;
@@ -606,7 +733,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
         coverage_notes: [...manifest.limitations, `Land context: ${cell.properties.land_context}`, `Cell quality: ${cell.properties.quality}`], geometry: cell.geometry,
       };
     }
-    const row = rowLookup.get(id) ?? platform?.features.find(f => f.domain === layer && f.id === id);
+    const row = rowLookup[layer].get(id) ?? platform?.features.find(f => f.domain === layer && f.id === id);
     if (!row || !platform) return;
     const domainMetrics = metrics(layer), metric = domainMetrics.find(m => m.id === metricId);
     const weights = reference.weights ?? state.weights;
@@ -650,10 +777,10 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     }
     function evidenceRow(data: MapEvidence, pinned: boolean, reference: MapPin) {
       const row = el('div', 'mp-inspector-evidence');
-      const formatted = data.value === null ? data.coverage === 'unmeasured' ? et().unmeasured : et().noData : `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(data.value)} ${data.unit === 'score_0_100' ? '/ 100' : data.unit}`.trim();
+      const formatted = data.value === null ? data.coverage === 'unmeasured' ? et().unmeasured : et().noData : formatValue(data.value, data.unit === 'score_0_100' ? '/ 100' : data.unit);
       row.append(el('strong', '', data.area_name), el('p', '', data.coverage === 'inventory' ? data.measure_name : `${data.measure_name} · ${formatted}`));
       const actions = el('div', 'mp-inspector-actions'), suffix = pinned ? 'pin' : 'selected';
-      if (pinned) actions.append(button(et().unpin, () => { pinnedEvidence = undefined; setState({ pin: null }); (inspector.querySelector<HTMLElement>('[data-focus-key="pin-evidence"]') ?? inspectCentre).focus(); }, 'unpin-evidence'));
+      if (pinned) actions.append(button(et().unpin, () => { pinnedEvidence = undefined; setState({ pin: null }); (inspector.querySelector<HTMLElement>('[data-focus-key="pin-evidence"]') ?? moreSummary).focus(); }, 'unpin-evidence'));
       else actions.append(button(et().pin, () => { setState({ pin: reference }); inspector.querySelector<HTMLElement>('[data-focus-key="unpin-evidence"]')?.focus(); }, 'pin-evidence'));
       if (mapLoaded && (data.geometry || data.representative_coordinates)) actions.append(button(et().zoom, () => zoomToEvidence(data), `zoom-${suffix}`));
       actions.append(button(et().exportCsv, () => downloadEvidence(data, 'csv'), `csv-${suffix}`), button(et().exportGeoJson, () => downloadEvidence(data, 'geojson'), `geojson-${suffix}`));
@@ -661,11 +788,11 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     }
     const header = el('div', 'mp-inspector-header');
     header.append(el('h3', '', state.pin ? et().pinned : et().inspected));
-    if (!inspectorDismissed && (selectedData || centreWasEmpty || inspectionHits.length > 1)) header.append(button(et().dismiss, () => { inspectorDismissed = true; centreWasEmpty = false; inspectionHits = []; drawInspection(); inspectCentre.focus(); }, 'dismiss-inspection'));
+    if (!inspectorDismissed && (selectedData || centreWasEmpty || inspectionHits.length > 1)) header.append(button(et().dismiss, () => { inspectorDismissed = true; centreWasEmpty = false; inspectionHits = []; drawInspection(); moreSummary.focus(); }, 'dismiss-inspection'));
     inspector.append(header);
     if (state.pin) {
       if (pinnedEvidence) inspector.append(evidenceRow(pinnedEvidence.data, true, state.pin));
-      else inspector.append(el('p', '', et().pinUnavailable), button(et().unpin, () => { setState({ pin: null }); inspectCentre.focus(); }, 'unpin-evidence'));
+      else inspector.append(el('p', '', et().pinUnavailable), button(et().unpin, () => { setState({ pin: null }); moreSummary.focus(); }, 'unpin-evidence'));
     }
     if (selectedData && selected && pinKey !== JSON.stringify(selected)) inspector.append(evidenceRow(selectedData, false, selected));
     if (centreWasEmpty) inspector.append(el('p', '', et().noHit));
@@ -700,6 +827,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       marker.addEventListener('click', e => { e.stopPropagation(); selectMapHit(hit); });
       mapMarkers.push({ marker: new maplibregl.Marker({ element: marker, anchor: 'bottom' }).setLngLat(f.geometry.coordinates).addTo(map), oasis: true });
     }
+    mapMarkers.sort((a, b) => Number(b.oasis) - Number(a.oasis));
     arrangeMarkers();
   }
   function arrangeMarkers() {
@@ -707,10 +835,14 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     const occupied: { x: number; y: number; width: number }[] = [];
     const size = map.getContainer().getBoundingClientRect();
     const currentRegion = !amenity?.catalog || amenity.manifest.pilot_codes?.includes(state.municipalityCode ?? '');
-    for (const entry of [...mapMarkers].sort((a, b) => Number(b.oasis) - Number(a.oasis))) {
-      const point = map.project(entry.marker.getLngLat()), node = entry.marker.getElement(), width = entry.oasis ? 44 : Math.max(60, node.getBoundingClientRect().width);
-      const visible = currentRegion && (!entry.oasis || state.domain === 'amenity' && !state.metricId && state.showPrimaryLayer && layerOpacity('amenity') > 0) && point.x > width / 2 && point.x < size.width - width / 2 && point.y > 20 && point.y < size.height - 110 && !occupied.some(p => Math.abs(p.x - point.x) < (p.width + width) / 2 + 10 && Math.abs(p.y - point.y) < 30);
-      node.style.visibility = visible ? 'visible' : 'hidden'; if (visible) occupied.push({ x: point.x, y: point.y, width });
+    const showOases = state.domain === 'amenity' && !state.metricId && state.showPrimaryLayer && layerOpacity('amenity') > 0;
+    for (const entry of mapMarkers) {
+      const point = map.project(entry.marker.getLngLat()), node = entry.marker.getElement();
+      const width = entry.width ??= entry.oasis ? 44 : Math.max(60, node.getBoundingClientRect().width);
+      const visible = currentRegion && (!entry.oasis || showOases) && point.x > width / 2 && point.x < size.width - width / 2 && point.y > 20 && point.y < size.height - 28 && !occupied.some(p => Math.abs(p.x - point.x) < (p.width + width) / 2 + 10 && Math.abs(p.y - point.y) < 30);
+      const visibility = visible ? 'visible' : 'hidden';
+      if (node.style.visibility !== visibility) node.style.visibility = visibility;
+      if (visible) occupied.push({ x: point.x, y: point.y, width });
     }
   }
   async function updateSurface() {
@@ -720,13 +852,17 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     if (key === surfaceKey) return;
     surfaceKey = key; surfaceController.abort(); surfaceController = new AbortController(); const signal = surfaceController.signal;
     surfaceVisible = false; surfaceFailed = false;
-    if (map.getLayer('mp-heat')) { map.removeLayer('mp-heat'); map.removeSource('mp-heat'); orderMapLayers(); }
+    if (map.getLayer('mp-heat')) {
+      map.removeLayer('mp-heat'); map.removeSource('mp-heat');
+      styleProperties.delete('mp-heat:visibility'); styleProperties.delete('mp-heat:raster-opacity');
+      orderMapLayers();
+    }
     if (!surface) return;
     const activeMap = map;
     try {
       let url = surfaceUrls.get(key);
       if (!url) {
-        const blob = await loadImageArtifact(surface.artifact, surface.manifestUrl, signal);
+        const blob = await loadImageArtifact(surface.artifact, surface.manifestUrl, signal, fetcher);
         if (disposed || signal.aborted) return;
         url = URL.createObjectURL(blob); surfaceUrls.set(key, url);
       }
@@ -736,7 +872,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       surfaceVisible = true;
       orderMapLayers(); updateMapAppearance();
     } catch {
-      if (!disposed && !signal.aborted) { surfaceFailed = true; updateMapAppearance(); drawLegend(); }
+      if (!disposed && !signal.aborted) { surfaceFailed = true; updateMap(); drawLegend(); }
     }
   }
   function drawStatus() {
@@ -767,7 +903,14 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   function layerLegend(layer: MapLayer) {
     const content = el('div', 'mp-layer-legend-body');
     const scale = el('span', 'mp-gradient');
-    const colors = coverageColors();
+    const colors = basemap();
+    scale.setAttribute('aria-hidden', 'true');
+    function appendScale(stops: readonly (readonly [number, string])[], low: string, high: string) {
+      scale.style.background = `linear-gradient(90deg,${stops.map(([value, color]) => `${color} ${value}%`).join(',')})`;
+      const endpoints = el('div', 'mp-scale-endpoints');
+      endpoints.append(el('span', '', low), el('span', '', high));
+      content.append(scale, endpoints);
+    }
     const key = (label: string, color: string, point = false) => {
       const entry = el('span', 'mp-legend-key'), swatch = el('i', point ? 'mp-legend-point' : '');
       swatch.style.backgroundColor = color; swatch.setAttribute('aria-hidden', 'true');
@@ -778,23 +921,28 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     const category = CATEGORIES.find(category => category === state.metricId);
     const name = metric?.labels[locale] ?? (layer === 'amenity' ? category && state.domain === layer ? categoryNames[locale][category] : t().score : t().quality);
     if (layer === state.domain && usesScoreHeatmap()) {
-      scale.style.background = `linear-gradient(90deg,${heatmapStops.map(([value, colour]) => `${colour} ${value * 100}%`).join(',')})`;
-      content.append(el('strong', '', `${name} · ${mt().heatmap}`), scale, el('span', '', `${mt().intensityLow} / ${mt().intensityHigh}`), el('span', '', mt().concentration));
+      content.append(el('strong', '', `${name} · ${mt().heatmap}`));
+      appendScale(heatStops.slice(1).map(([value, color]) => [(value - .12) / .88 * 100, color] as const), mt().intensityLow, mt().intensityHigh);
+      content.append(el('span', 'mp-legend-note', mt().concentration));
       return content;
     }
     content.append(el('strong', '', name));
     const hasObserved = layer === 'amenity' ? displayedCells().some(f => amenityScore(f) !== null) : displayedRows(layer).some(f => score(f) !== null);
     const raster = layer === 'amenity' && state.renderMode === 'heatmap' && expectsRasterSurface();
     if (hasObserved || raster) {
-      if (state.presentation === 'playful') scale.style.background = `linear-gradient(90deg,${mapTheme.stops.map(([value, colour]) => `${colour} ${value}%`).join(',')})`;
-      const limits = metric?.direction === 'neutral' ? `${metric.p05 ?? '—'} – ${metric.p95 ?? '—'} ${metric.unit}` : `${t().legend} / ${t().legendHigh}`;
-      content.append(scale, el('span', '', limits));
+      const stops = state.presentation === 'playful' ? mapTheme.stops as [number, string][] : scoreStops;
+      if (metric?.direction === 'neutral' && metric.p05 !== null && metric.p95 !== null) {
+        appendScale(stops, formatValue(metric.p05, metric.unit), formatValue(metric.p95, metric.unit));
+      } else {
+        if (metric) content.append(el('span', 'mp-legend-note', at().normalized));
+        appendScale(stops, at().low, at().high);
+      }
     }
     if (!raster) {
       const keys = el('div', 'mp-legend-keys'); keys.append(key(et().noData, colors.missing));
       if (layer === 'amenity') {
         keys.append(key(et().unmeasured, colors.unmeasured));
-        if (hasObserved) keys.append(key(et().measured, state.presentation === 'playful' ? String(mapTheme.stops[0][1]) : '#b35d54'));
+        if (hasObserved) keys.append(key(et().measured, state.presentation === 'playful' ? String(mapTheme.stops[0][1]) : scoreStops[0][1]));
       }
       content.append(keys);
     }
@@ -866,12 +1014,16 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   function draw() {
     if (disposed) return;
     const focusKey = root.contains(document.activeElement) ? (document.activeElement as HTMLElement)?.dataset.focusKey : undefined;
-    root.lang = locale; root.dataset.presentation = state.presentation; root.dataset.domain = state.domain;
+    root.lang = locale; root.dataset.presentation = state.presentation; root.dataset.domain = state.domain; root.dataset.theme = isDark() ? 'dark' : 'light';
     heading.replaceChildren();
-    const title = el('div'); title.append(el('p', 'mp-eyebrow', 'KOTIHIIRI · FINLAND'), el('h2', '', t().title), el('p', 'mp-intro', t().intro));
+    const title = el('h2', '', t().title), appearance = el('div', 'mp-appearance');
     const modes = el('div', 'mp-modes'); modes.setAttribute('role', 'group'); modes.setAttribute('aria-label', locale === 'fi' ? 'Näkymä' : locale === 'sv' ? 'Visning' : 'Presentation');
     for (const mode of ['professional', 'playful'] as const) { const button = el('button', 'mp-button', t()[mode]); button.type = 'button'; button.dataset.focusKey = `mode-${mode}`; button.setAttribute('aria-pressed', String(state.presentation === mode)); button.addEventListener('click', () => setState({ presentation: mode })); modes.append(button); }
-    heading.append(title, modes); tabs.replaceChildren(); tabs.setAttribute('aria-label', locale === 'fi' ? 'Karttataso' : locale === 'sv' ? 'Kartlager' : 'Map lens');
+    themeButton.textContent = at().dark; themeButton.dataset.focusKey = 'theme';
+    themeButton.hidden = state.presentation !== 'professional';
+    themeButton.setAttribute('aria-pressed', String(isDark()));
+    appearance.append(modes, themeButton);
+    heading.append(title, appearance); tabs.replaceChildren(); tabs.setAttribute('aria-label', locale === 'fi' ? 'Karttataso' : locale === 'sv' ? 'Kartlager' : 'Map lens');
     for (const domain of DOMAINS) { const button = el('button', 'mp-tab', t()[domain]); button.type = 'button'; button.dataset.domain = domain; button.dataset.focusKey = `domain-${domain}`; button.setAttribute('aria-pressed', String(state.domain === domain)); button.addEventListener('click', () => { if (domain !== state.domain) setState({ domain, metricId: null, featureId: null, year: null }); }); tabs.append(button); }
     const activeDomains = state.overlays.filter(domain => domain !== state.domain);
     if (state.showPrimaryLayer) activeDomains.push(state.domain);
@@ -891,15 +1043,18 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     notice.classList.toggle('mp-fixture', showFixture); notice.textContent = notes.join(' ');
     controls.replaceChildren();
     if (addressSearch) { addressSearch.update(locale); controls.append(addressSearch.form); }
-    const label = el('label', 'mp-label', t().search), search = el('input', 'mp-input'); search.type = 'search'; search.placeholder = 'Turku / Åbo, 20100…'; label.append(search); controls.append(label);
+    const label = el('label', 'mp-label', t().search), search = el('input', 'mp-input'); search.type = 'search'; search.placeholder = 'Turku / Åbo, 20100…';
+    search.value = searchQuery; search.dataset.focusKey = 'area-search'; label.append(search); controls.append(label);
     const results = el('div', 'mp-search-results'); controls.append(results);
-    search.addEventListener('input', () => {
-      results.replaceChildren(); const query = normaliseSearch(search.value.trim()); if (!query) return;
+    function drawSearchResults() {
+      results.replaceChildren(); const query = normaliseSearch(searchQuery.trim()); if (!query) return;
       const areas = platform?.searchIndex?.areas ?? platform?.features.filter(f => f.domain === 'atlas') ?? [];
       const hits = areas.filter(f => [f.pno ?? '', ...Object.values(f.names)].some(n => normaliseSearch(n).includes(query))).slice(0, 8);
-      for (const f of hits) { const button = el('button', 'mp-result', `${f.pno ?? ''} ${f.names[locale]}`); button.type = 'button'; button.addEventListener('click', () => setState({ domain: 'atlas', municipalityCode: f.municipality_code, featureId: f.id, metricId: null })); results.append(button); }
-      for (const m of municipalities().filter(m => Object.values(m.names).some(n => normaliseSearch(n).includes(query))).slice(0, 8)) { const button = el('button', 'mp-result', displayName(m.names, locale)); button.type = 'button'; button.addEventListener('click', () => setState({ municipalityCode: m.code, featureId: null })); results.append(button); }
-    });
+      for (const f of hits) { const button = el('button', 'mp-result', `${f.pno ?? ''} ${f.names[locale]}`); button.type = 'button'; button.addEventListener('click', () => { searchQuery = search.value = ''; drawSearchResults(); setState({ domain: 'atlas', municipalityCode: f.municipality_code, featureId: f.id, metricId: null }); }); results.append(button); }
+      for (const m of municipalities().filter(m => Object.values(m.names).some(n => normaliseSearch(n).includes(query))).slice(0, 8)) { const button = el('button', 'mp-result', displayName(m.names, locale)); button.type = 'button'; button.addEventListener('click', () => { searchQuery = search.value = ''; drawSearchResults(); setState({ municipalityCode: m.code, featureId: null }); }); results.append(button); }
+    }
+    search.addEventListener('input', () => { searchQuery = search.value; drawSearchResults(); });
+    if (searchQuery) drawSearchResults();
     const municipalityLabel = el('label', 'mp-label', t().municipality), municipality = el('select', 'mp-input'); municipality.dataset.focusKey = 'municipality';
     for (const m of municipalities()) { const option = el('option', '', displayName(m.names, locale)); option.value = m.code; municipality.append(option); }
     municipality.value = state.municipalityCode ?? ''; municipality.addEventListener('change', () => setState({ municipalityCode: municipality.value, featureId: null })); municipalityLabel.append(municipality); controls.append(municipalityLabel);
@@ -963,7 +1118,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     const feature = features().find(f => f.id === state.featureId);
     if (!feature) { details.append(el('p', 'mp-muted', t().choose)); return; }
     const selectedMetric = metrics().find(m => m.id === state.metricId), raw = selectedMetric ? values(feature)[selectedMetric.id] : null;
-    details.append(el('h4', '', `${feature.pno ?? ''} ${feature.names[locale]}`), el('p', 'mp-score', selectedMetric ? raw == null ? t().noData : `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(raw)} ${selectedMetric.unit}` : score(feature) === null ? t().noData : `${score(feature)} / 100`));
+    details.append(el('h4', '', `${feature.pno ?? ''} ${feature.names[locale]}`), el('p', 'mp-score', selectedMetric ? raw == null ? t().noData : formatValue(raw, selectedMetric.unit) : score(feature) === null ? t().noData : `${score(feature)} / 100`));
     if (isFixture(state.domain)) details.append(el('p', 'mp-tag', t().fixtureShort));
     if (feature.tier) {
       const hasEnrichment = metrics().some(m => m.enriched_only && values(feature)[m.id] != null);
@@ -978,7 +1133,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     if (feature.sourceEvidence) details.append(el('p', 'mp-muted', String(feature.sourceEvidence.origin_method ?? '')), el('p', 'mp-muted', String(feature.sourceEvidence.distance_missing ?? '')));
     for (const m of metrics()) {
       const value = values(feature)[m.id];
-      details.append(el('p', 'mp-evidence', `${m.labels[locale]} · ${value == null ? t().noData : `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)} ${m.unit}`}`));
+      details.append(el('p', 'mp-evidence', `${m.labels[locale]} · ${value == null ? t().noData : formatValue(value, m.unit)}`));
       if (m.vintage) details.append(el('p', 'mp-muted', `${m.source.name} · ${m.vintage} · ${m.resolution} · ${m.coverage_pct?.toFixed(1)}%`));
       if (m.description) details.append(el('p', 'mp-muted', m.description[locale]));
       if (m.normalization) details.append(el('p', 'mp-muted', `${m.normalization.lower_percentile}–${m.normalization.upper_percentile}% · ${m.normalization.footprint.join(', ')}`));
@@ -986,49 +1141,62 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   }
   function drawList() {
     const inventory = state.domain === 'amenity' && amenity?.manifest.kind === 'source_preview';
+    resultButtons.clear();
     list.replaceChildren(el('h3', '', inventory ? mt().places : t().areas));
     const metric = metrics().find(m => m.id === state.metricId);
-    const formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
     const category = CATEGORIES.find(category => category === state.metricId);
-    const placeRows = state.domain === 'amenity' && amenity ? amenity.places
+    const places = (inventory || placesShown() && state.domain === 'amenity') && amenity ? amenity.places
       .filter(p => (!state.municipalityCode || p.municipality_code === state.municipalityCode) && (!category || (p.categories ?? [p.category]).includes(category)))
-      .map(p => ({ id: p.id, name: displayName(p.names, locale) })) : [];
+      : [];
+    const cells = state.domain === 'amenity' && !inventory ? displayedCells() : [];
+    const statistics = state.domain !== 'amenity' ? features() : [];
+    const rowCount = inventory ? places.length : state.domain === 'amenity' ? cells.length : statistics.length;
+    const placeRows = (inventory || placesListOpen ? places.slice(0, inventory ? listLimit : placeListLimit) : [])
+      .map(p => ({ id: p.id, name: displayName(p.names, locale) }));
     const rows = inventory ? placeRows : state.domain === 'amenity'
-      ? amenity?.cells.features.filter(f => !state.municipalityCode || f.properties.municipality_code === state.municipalityCode).map(f => {
+      ? cells.slice(0, listLimit).map(f => {
         const score = amenityScore(f);
         return { id: f.properties.cell_id, name: f.properties.nearby_name ?? f.properties.cell_id, value: score === null ? amenityUnmeasured(f) ? et().unmeasured : t().noData : String(Math.round(score)) };
-      }) ?? []
-      : features().map(f => {
+      })
+      : statistics.slice(0, listLimit).map(f => {
         const raw = metric ? values(f)[metric.id] : null;
-        const index = score(f);
-        const value = metric ? raw == null ? t().noData : `${formatter.format(raw)} ${metric.unit}` : index === null ? t().noData : String(Math.round(index));
+        const index = metric ? null : score(f);
+        const value = metric ? raw == null ? t().noData : formatValue(raw, metric.unit) : index === null ? t().noData : String(Math.round(index));
         return { id: f.id, name: `${f.pno ?? ''} ${f.names[locale]}`.trim(), value };
       });
-    function appendResults(container: HTMLElement, entries: { id: string; name: string; value?: string }[], places = false) {
+    function appendResults(container: HTMLElement, entries: { id: string; name: string; value?: string }[], count: number, places = false) {
       const limit = places ? placeListLimit : listLimit;
       const prefix = places ? 'place-result' : 'area-result';
-      for (const [index, row] of entries.slice(0, limit).entries()) {
+      for (const [index, row] of entries.entries()) {
         const button = el('button', 'mp-result', row.value === undefined ? row.name : `${row.name} · ${row.value}`);
         button.type = 'button'; button.dataset.focusKey = `${prefix}-${index}`;
         button.setAttribute('aria-pressed', String(row.id === state.featureId));
+        const buttons = resultButtons.get(row.id);
+        if (buttons) buttons.push(button); else resultButtons.set(row.id, [button]);
         button.addEventListener('click', () => setState({ featureId: row.id })); container.append(button);
       }
-      if (entries.length <= limit) return;
-      const more = el('button', 'mp-button', `${t().more} (${limit}/${entries.length})`); more.type = 'button';
+      if (count <= limit) return;
+      const more = el('button', 'mp-button', `${t().more} (${limit}/${count})`); more.type = 'button';
       more.addEventListener('click', () => {
-        if (places) { placesListOpen = true; placeListLimit += 100; } else listLimit += 100;
+        if (places) { placesListOpen = true; placeListLimit += pageSize; } else listLimit += pageSize;
         drawList(); list.querySelector<HTMLElement>(`[data-focus-key="${prefix}-${limit}"]`)?.focus();
       });
       container.append(more);
     }
-    if (placesShown() && !inventory && placeRows.length) {
+    if (!inventory && places.length) {
       const points = el('details', 'mp-place-list'), summary = el('summary', '', mt().places);
       summary.dataset.focusKey = 'place-list'; points.open = placesListOpen;
-      points.addEventListener('toggle', () => { if (root.contains(points)) placesListOpen = points.open; });
-      points.append(summary); appendResults(points, placeRows, true); list.append(points);
+      points.addEventListener('toggle', () => {
+        if (!root.contains(points) || placesListOpen === points.open) return;
+        placesListOpen = points.open;
+        if (points.open && points.children.length === 1) appendResults(points, places.slice(0, placeListLimit).map(p => ({ id: p.id, name: displayName(p.names, locale) })), places.length, true);
+      });
+      points.append(summary);
+      if (placesListOpen) appendResults(points, placeRows, places.length, true);
+      list.append(points);
     }
     if (!rows.length) list.append(el('p', 'mp-muted', t().noAreas));
-    appendResults(list, rows);
+    appendResults(list, rows, rowCount);
   }
   async function ensureDetail() {
     const active = amenity, id = state.featureId;
@@ -1064,7 +1232,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
         needAmenity ? loadMunicipality(amenity!.catalog!, code, signal, fetcher) : Promise.resolve(amenity),
         needPlatform ? loadPlatformMunicipality(platform!, code, signal, fetcher, requestedResolution) : Promise.resolve(platform),
       ]);
-      if (disposed || signal.aborted || state.municipalityCode !== code || requestedResolution !== mapResolution()) return;
+      if (disposed || signal.aborted || state.municipalityCode !== code || needsLivabilityResolution() && requestedResolution !== mapResolution()) return;
       if (walking.status === 'fulfilled' && walking.value && needAmenity) { amenity = walking.value; (map?.getSource('mp-context') as GeoJSONSource | undefined)?.setData(amenity.context); syncMapDecorations(); }
       if (needAmenity) amenityDataFailed = walking.status === 'rejected';
       if (statistics.status === 'fulfilled') { platform = statistics.value; if (needPlatform) platformDataFailed = false; }
@@ -1088,7 +1256,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     if (state.municipalityCode !== previous.municipalityCode) {
       if (!Object.hasOwn(patch, 'featureId')) state.featureId = null;
       if (!Object.hasOwn(patch, 'pin')) state.pin = null;
-      listLimit = 100; inspectionHits = []; centreWasEmpty = false;
+      listLimit = placeListLimit = pageSize; inspectionHits = []; centreWasEmpty = false;
     }
     if (state.featureId !== previous.featureId) {
       inspectorDismissed = false;
@@ -1099,9 +1267,21 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       addressSearch?.clearSelection();
       if (selectedAddress) { selectedAddress = undefined; syncAddressMarker(); }
     }
-    chooseObservedMetric(); draw(); emit();
+    if (Object.keys(patch).length === 1 && Object.hasOwn(patch, 'featureId')) {
+      const focusKey = inspector.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.focusKey : undefined;
+      for (const id of [previous.featureId, state.featureId]) if (id) {
+        for (const button of resultButtons.get(id) ?? []) button.setAttribute('aria-pressed', String(id === state.featureId));
+      }
+      hideMapHover();
+      updateMapAppearance(); drawDetails(); drawInspection(); syncAtlasWorkspace();
+      if (focusKey) inspector.querySelector<HTMLElement>(`[data-focus-key="${focusKey}"]`)?.focus({ preventScroll: true });
+    } else {
+      chooseObservedMetric(); hideMapHover(); draw();
+    }
+    emit();
     if (camera && mapLoaded && map && JSON.stringify(camera) !== JSON.stringify(previous.camera)) map.jumpTo({ center: [camera[0], camera[1]], zoom: camera[2], bearing: camera[3], pitch: camera[4] });
     if (state.municipalityCode !== previous.municipalityCode && state.municipalityCode) void changeRegion(state.municipalityCode, !camera);
+    else if (platform?.catalog && state.municipalityCode && needsLivabilityResolution() && platform.loadedResolution !== mapResolution()) void changeRegion(state.municipalityCode, false);
     else if (!camera && focusSelection && state.featureId !== previous.featureId) fitSelection();
     if (state.featureId !== previous.featureId || state.domain !== previous.domain) void ensureDetail();
     live.textContent = `${t()[state.domain]} · ${state.presentation === 'professional' ? t().professional : t().playful}`;
@@ -1111,7 +1291,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     return new Promise(resolve => {
       settleMapReady = resolve;
       try {
-        map = new maplibregl.Map({ container: canvas, maxBounds: [[19, 59.4], [31.6, 70.2]], style: { version: 8, sources: {}, layers: [{ id: 'mp-background', type: 'background', paint: { 'background-color': '#dce8ee' } }] }, center: state.camera ? [state.camera[0], state.camera[1]] : [24.8, 64], zoom: state.camera?.[2] ?? 4, bearing: state.camera?.[3] ?? 0, pitch: state.camera?.[4] ?? 0, attributionControl: false, cooperativeGestures: !state.scrollZoom, maxTileCacheSize: 64, maxTileCacheZoomLevels: 2 });
+        map = new maplibregl.Map({ container: canvas, pixelRatio: mapPixelRatio(view), maxBounds: [[19, 59.4], [31.6, 70.2]], style: { version: 8, transition: { duration: 0, delay: 0 }, sources: {}, layers: [{ id: 'mp-background', type: 'background', paint: { 'background-color': basemap().water } }] }, center: state.camera ? [state.camera[0], state.camera[1]] : [24.8, 64], zoom: state.camera?.[2] ?? 4, bearing: state.camera?.[3] ?? 0, pitch: state.camera?.[4] ?? 0, attributionControl: false, cooperativeGestures: !state.scrollZoom, maxTileCacheSize: 64, maxTileCacheZoomLevels: 2 });
         map.addControl(new maplibregl.NavigationControl(), 'top-right');
         map.once('load', () => {
           if (disposed || !map) { resolve(); return; }
@@ -1126,13 +1306,21 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
           map.addSource('mp-score-heat', { type: 'geojson', data: empty() });
           map.addLayer({ id: 'mp-score-heat', type: 'heatmap', source: 'mp-score-heat', layout: { visibility: 'none' }, paint: {
             'heatmap-weight': ['/', ['get', 'score'], 100],
-            'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], ...heatmapStops.flat()],
+            'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'], ...heatStops.flat()],
             'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 7, 14, 11, 26, 14, 42, 17, 52],
           } });
           map.addSource('mp-place-data', { type: 'geojson', data: empty() });
           map.addLayer({ id: 'mp-places', type: 'circle', source: 'mp-place-data', paint: { 'circle-radius': 5, 'circle-color': '#123d4b', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
-          map.on('click', event => { const hits = mapHits(event.point); if (hits.length) inspectHits(hits); });
-          map.on('mousemove', event => { if (!map?.isMoving()) showMapHover(mapHits(event.point), event.point); });
+          map.on('click', event => { moreTools.open = false; const hits = mapHits(event.point); if (hits.length) inspectHits(hits); });
+          map.on('mousemove', event => {
+            if (map?.isMoving()) return;
+            if (!view) { showMapHover(mapHits(event.point), event.point); return; }
+            if (hoverFrame !== undefined) view.cancelAnimationFrame(hoverFrame);
+            hoverFrame = view.requestAnimationFrame(() => {
+              hoverFrame = undefined;
+              showMapHover(mapHits(event.point), event.point);
+            });
+          });
           map.on('movestart', hideMapHover);
           map.on('mouseout', deferHoverExit);
           mapLoaded = true; syncMapDecorations(); syncAddressMarker(); updateMap(); drawLegend(); drawInspection(); drawMapTools();
@@ -1144,6 +1332,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
             }
           });
           map.on('zoomend', () => {
+            if (!needsLivabilityResolution()) return;
             const resolution = mapResolution();
             if (resolution !== renderedResolution) draw();
             if (platform?.catalog && state.municipalityCode && (platform.loadedResolution !== resolution || pendingRegionCode && pendingRegionCode !== `${state.municipalityCode}:${resolution}`)) void changeRegion(state.municipalityCode, false);
@@ -1162,7 +1351,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     const requestedCode = state.municipalityCode;
     const results = await Promise.allSettled([
       loadDataset(new URL(options.amenityManifestUrl, document.baseURI).href, signal, fetcher, requestedCode),
-      loadPlatformDataset(new URL(options.platformDataUrl, document.baseURI).href, signal, fetcher, requestedCode),
+      loadPlatformDataset(new URL(options.platformDataUrl, document.baseURI).href, signal, fetcher, requestedCode, mapResolution()),
     ]);
     if (disposed || signal.aborted) return;
     amenityDataFailed = results[0].status === 'rejected';
@@ -1170,12 +1359,12 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     platformDataFailed = results[1].status === 'rejected';
     if (results[1].status === 'fulfilled') platform = results[1].value; else dataError = true;
     chooseObservedMetric(); initialLoading = false; draw(); await startMap();
-    while (!disposed && !signal.aborted && state.municipalityCode && (platform?.catalog && (platform.loadedMunicipalityCode !== state.municipalityCode || platform.loadedResolution !== mapResolution()) || amenity?.catalog && !amenity.manifest.pilot_codes?.includes(state.municipalityCode) && amenity.catalog.manifest.regions.some(r => r.municipality_codes.includes(state.municipalityCode!)))) {
+    while (!disposed && !signal.aborted && state.municipalityCode && (platform?.catalog && (platform.loadedMunicipalityCode !== state.municipalityCode || needsLivabilityResolution() && platform.loadedResolution !== mapResolution()) || amenity?.catalog && !amenity.manifest.pilot_codes?.includes(state.municipalityCode) && amenity.catalog.manifest.regions.some(r => r.municipality_codes.includes(state.municipalityCode!)))) {
       const code = state.municipalityCode; await changeRegion(code, !state.camera);
       if (state.municipalityCode === code) break;
     }
     if (!disposed) void ensureDetail();
   }
   draw(); const ready = loadInitial();
-  return { ready, getState, setState, setLocale(next) { if (!disposed && copy[next]) { locale = next; syncMapDecorations(); draw(); } }, setPresentation(presentation) { setState({ presentation }); }, destroy() { if (disposed) return; disposed = true; document.removeEventListener?.('keydown', dismissHoverOnEscape); clearTimeout(hoverLeaveTimer); comparison?.destroy(); addressSearch?.destroy(); addressMarker?.remove(); controller.abort(); regionController.abort(); surfaceController.abort(); atlasPanelAbort.abort(); atlasPanel?.destroy(); settleMapReady?.(); for (const entry of mapMarkers) entry.marker.remove(); mapMarkers.length = 0; map?.remove(); vectorProtocol?.destroy(); for (const url of surfaceUrls.values()) URL.revokeObjectURL(url); surfaceUrls.clear(); map = null; amenity = null; platform = null; root.remove(); } };
+  return { ready, getState, setState, setLocale(next) { if (!disposed && locale !== next && copy[next]) { locale = next; syncMapDecorations(); draw(); } }, setPresentation(presentation) { setState({ presentation }); }, destroy() { if (disposed) return; disposed = true; document.removeEventListener?.('keydown', dismissHoverOnEscape); systemTheme?.removeEventListener('change', applyTheme); hideMapHover(); comparison?.destroy(); addressSearch?.destroy(); addressMarker?.remove(); controller.abort(); regionController.abort(); surfaceController.abort(); atlasPanelAbort.abort(); atlasPanel?.destroy(); settleMapReady?.(); for (const entry of mapMarkers) entry.marker.remove(); mapMarkers.length = 0; map?.remove(); vectorProtocol?.destroy(); for (const url of surfaceUrls.values()) URL.revokeObjectURL(url); surfaceUrls.clear(); map = null; amenity = null; platform = null; root.remove(); } };
 }

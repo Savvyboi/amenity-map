@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import ts from 'typescript';
 import { normalizeMetric, qualityIndex } from '../src/platform/engine.ts';
 import { vectorScoreExpression } from '../src/platform/vector.ts';
+import * as palette from '../src/platform/palette.ts';
 import { DOMAINS, normalizePlatformState, writePlatformState } from '../src/platform/state.ts';
 import * as walking from '../src/platform/walking.ts';
 import { categoryNames, displayName } from '../src/locales.ts';
@@ -111,6 +112,7 @@ function harness(options: {
     layerOrder: string[] = [];
     renderedFeatures: { layer: { id: string }; properties: { id: string } }[] = [];
     mapCanvas = { style: { cursor: '' } };
+    sourceUpdates = 0;
     cooperative = false;
     cooperativeGestures = { isEnabled: () => this.cooperative, enable: () => { this.cooperative = true; }, disable: () => { this.cooperative = false; } };
     zoom = 10;
@@ -125,7 +127,7 @@ function harness(options: {
     emit(name: string, point = { x: 200, y: 200 }) { for (const callback of this.events[name] ?? []) callback({ point }); }
     getZoom() { return this.zoom; }
     addControl() {}
-    addSource(id: string, source: { data: unknown }) { const state = { data: source.data, specification: source, setData(value: unknown) { state.data = value; } }; this.sources.set(id, state); }
+    addSource(id: string, source: { data: unknown }) { const state = { data: source.data, specification: source, setData: (value: unknown) => { state.data = value; this.sourceUpdates++; } }; this.sources.set(id, state); }
     getSource(id: string) { return this.sources.get(id); }
     removeSource(id: string) { this.sources.delete(id); }
     removeLayer(id: string) { this.layers.delete(id); this.layerOrder = this.layerOrder.filter(layer => layer !== id); }
@@ -178,6 +180,7 @@ function harness(options: {
       if (name === '../map-theme.json') return { default: JSON.parse(readFileSync('src/map-theme.json', 'utf8')) };
       if (name === './data.ts') return options.platformFetcher ? { loadPlatformDataset, loadPlatformMunicipality, loadPlatformRowEvidence: async () => {} } : { loadPlatformDataset: () => options.platform ?? Promise.resolve(fixture()), loadPlatformMunicipality: async (data: unknown) => data, loadPlatformRowEvidence: async () => {} };
       if (name === './engine.ts') return { normalizeMetric, qualityIndex };
+      if (name === './palette.ts') return palette;
       if (name === './vector.ts') return { vectorScoreExpression, acquireVectorProtocol: () => ({ use() {}, destroy() {} }) };
       if (name === './state.ts') return { DOMAINS, normalizePlatformState, writePlatformState };
       if (name === './evidence.ts') return { downloadEvidence: (data: unknown, format: unknown) => exported.push({ data, format }) };
@@ -262,6 +265,24 @@ test('Professional heatmap draws measured scores and uses the layer opacity inde
   await waitFor(() => map.layout.get('mp-heat:visibility') === 'visible', 'Playful retains its supplied raster');
   assert.equal(map.paint.get('mp-heat:raster-opacity'), .35);
   assert.equal(map.layout.get('mp-score-heat:visibility'), 'none');
+  instance.destroy();
+});
+
+test('selecting an area keeps focused controls and the existing geometry sources', async () => {
+  const { instance, maps, container } = harness({ initialState: { presentation: 'professional' } });
+  await instance.ready;
+  const map = maps[0], updates = map.sourceUpdates;
+  const row = find(container, node => node.dataset.focusKey === 'area-result-0')!;
+  const measure = find(container, node => node.dataset.focusKey === 'metric');
+  row.focus();
+  row.dispatch('click');
+  assert.equal(instance.getState().featureId, 'cell:853');
+  assert.equal(map.sourceUpdates, updates);
+  assert.equal(row.attributes['aria-pressed'], 'true');
+  assert.equal(container.ownerDocument!.activeElement, row);
+  assert.equal(find(container, node => node.dataset.focusKey === 'metric'), measure);
+  instance.setState({ metricId: 'groceries' });
+  assert.ok(map.sourceUpdates > updates, 'Changing the actual measure refreshes its source');
   instance.destroy();
 });
 

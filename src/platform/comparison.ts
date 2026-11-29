@@ -1,4 +1,5 @@
 import * as maplibregl from 'maplibre-gl';
+import { darkBasemap, lightBasemap, mapPixelRatio, scoreColors } from './palette.ts';
 import type { ExpressionSpecification, GeoJSONSource, LngLat, Map as LibreMap, Point } from 'maplibre-gl';
 import type { Dataset, Locale, Municipality } from '../contracts.ts';
 import { loadMunicipality } from '../data.ts';
@@ -63,6 +64,7 @@ export type ComparisonSnapshot = {
   platform: LoadedPlatformDataset | null;
   municipalities: MunicipalityName[];
   fetcher: typeof fetch;
+  dark?: boolean;
   hydrateAtlas?: (rows: PlatformRow[]) => Promise<void>;
 };
 
@@ -83,8 +85,6 @@ type LoadedPane = {
 type Pane = ReturnType<typeof makePane>;
 
 const emptyCollection = (): GeoJSON.FeatureCollection => ({ type: 'FeatureCollection', features: [] });
-const palette = ['#eef5ed', '#9fcbb7', '#488d8c', '#145a72', '#103651'];
-const missing = '#a6adb8';
 const areaLayer = 'comparison-areas';
 const contextSource = 'comparison-context';
 const areaSource = 'comparison-data';
@@ -184,10 +184,10 @@ async function loadPane(snapshot: ComparisonSnapshot, code: string, signal: Abor
   return { rows, metrics, vector, context, cells: [], bounds: vector?.bounds ?? dataBounds(rows.map(row => row.geometry)) ?? bounds, notice };
 }
 
-function paintExpression(range: ComparisonRange | null, observed: ExpressionSpecification, value: ExpressionSpecification): string | ExpressionSpecification {
+function paintExpression(range: ComparisonRange | null, observed: ExpressionSpecification, value: ExpressionSpecification, missing: string): string | ExpressionSpecification {
   if (!range) return missing;
   const [min, max] = range;
-  const color = min === max ? palette[2] : ['interpolate', ['linear'], ['number', value, min], ...palette.flatMap((stop, i) => [min + (max - min) * i / (palette.length - 1), stop])];
+  const color = min === max ? scoreColors[2] : ['interpolate', ['linear'], ['number', value, min], ...scoreColors.flatMap((stop, i) => [min + (max - min) * i / (scoreColors.length - 1), stop])];
   return ['case', observed, color, missing] as ExpressionSpecification;
 }
 
@@ -201,6 +201,7 @@ function relativeCenter(center: LngLat, origin: LngLat, destination: LngLat) {
 
 export function mountMapComparison(root: HTMLElement, trigger: HTMLButtonElement, snapshot: ComparisonSnapshot) {
   let locale = snapshot.locale;
+  let colors = snapshot.dark ? darkBasemap : lightBasemap;
   const t = () => copy[locale];
   const places = relevantMunicipalities(snapshot);
   const initial = places.find(municipality => municipality.code === snapshot.state.municipalityCode)?.code ?? places[0]?.code ?? '';
@@ -234,14 +235,14 @@ export function mountMapComparison(root: HTMLElement, trigger: HTMLButtonElement
   function drawLegend() {
     const label = element('strong', '', t().shared);
     const noData = element('span', 'mp-comparison-empty'), swatch = element('span', 'mp-comparison-swatch');
-    swatch.style.backgroundColor = missing; swatch.setAttribute('aria-hidden', 'true');
+    swatch.style.backgroundColor = colors.missing; swatch.setAttribute('aria-hidden', 'true');
     noData.append(swatch, t().noData);
     legend.replaceChildren(label);
     if (scale) {
       const gradient = element('span', 'mp-comparison-gradient'), ramp = element('span', 'mp-comparison-ramp');
       ramp.setAttribute('aria-hidden', 'true');
       const [min, max] = scale;
-      ramp.style.background = min === max ? palette[2] : `linear-gradient(90deg, ${palette.join(', ')})`;
+      ramp.style.background = min === max ? scoreColors[2] : `linear-gradient(90deg, ${scoreColors.join(', ')})`;
       gradient.append(element('span', '', format(min, unit)), ramp);
       if (min !== max) gradient.append(element('span', '', format(max, unit)));
       legend.append(gradient);
@@ -290,7 +291,7 @@ export function mountMapComparison(root: HTMLElement, trigger: HTMLButtonElement
       } else pane.protocol?.use();
       const source = vector ? 'comparison-vector' : areaSource;
       const sourceLayer = vector ? { 'source-layer': vector.source_layer } : {};
-      map.addLayer({ id: areaLayer, type: 'fill', source, ...sourceLayer, paint: { 'fill-color': missing } });
+      map.addLayer({ id: areaLayer, type: 'fill', source, ...sourceLayer, paint: { 'fill-color': colors.missing } });
       map.addLayer({ id: 'comparison-outline', type: 'line', source, ...sourceLayer, paint: { 'line-color': '#435965', 'line-width': .65, 'line-opacity': .7 } });
     }
     let observed: ExpressionSpecification = ['has', 'value'], value: ExpressionSpecification = ['get', 'value'];
@@ -309,7 +310,7 @@ export function mountMapComparison(root: HTMLElement, trigger: HTMLButtonElement
         }] : []),
       });
     }
-    map.setPaintProperty(areaLayer, 'fill-color', paintExpression(scale, observed, value));
+    map.setPaintProperty(areaLayer, 'fill-color', paintExpression(scale, observed, value, colors.missing));
   }
 
   function availableMeasures(pane: Pane) {
@@ -465,17 +466,17 @@ export function mountMapComparison(root: HTMLElement, trigger: HTMLButtonElement
   function connectMap(pane: Pane, other: Pane) {
     try {
       const map = new maplibregl.Map({
-        container: pane.canvas, center: [24.8, 64], zoom: 4, minZoom: 3, maxZoom: 17, renderWorldCopies: false, attributionControl: false,
+        container: pane.canvas, pixelRatio: mapPixelRatio(root.ownerDocument.defaultView), center: [24.8, 64], zoom: 4, minZoom: 3, maxZoom: 17, renderWorldCopies: false, attributionControl: false,
         cooperativeGestures: true, dragRotate: false, touchPitch: false, maxTileCacheSize: 32, maxTileCacheZoomLevels: 2,
         style: {
           version: 8, sources: {
             [contextSource]: { type: 'geojson', data: emptyCollection() }, [areaSource]: { type: 'geojson', data: emptyCollection() },
           }, layers: [
-            { id: 'comparison-background', type: 'background', paint: { 'background-color': '#dce8ee' } },
-            { id: 'comparison-land', type: 'fill', source: contextSource, filter: ['==', ['get', 'kind'], 'land'], paint: { 'fill-color': '#f0f3f4' } },
-            { id: 'comparison-roads', type: 'line', source: contextSource, filter: ['==', ['get', 'kind'], 'road'], paint: { 'line-color': '#9aabb4', 'line-width': 1, 'line-opacity': .55 } },
-            { id: areaLayer, type: 'fill', source: areaSource, paint: { 'fill-color': missing } },
-            { id: 'comparison-outline', type: 'line', source: areaSource, paint: { 'line-color': '#435965', 'line-width': .65, 'line-opacity': .7 } },
+            { id: 'comparison-background', type: 'background', paint: { 'background-color': colors.water } },
+            { id: 'comparison-land', type: 'fill', source: contextSource, filter: ['==', ['get', 'kind'], 'land'], paint: { 'fill-color': colors.land } },
+            { id: 'comparison-roads', type: 'line', source: contextSource, filter: ['==', ['get', 'kind'], 'road'], paint: { 'line-color': colors.road, 'line-width': 1, 'line-opacity': .55 } },
+            { id: areaLayer, type: 'fill', source: areaSource, paint: { 'fill-color': colors.missing } },
+            { id: 'comparison-outline', type: 'line', source: areaSource, paint: { 'line-color': colors.outline, 'line-width': .65, 'line-opacity': .7 } },
           ],
         },
       });
@@ -547,5 +548,21 @@ export function mountMapComparison(root: HTMLElement, trigger: HTMLButtonElement
   }
   setLocale(locale);
   for (const pane of panes) void selectMunicipality(pane, pane.code);
-  return { setLocale, destroy, get open() { return !disposed; } };
+  return {
+    setLocale,
+    setDark(dark: boolean) {
+      colors = dark ? darkBasemap : lightBasemap;
+      for (const pane of panes) {
+        if (!pane.mapReady || !pane.map) continue;
+        pane.map.setPaintProperty('comparison-background', 'background-color', colors.water);
+        pane.map.setPaintProperty('comparison-land', 'fill-color', colors.land);
+        pane.map.setPaintProperty('comparison-roads', 'line-color', colors.road);
+        pane.map.setPaintProperty('comparison-outline', 'line-color', colors.outline);
+        setMapData(pane);
+      }
+      drawLegend();
+    },
+    destroy,
+    get open() { return !disposed; },
+  };
 }
