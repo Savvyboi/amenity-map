@@ -16,7 +16,7 @@ export type LoadedPlatformDataset = Omit<PlatformDataset, 'features'> & {
   loadedResolution?: 'h3_r8' | 'h3_r9';
   searchIndex?: PlatformSearchIndex;
 };
-async function readJson(url: string, signal: AbortSignal | undefined, fetcher: typeof fetch, expected?: Artifact): Promise<unknown> {
+export async function readJson(url: string, signal: AbortSignal | undefined, fetcher: typeof fetch, expected?: Artifact): Promise<unknown> {
   const parsedUrl = new URL(url);
   if (!['http:', 'https:'].includes(parsedUrl.protocol) || parsedUrl.username || parsedUrl.password) throw new Error('Unsupported platform data URL');
   const response = await fetcher(parsedUrl.href, { signal, credentials: 'omit' });

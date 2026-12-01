@@ -42,6 +42,20 @@ for (const dataset of ['fixture', 'source-preview']) {
 }
 pins.set('data/platform/platform.json', undefined);
 
+const profiles = JSON.parse(await readFile(new URL('../config/area-profiles.v1.json', import.meta.url), 'utf8'));
+const workspaceKey = `data/${profiles.workspace.url}`;
+const workspace = JSON.parse(await readSource(workspaceKey, profiles.workspace));
+if (workspace.geometry_binding.release_id !== profiles.geometry_release_id || workspace.geometry_binding.manifest_sha256 !== profiles.geometry_sha256) {
+  throw new Error('Postal profile sources differ from the pinned geometry');
+}
+pins.set(workspaceKey, profiles.workspace);
+pins.set(`data/${profiles.spatial.url}`, profiles.spatial);
+for (const pin of workspace.artifacts) {
+  if (['codebook.json', 'summary.json'].includes(pin.url) || /^(municipalities\/\d{3}|native\/prices_postal-\d+)\.json$/.test(pin.url)) {
+    pins.set(resolveReference(workspaceKey, pin.url), pin);
+  }
+}
+
 const compress = promisify(gzip);
 await mkdir(output);
 const entries = pins.entries();

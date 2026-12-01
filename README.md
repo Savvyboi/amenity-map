@@ -25,9 +25,11 @@ npm.cmd run dev
 
 Open the local URL printed by Vite. Visitors make no public-source API calls and need no API credentials. The dark basemap, coast mask, road lines, neighbourhood labels and heat surfaces are served locally.
 
-In a fresh Git clone, open `?amenity.dataset=fixture&map.data=fixture` to use the included example data. To run the same real datasets as the GitHub Pages preview, download `pages-data.tar` from the pinned `pages-data-v1` release. Build with `npm.cmd exec -- vite build --mode pages --outDir dist/pages`, extract the archive into `dist/pages`, and run `npm.cmd exec -- vite preview --outDir dist/pages`.
+In a fresh Git clone, open `?amenity.dataset=fixture&map.data=fixture` to use the included example data. To run the same real datasets as the GitHub Pages preview, download `pages-data.tar` from the pinned `pages-data-v2` release. Build with `npm.cmd exec -- vite build --mode pages --outDir dist/pages`, extract the archive into `dist/pages`, and run `npm.cmd exec -- vite preview --outDir dist/pages`.
 
 The Pages workflow publishes the active regional cohort, the original pilot, the source inventory and the fixtures. It reads the current platform release. Candidate editions remain available through the query parameters in a full local workspace. To refresh hosted data, run `node scripts/package-pages-data.mjs <verified production inventory.json> <new staging directory>` from that workspace. Archive the staging directory's `data` tree as `pages-data.tar`, upload it to a new tagged GitHub release, and update the workflow's tag and archive checksum together.
+
+The professional city and postal profiles use the pinned Paavo and spatial sources in `config/area-profiles.v1.json`. The Pages packager includes the postal profile files when regenerating the data archive. Hosts embedding `createMapPlatform` can provide the same pins as absolute URLs through `atlasProfileSources`. A compatible map release must carry the matching Paavo geometry evidence hash.
 
 ```powershell
 # Rebuild fictional data, without network access

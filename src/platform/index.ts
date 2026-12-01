@@ -1,15 +1,18 @@
 import type { Locale } from '../contracts.ts';
 import type { PlatformState, PresentationMode } from './state.ts';
 import type { AddressSearch } from './walking.ts';
+import type { AtlasProfileSources } from './postal-profile.ts';
 export { readPlatformState, writePlatformState } from './state.ts';
 export type { PlatformState, PresentationMode, MapDomain } from './state.ts';
 export type { AddressMatch, AddressSearch } from './walking.ts';
+export type { AtlasProfileSources } from './postal-profile.ts';
 export type MapPlatformOptions = {
   container: HTMLElement;
   amenityManifestUrl: string;
   platformDataUrl: string;
   fetch?: typeof fetch;
   addressSearch?: AddressSearch;
+  atlasProfileSources?: AtlasProfileSources;
   locale: Locale;
   initialState?: Partial<PlatformState>;
   onStateChange?: (state: PlatformState) => void;

@@ -1,0 +1,14 @@
+{
+  "geometry_release_id": "paavo2026-2024-daac887a6909398f",
+  "geometry_sha256": "393d0cad9ff3a4d12c4c6009739c1f57cfcc570bbb3c6cce5b1a8021ff961522",
+  "workspace": {
+    "url": "atlas-extended/releases/atlas-extended-ffbe7ca2afd3ab528d0d/manifest.json",
+    "sha256": "e23dfae3e7455ebcc7aeaf1595e8cb94a466946970c490793c6dc907a3a0f9f0",
+    "bytes": 50825
+  },
+  "spatial": {
+    "url": "environment-enrichment/atlas/releases/atlas-spatial-enrichment-e492beda92ea11115c78/postal.json",
+    "sha256": "d1f8c5254d11db13d07745c9f9096e4c4274de5a51a357c29a7ae9600a90eac7",
+    "bytes": 1980058
+  }
+}

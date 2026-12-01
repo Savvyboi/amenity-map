@@ -9,6 +9,8 @@ import ts from 'typescript';
 import { normalizeMetric, qualityIndex } from '../src/platform/engine.ts';
 import { vectorScoreExpression } from '../src/platform/vector.ts';
 import * as palette from '../src/platform/palette.ts';
+import * as atlasPresentation from '../src/platform/atlas-presentation.ts';
+import * as elections from '../src/platform/elections.ts';
 import { DOMAINS, normalizePlatformState, writePlatformState } from '../src/platform/state.ts';
 import * as walking from '../src/platform/walking.ts';
 import { categoryNames, displayName } from '../src/locales.ts';
@@ -45,6 +47,7 @@ class Element {
   constructor(tag: string) { this.tagName = tag; }
   get textContent(): string { return this.text + this.children.map(child => child.textContent).join(''); }
   set textContent(value: string) { this.text = value; this.children = []; }
+  getBoundingClientRect() { return { width: this.offsetWidth }; }
   append(...children: Element[]) { for (const child of children) { child.parent = this; this.children.push(child); } }
   replaceChildren(...children: Element[]) {
     if (this.ownerDocument && this.children.some(child => child.contains(this.ownerDocument!.activeElement))) this.ownerDocument.activeElement = this.ownerDocument.body;
@@ -152,6 +155,16 @@ function harness(options: {
     }
     remove() { this.removed = true; }
   }
+  class MockMarker {
+    private coordinates: [number, number] = [0, 0];
+    private element: Element;
+    constructor({ element }: { element: Element }) { this.element = element; }
+    getElement() { return this.element; }
+    getLngLat() { return this.coordinates; }
+    setLngLat(coordinates: [number, number]) { this.coordinates = coordinates; return this; }
+    addTo() { return this; }
+    remove() {}
+  }
   const container = new Element('div');
   const body = new Element('body');
   const documentEvents = new Map<string, (event: unknown) => void>();
@@ -170,7 +183,7 @@ function harness(options: {
   vm.runInNewContext(code, {
     exports: mod.exports, document, AbortController, URL, Intl, console, structuredClone, setTimeout, clearTimeout, fetch: options.platformFetcher ?? (() => {}),
     require(name: string) {
-      if (name === 'maplibre-gl') return { Map: MockMap, NavigationControl: class {}, Point: class { x: number; y: number; constructor(x: number, y: number) { this.x = x; this.y = y; } } };
+      if (name === 'maplibre-gl') return { Map: MockMap, Marker: MockMarker, NavigationControl: class {}, Point: class { x: number; y: number; constructor(x: number, y: number) { this.x = x; this.y = y; } } };
       if (name.endsWith('.css')) return {};
       if (name === '../contracts.ts') return { CATEGORIES: categories };
       if (name === '../data.ts') return { loadDataset: () => options.initial ?? Promise.resolve(dataset('853')), loadMunicipality: options.loadRegion ?? (async (_: unknown, code: string) => dataset(code)), loadDetailBlock: async () => {}, loadImageArtifact: async () => new Blob() };
@@ -178,9 +191,12 @@ function harness(options: {
       if (name === '../state.ts') return { normaliseSearch: (value: string) => value.toLowerCase() };
       if (name === '../atlas-art.ts') return { compassSvg: '' };
       if (name === '../map-theme.json') return { default: JSON.parse(readFileSync('src/map-theme.json', 'utf8')) };
+      if (name === '../../config/livability-cities.json') return { default: JSON.parse(readFileSync('config/livability-cities.json', 'utf8')) };
       if (name === './data.ts') return options.platformFetcher ? { loadPlatformDataset, loadPlatformMunicipality, loadPlatformRowEvidence: async () => {} } : { loadPlatformDataset: () => options.platform ?? Promise.resolve(fixture()), loadPlatformMunicipality: async (data: unknown) => data, loadPlatformRowEvidence: async () => {} };
       if (name === './engine.ts') return { normalizeMetric, qualityIndex };
       if (name === './palette.ts') return palette;
+      if (name === './atlas-presentation.ts') return atlasPresentation;
+      if (name === './elections.ts') return elections;
       if (name === './vector.ts') return { vectorScoreExpression, acquireVectorProtocol: () => ({ use() {}, destroy() {} }) };
       if (name === './state.ts') return { DOMAINS, normalizePlatformState, writePlatformState };
       if (name === './evidence.ts') return { downloadEvidence: (data: unknown, format: unknown) => exported.push({ data, format }) };
@@ -199,7 +215,7 @@ function harness(options: {
       throw new Error(`Unexpected platform import ${name}`);
     },
   });
-  const instance = mod.exports.mountMapPlatform({ container, amenityManifestUrl: 'amenity.json', platformDataUrl: options.platformEntry ?? 'platform.json', locale: 'en', initialState: options.initialState });
+  const instance = mod.exports.mountMapPlatform({ container, amenityManifestUrl: 'amenity.json', platformDataUrl: options.platformEntry ?? 'platform.json', locale: 'en', initialState: { municipalityCode: '853', presentation: 'playful', ...options.initialState } });
   return { instance, container, maps, document, documentEvents, exported };
 }
 
@@ -233,12 +249,12 @@ test('WebGL startup failure leaves real vector text rows and attribution usable'
   instance.destroy();
 });
 
-test('Professional heatmap draws measured scores and uses the layer opacity independently of overlays', async () => {
+test('Professional heatmap falls back to measured scores and retains independent layer opacity', async () => {
   const base = dataset('853');
   const data = {
     ...base,
     manifestUrl: 'https://test.invalid/amenity.json',
-    manifest: { ...base.manifest, artifacts: { surface_access: { url: 'surface.png' } }, surface_coordinates: [[22, 61], [23, 61], [23, 60], [22, 60]] },
+    manifest: { ...base.manifest, artifacts: {} as Record<string, { url: string }>, surface_coordinates: [[22, 61], [23, 61], [23, 60], [22, 60]] },
   };
   data.cells.features.push({ ...data.cells.features[0], properties: { ...data.cells.features[0].properties, cell_id: 'water', land_context: 'water' } });
   const { instance, maps, container } = harness({ initial: Promise.resolve(data), initialState: { presentation: 'professional', overlays: ['atlas'] } });
@@ -248,7 +264,16 @@ test('Professional heatmap draws measured scores and uses the layer opacity inde
   assert.deepEqual(Array.from(source().features, feature => feature.properties.score), [72], 'Only the measured cell contributes heat');
   assert.equal(map.layout.get('mp-score-heat:visibility'), 'visible');
   assert.equal(map.paint.get('mp-score-heat:heatmap-opacity'), .8);
-  assert.deepEqual(validateStyleMin({ version: 8, sources: { 'mp-score-heat': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } }, layers: [map.layers.get('mp-score-heat') as LayerSpecification] }), []);
+  const heat = map.layers.get('mp-score-heat') as Extract<LayerSpecification, { type: 'heatmap' }>;
+  const heatColor = map.paint.get('mp-score-heat:heatmap-color') as NonNullable<typeof heat.paint>['heatmap-color'];
+  const heatIntensity = map.paint.get('mp-score-heat:heatmap-intensity') as NonNullable<typeof heat.paint>['heatmap-intensity'];
+  assert.deepEqual(validateStyleMin({ version: 8, sources: { 'mp-score-heat': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } }, layers: [{ ...heat, paint: { ...heat.paint, 'heatmap-color': heatColor, 'heatmap-intensity': heatIntensity } }] }), []);
+  assert.ok(Array.isArray(heatIntensity), 'Professional amenity intensity adapts to zoom');
+  assert.ok(Array.isArray(heatColor));
+  const legendGradient = find(container, node => node.className === 'mp-gradient')!.style as { background: string };
+  for (const color of heatColor.slice(6).filter((value): value is string => typeof value === 'string')) {
+    assert.ok(legendGradient.background.includes(color), `The legend includes ${color}`);
+  }
   const slider = find(container, node => node.dataset.focusKey === 'opacity-amenity')!;
   slider.focus(); slider.value = '35'; slider.dispatch('input');
   assert.equal(map.paint.get('mp-score-heat:heatmap-opacity'), .35);
@@ -261,10 +286,15 @@ test('Professional heatmap draws measured scores and uses the layer opacity inde
   overlay.checked = false; overlay.dispatch('change');
   assert.equal(map.layout.get('mp-atlas-fill:visibility'), 'none');
   assert.equal(map.layout.get('mp-amenity-fill:visibility'), 'visible');
-  instance.setState({ renderMode: 'heatmap', presentation: 'playful' });
-  await waitFor(() => map.layout.get('mp-heat:visibility') === 'visible', 'Playful retains its supplied raster');
+  data.manifest.artifacts.surface_access = { url: 'surface.png' };
+  instance.setState({ renderMode: 'heatmap' });
+  await waitFor(() => map.layout.get('mp-heat:visibility') === 'visible', 'Professional uses the supplied smoothed score surface');
   assert.equal(map.paint.get('mp-heat:raster-opacity'), .35);
   assert.equal(map.layout.get('mp-score-heat:visibility'), 'none');
+  const raster = map.getSource('mp-heat');
+  instance.setPresentation('playful');
+  assert.equal(map.getSource('mp-heat'), raster, 'Fun keeps the same supplied raster');
+  assert.equal(map.layout.get('mp-heat:visibility'), 'visible');
   instance.destroy();
 });
 
@@ -387,10 +417,13 @@ test('explicit shared camera wins across a municipality load and malformed camer
   instance.destroy();
 });
 
-test('the scroll toggle changes cooperative zoom on the same map', async () => {
+test('scroll zoom starts enabled and the toggle changes it on the same map', async () => {
   const { instance, maps, container } = harness();
   await instance.ready;
   const map = maps[0], toggle = find(container, node => node.parent?.className === 'mp-wheel' && node.type === 'checkbox')!;
+  assert.equal(map.cooperative, false);
+  assert.equal(instance.getState().scrollZoom, true);
+  toggle.checked = false; toggle.dispatch('change');
   assert.equal(map.cooperative, true);
   toggle.checked = true; toggle.dispatch('change');
   assert.equal(instance.getState().scrollZoom, true);
@@ -628,7 +661,7 @@ test('national Åbo/20100 search loads the selected municipal shard and reuses t
   const { instance, container, maps } = harness({ platformFetcher: release.fetcher, platformEntry: 'https://test.invalid/observed/current.json', initialState: { domain: 'atlas', municipalityCode: '091' } });
   await instance.ready;
   const municipality = find(container, node => node.dataset.focusKey === 'municipality')!;
-  assert.equal(municipality.children.length, 308);
+  assert.equal(municipality.children.length, 309);
   const search = find(container, node => node.type === 'search')!;
   search.value = 'Åbo'; search.dispatch('input');
   const hit = find(container, node => node.tagName === 'button' && node.className === 'mp-result' && node.textContent.startsWith('20100 '));
@@ -641,10 +674,37 @@ test('national Åbo/20100 search loads the selected municipal shard and reuses t
   assert.match(find(container, node => node.className === 'mp-details')!.textContent, /31,156 persons/);
   assert.equal(release.requests.filter(url => url.endsWith('search-index.json')).length, 1);
   assert.equal(release.requests.filter(url => url.endsWith('atlas-853.json')).length, 1);
+  const citySearch = find(container, node => node.dataset.focusKey === 'area-search')!;
+  citySearch.value = 'Turku'; citySearch.dispatch('input');
+  find(container, node => node.tagName === 'button' && node.className === 'mp-result' && node.textContent === 'Turku')!.dispatch('click');
+  assert.equal(instance.getState().municipalityCode, '853');
+  assert.equal(instance.getState().postalCode, undefined, 'Selecting the current municipality clears its selected postal area');
+  assert.equal(instance.getState().featureId, null);
   instance.setState({ municipalityCode: '091' }); await waitFor(() => (maps[0].getSource('mp-atlas')?.data as {features:{id:string}[]}).features.some(feature => feature.id === 'atlas:00100'), 'Helsinki reload completes');
   instance.setState({ municipalityCode: '853' }); await waitFor(() => (maps[0].getSource('mp-atlas')?.data as {features:{id:string}[]}).features.some(feature => feature.id === 'atlas:20100'), 'Turku cache reload completes');
   assert.equal(release.requests.filter(url => url.endsWith('atlas-853.json')).length, 1, 'Returning to a municipality reuses verified cached observations');
   assert.equal(maps.length, 1);
+  instance.destroy();
+});
+
+test('postal drill-down stays in the active view and retains the area across all three lenses', async () => {
+  const release = observedRelease();
+  const { instance, container } = harness({ platformFetcher: release.fetcher, platformEntry: 'https://test.invalid/observed/current.json', initialState: { domain: 'amenity', municipalityCode: '853' } });
+  await instance.ready;
+  find(container, node => node.dataset.focusKey === 'explore-postal')!.dispatch('click');
+  const postal = find(container, node => node.tagName === 'button' && node.textContent.startsWith('20100 ·'))!;
+  postal.dispatch('click');
+  assert.equal(instance.getState().domain, 'amenity');
+  assert.equal(instance.getState().postalCode, '20100');
+  for (const domain of ['atlas', 'livability'] as const) {
+    find(container, node => node.dataset.focusKey === `domain-${domain}`)!.dispatch('click');
+    assert.equal(instance.getState().domain, domain);
+    assert.equal(instance.getState().postalCode, '20100');
+    assert.match(find(container, node => node.className === 'mp-area-profile')!.textContent, /20100/);
+  }
+  find(container, node => node.dataset.focusKey === 'explore-postal')!.dispatch('click');
+  assert.equal(instance.getState().postalCode, undefined);
+  assert.equal(instance.getState().municipalityCode, '853');
   instance.destroy();
 });
 
@@ -736,7 +796,7 @@ test('an officially suppressed Paavo income value stays null in the map and area
   await instance.ready;
   const source = maps[0].getSource('mp-atlas')!.data as { features: { id: string; properties: { score: number | null } }[] };
   assert.equal(source.features.find(feature => feature.id === suppressed.id)?.properties.score, null);
-  assert.equal(find(container, node => node.className === 'mp-score')!.textContent, 'No data');
+  assert.equal(find(container, node => node.className === 'mp-atlas-active-value')!.textContent, 'No data');
   instance.destroy();
 });
 

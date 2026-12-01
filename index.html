@@ -4,17 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="One Finnish map platform for walking access, official postal statistics and a populated-area livability grid, with professional and playful views." />
-    <title>Kotihiiri · Finland Map Platform</title>
+    <title>Kotihiiri · Amenity Map</title>
   </head>
   <body>
     <header class="preview-header">
-      <a href="./" class="preview-brand">Kotihiiri Maps</a>
+      <a href="./" class="preview-brand"><span class="preview-mark" aria-hidden="true"></span>Kotihiiri</a>
       <nav aria-label="Preview settings">
-        <label>Amenity dataset <select id="dataset"><option value="regions">Selected top-100 cohort</option><option value="walking-pilot">Original Turku–Raisio pilot</option><option value="source-preview">Source inventory</option><option value="fixture">Model test area</option></select></label>
-        <label>Language <select id="locale"><option value="en">English</option><option value="fi">Suomi</option><option value="sv">Svenska</option></select></label>
+        <label><span>Amenity dataset</span><select id="dataset"><option value="regions">Selected top-100 cohort</option><option value="walking-pilot">Original Turku–Raisio pilot</option><option value="source-preview">Source inventory</option><option value="fixture">Model test area</option></select></label>
+        <label><span>Language</span><select id="locale"><option value="en">English</option><option value="fi">Suomi</option><option value="sv">Svenska</option></select></label>
       </nav>
     </header>
-    <main><div id="atlas"></div><p class="preview-note">Local Kotihiiri integration preview. Walking estimates remain provisional. Atlas uses official 2024 Paavo statistics with 2026 postal boundaries; livability source coverage varies by city and composite scores remain unavailable. Source vintages and limitations are shown in the map.</p></main>
+    <main><div id="atlas"></div></main>
     <script type="module" src="/src/demo.ts"></script>
   </body>
 </html>

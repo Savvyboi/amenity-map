@@ -3,6 +3,7 @@ import type { MapPlatformInstance } from './platform/index.ts';
 import type { Locale } from './contracts.ts';
 import { createPhotonAddressSearch } from './platform/walking.ts';
 import { createPagesDataFetch } from './pages-data.ts';
+import profileSources from '../config/area-profiles.v1.json' with { type: 'json' };
 import './preview.css';
 import { setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -28,8 +29,16 @@ let instance: MapPlatformInstance | undefined, generation = 0;
 async function mount() {
   const current = ++generation;
   instance?.destroy(); instance = undefined;
-  const initial = readPlatformState(new URL(location.href));
+  const currentUrl = new URL(location.href);
+  const initial = readPlatformState(currentUrl);
+  const hasSelection = [...currentUrl.searchParams.keys()].some(key =>
+    (key !== 'map.data' && key.startsWith('map.')) || ['amenity.municipality', 'amenity.cell', 'amenity.category'].includes(key));
+  if (!hasSelection && datasetSelect.value === 'regions' && dataEdition !== 'fixture') {
+    // Keep the surrounding postal areas in view on the standalone dashboard's first visit.
+    Object.assign(initial, { domain: 'atlas', renderMode: 'cells', municipalityCode: '853', postalCode: '20100', metricId: 'atlas_income', camera: [22.27, 60.452, 11.7, 0, 0] });
+  }
   if (datasetSelect.value === 'fixture' && !initial.municipalityCode?.startsWith('fixture-')) initial.municipalityCode = 'fixture-west';
+  if (datasetSelect.value === 'walking-pilot' && !initial.municipalityCode) initial.municipalityCode = '853';
   const fetcher = pages ? createPagesDataFetch(dataRoot) : fetch;
   const mounted = await createMapPlatform({
     container: document.querySelector('#atlas')!,
@@ -37,6 +46,12 @@ async function mount() {
     platformDataUrl: new URL(platformPath, dataRoot).href,
     fetch: fetcher,
     addressSearch: createPhotonAddressSearch(fetcher),
+    atlasProfileSources: {
+      geometryRelease: profileSources.geometry_release_id,
+      geometrySha256: profileSources.geometry_sha256,
+      workspace: { ...profileSources.workspace, url: new URL(profileSources.workspace.url, dataRoot).href },
+      spatial: { ...profileSources.spatial, url: new URL(profileSources.spatial.url, dataRoot).href },
+    },
     locale: localeSelect.value as Locale,
     initialState: initial,
     onStateChange(state) { if (current === generation) history.replaceState(null, '', writePlatformState(new URL(location.href), state)); },
@@ -46,7 +61,7 @@ async function mount() {
   instance.setLocale(localeSelect.value as Locale);
 }
 datasetSelect.addEventListener('change', () => {
-  const next = writePlatformState(new URL(location.href), { ...readPlatformState(new URL(location.href)), municipalityCode: '853', featureId: null, metricId: null });
+  const next = writePlatformState(new URL(location.href), { ...readPlatformState(new URL(location.href)), municipalityCode: datasetSelect.value === 'walking-pilot' ? '853' : null, featureId: null, metricId: null, postalCode: undefined, camera: undefined });
   next.searchParams.set('amenity.dataset', datasetSelect.value); history.replaceState(null, '', next); void mount();
 });
 localeSelect.addEventListener('change', () => {

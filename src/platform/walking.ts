@@ -18,7 +18,7 @@ export const ADDRESS_QUERY_MAX = 160;
 export const WALKING_SPEEDS = { standard: 80, slower: 60, winter: 50 } as const;
 export type WalkingProfile = keyof typeof WALKING_SPEEDS;
 type AmenityCell = Dataset['cells']['features'][number];
-type Polygon = AmenityCell['geometry'];
+type Polygon = GeoJSON.Polygon | GeoJSON.MultiPolygon;
 type Coordinate = AddressMatch['coordinates'];
 
 function cleanText(value: unknown) {
@@ -86,7 +86,7 @@ export function walkingPlaces(result: Detail['categories'][Category]) {
 }
 
 // Rings are tested against the delivered fragment geometry, including holes and clipped edges.
-function ringPosition([x, y]: Coordinate, ring: Coordinate[]): 'inside' | 'edge' | 'outside' {
+function ringPosition([x, y]: Coordinate, ring: GeoJSON.Position[]): 'inside' | 'edge' | 'outside' {
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const [a, b] = ring[j], [c, d] = ring[i];
