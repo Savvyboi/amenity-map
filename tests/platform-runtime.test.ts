@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { validateStyleMin, type ExpressionSpecification, type LayerSpecification } from '@maplibre/maplibre-gl-style-spec';
 import { test } from 'node:test';
 import ts from 'typescript';
-import { normalizeMetric, qualityIndex } from '../src/platform/engine.ts';
+import { hasQualityIndex, normalizeMetric, qualityIndex, qualityIndexMetrics } from '../src/platform/engine.ts';
 import { vectorScoreExpression } from '../src/platform/vector.ts';
 import * as palette from '../src/platform/palette.ts';
 import * as atlasPresentation from '../src/platform/atlas-presentation.ts';
@@ -36,6 +36,7 @@ class Element {
   hidden = false;
   disabled = false;
   checked = false;
+  open = false;
   clientWidth = 1000;
   clientHeight = 700;
   offsetLeft = 0;
@@ -48,7 +49,7 @@ class Element {
   get textContent(): string { return this.text + this.children.map(child => child.textContent).join(''); }
   set textContent(value: string) { this.text = value; this.children = []; }
   getBoundingClientRect() { return { width: this.offsetWidth }; }
-  append(...children: Element[]) { for (const child of children) { child.parent = this; this.children.push(child); } }
+  append(...children: Element[]) { for (const child of children) { child.remove(); child.parent = this; this.children.push(child); } }
   replaceChildren(...children: Element[]) {
     if (this.ownerDocument && this.children.some(child => child.contains(this.ownerDocument!.activeElement))) this.ownerDocument.activeElement = this.ownerDocument.body;
     this.text = ''; this.children = []; this.append(...children);
@@ -58,6 +59,8 @@ class Element {
   dispatch(name: string, fields: Record<string, unknown> = {}) { for (const callback of this.events[name] ?? []) callback({ target: this, ...fields }); }
   contains(node: Element): boolean { return this === node || this.children.some(child => child.contains(node)); }
   focus() { if (this.ownerDocument) this.ownerDocument.activeElement = this; }
+  showModal() { this.open = true; }
+  close() { this.open = false; this.dispatch('close'); }
   querySelector(selector: string): Element | undefined {
     const focusKey = selector.match(/^\[data-focus-key="([^"]+)"\]$/)?.[1];
     return find(this, node => selector.startsWith('.') ? node.className.split(' ').includes(selector.slice(1)) : focusKey !== undefined && node.dataset.focusKey === focusKey);
@@ -95,6 +98,9 @@ const fixture = () => JSON.parse(readFileSync('public/data/platform/platform.jso
 const walkingPanelCode = ts.transpileModule(readFileSync('src/platform/walking-panel.ts', 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
+const readinessCode = ts.transpileModule(readFileSync('src/platform/livability-readiness.ts', 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText;
 
 function harness(options: {
   initial?: Promise<Data>;
@@ -129,6 +135,7 @@ function harness(options: {
     on(name: string, callback: (event: { point: { x: number; y: number } }) => void) { (this.events[name] ??= []).push(callback); }
     emit(name: string, point = { x: 200, y: 200 }) { for (const callback of this.events[name] ?? []) callback({ point }); }
     getZoom() { return this.zoom; }
+    resize() {}
     addControl() {}
     addSource(id: string, source: { data: unknown }) { const state = { data: source.data, specification: source, setData: (value: unknown) => { state.data = value; this.sourceUpdates++; } }; this.sources.set(id, state); }
     getSource(id: string) { return this.sources.get(id); }
@@ -193,7 +200,12 @@ function harness(options: {
       if (name === '../map-theme.json') return { default: JSON.parse(readFileSync('src/map-theme.json', 'utf8')) };
       if (name === '../../config/livability-cities.json') return { default: JSON.parse(readFileSync('config/livability-cities.json', 'utf8')) };
       if (name === './data.ts') return options.platformFetcher ? { loadPlatformDataset, loadPlatformMunicipality, loadPlatformRowEvidence: async () => {} } : { loadPlatformDataset: () => options.platform ?? Promise.resolve(fixture()), loadPlatformMunicipality: async (data: unknown) => data, loadPlatformRowEvidence: async () => {} };
-      if (name === './engine.ts') return { normalizeMetric, qualityIndex };
+      if (name === './engine.ts') return { hasQualityIndex, normalizeMetric, qualityIndex, qualityIndexMetrics };
+      if (name === './livability-readiness.ts') {
+        const exports = {};
+        vm.runInNewContext(readinessCode, { exports, document, Intl, require: () => ({ qualityIndex, qualityIndexMetrics }) });
+        return exports;
+      }
       if (name === './palette.ts') return palette;
       if (name === './atlas-presentation.ts') return atlasPresentation;
       if (name === './elections.ts') return elections;
@@ -295,6 +307,35 @@ test('Professional heatmap falls back to measured scores and retains independent
   instance.setPresentation('playful');
   assert.equal(map.getSource('mp-heat'), raster, 'Fun keeps the same supplied raster');
   assert.equal(map.layout.get('mp-heat:visibility'), 'visible');
+  instance.destroy();
+});
+
+test('expanded map uses the same canvas and below-map legend with the sidebar initially closed', async () => {
+  const { instance, maps, container, document } = harness({ initialState: { presentation: 'professional' } });
+  await instance.ready;
+  const findClass = (name: string) => find(container, node => node.className === name)!;
+  const canvas = findClass('mp-map'), frame = findClass('mp-map-frame'), column = findClass('mp-map-column');
+  const legend = findClass('mp-legend'), dialog = findClass('mp-expanded-map'), sidebar = findClass('mp-sidebar');
+  const expand = findClass('mp-button mp-expand-map'), layout = findClass('mp-layout'), originalParent = layout.parent;
+  assert.equal(canvas.parent, frame);
+  assert.deepEqual(column.children, [frame, legend]);
+  assert.equal(legend.attributes['aria-label'], 'Legend');
+  expand.dispatch('click');
+  assert.equal(dialog.open, true);
+  assert.equal(layout.parent, dialog);
+  assert.equal(sidebar.hidden, true);
+  assert.deepEqual(column.children, [frame, legend]);
+  const show = find(container, node => node.tagName === 'button' && node.textContent === 'Show sidebar')!;
+  show.dispatch('click');
+  assert.equal(sidebar.hidden, false);
+  show.dispatch('click');
+  assert.equal(sidebar.hidden, true);
+  expand.dispatch('click');
+  assert.equal(dialog.open, false);
+  assert.equal(layout.parent, originalParent);
+  assert.equal(sidebar.hidden, false);
+  assert.equal(document.activeElement, expand);
+  assert.equal(maps.length, 1);
   instance.destroy();
 });
 

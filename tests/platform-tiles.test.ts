@@ -101,6 +101,40 @@ test('vector expressions preserve real zero, missing values, direction, core exc
   }
 });
 
+test('vector composite cannot be activated by weighting an observed Livability measure', () => {
+  const metric: PlatformMetric = {
+    id: 'walk_distance', domain: 'livability', labels: { fi: 'Distance', en: 'Distance', sv: 'Distance' },
+    unit: 'm', direction: 'lower_is_better', default_weight: 0, p05: 0, p95: 100,
+    source: { name: 'Test', url: 'https://example.org', license: 'Test' },
+  };
+  const weights = { walk_distance: 1 };
+  const feature = { type: 3 as const, properties: { walk_distance: 10 } };
+  for (const [selected, expected] of [[null, -1], [metric.id, 90]] as const) {
+    const expression = createExpression(vectorScoreExpression([metric], selected, weights, true), 'layers[0].paint.fill-opacity');
+    assert.equal(expression.result, 'success', JSON.stringify(expression.value));
+    if (expression.result === 'success') assert.equal(expression.value.evaluate({ zoom: 12 }, feature), expected);
+  }
+});
+
+test('the vector beta score requires each source even at zero custom weight', () => {
+  const metric = (id: string, default_weight: number): PlatformMetric => ({
+    id, domain: 'livability', labels: { fi: id, en: id, sv: id }, unit: '',
+    direction: 'higher_is_better', default_weight, index_required: true, p05: 0, p95: 15,
+    source: { name: 'Test', url: 'https://example.org', license: 'Test' },
+  });
+  const metrics = [metric('walking', .5), metric('morning', .25), metric('evening', .25)];
+  const overrides: Record<string, number>[] = [{}, { evening: 0 }];
+  const samples: Record<string, number>[] = [{ walking: 8, morning: 0, evening: 12 }, { walking: 8, morning: 0 }, { walking: 0, morning: 0, evening: 0 }];
+  for (const weights of overrides) {
+    const expression = createExpression(vectorScoreExpression(metrics, null, weights, true), 'layers[0].paint.fill-opacity');
+    assert.equal(expression.result, 'success', JSON.stringify(expression.value));
+    if (expression.result !== 'success') continue;
+    for (const observed of samples) {
+      assert.equal(expression.value.evaluate({ zoom: 12 }, { type: 3, properties: observed }), qualityIndex(observed, metrics, weights) ?? -1);
+    }
+  }
+});
+
 test('protocol is lazy, reference counted, bounded to active archives and aborts teardown', async () => {
   let added = 0, removed = 0;
   const registry = { addProtocol() { added++; }, removeProtocol() { removed++; } };

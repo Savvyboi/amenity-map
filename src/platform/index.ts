@@ -13,6 +13,7 @@ export type MapPlatformOptions = {
   fetch?: typeof fetch;
   addressSearch?: AddressSearch;
   atlasProfileSources?: AtlasProfileSources;
+  livabilityPreviewUrl?: URL;
   locale: Locale;
   initialState?: Partial<PlatformState>;
   onStateChange?: (state: PlatformState) => void;

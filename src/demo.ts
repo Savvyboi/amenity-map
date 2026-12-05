@@ -15,14 +15,17 @@ const url = new URL(location.href);
 const dataRoot = new URL('data/', document.baseURI);
 const pages = import.meta.env.MODE === 'pages';
 const dataEdition = url.searchParams.get('map.data');
+const hasLivabilityPreview = !pages || import.meta.env.VITE_LIVABILITY_PREVIEW === '1';
 const reviewPointers: ReadonlyMap<string, string> = new Map([
   ['candidate', 'candidate.json'],
   ['next', 'candidate-next.json'],
   ['review', 'candidate-data-20261124.json'],
   ['noise', 'candidate-noise-20261124.json'],
+  ['livability-beta', 'livability-beta.json'],
 ]);
+const useReview = !pages || (hasLivabilityPreview && dataEdition === 'noise');
 const platformPath = dataEdition === 'fixture' ? 'platform/platform.json' :
-  `platform-live/${(!pages && reviewPointers.get(dataEdition ?? '')) || 'current.json'}`;
+  `platform-live/${(useReview && reviewPointers.get(dataEdition ?? '')) || 'current.json'}`;
 datasetSelect.value = ['fixture', 'source-preview', 'walking-pilot'].includes(url.searchParams.get('amenity.dataset') ?? '') ? url.searchParams.get('amenity.dataset')! : 'regions';
 localeSelect.value = ['fi', 'sv', 'en'].includes(url.searchParams.get('amenity.locale') ?? '') ? url.searchParams.get('amenity.locale')! : 'en';
 let instance: MapPlatformInstance | undefined, generation = 0;
@@ -40,12 +43,15 @@ async function mount() {
   if (datasetSelect.value === 'fixture' && !initial.municipalityCode?.startsWith('fixture-')) initial.municipalityCode = 'fixture-west';
   if (datasetSelect.value === 'walking-pilot' && !initial.municipalityCode) initial.municipalityCode = '853';
   const fetcher = pages ? createPagesDataFetch(dataRoot) : fetch;
+  const livabilityPreviewUrl = new URL(currentUrl);
+  livabilityPreviewUrl.searchParams.set('map.data', 'noise');
   const mounted = await createMapPlatform({
     container: document.querySelector('#atlas')!,
     amenityManifestUrl: new URL(`${datasetSelect.value}/current.json`, dataRoot).href,
     platformDataUrl: new URL(platformPath, dataRoot).href,
     fetch: fetcher,
     addressSearch: createPhotonAddressSearch(fetcher),
+    livabilityPreviewUrl: hasLivabilityPreview && dataEdition !== 'noise' && dataEdition !== 'livability-beta' ? livabilityPreviewUrl : undefined,
     atlasProfileSources: {
       geometryRelease: profileSources.geometry_release_id,
       geometrySha256: profileSources.geometry_sha256,

@@ -1,5 +1,6 @@
 import { platformDatasetSchema, platformReleaseSchema, platformReleasePointerSchema, platformSearchIndexSchema, platformVectorIndexSchema } from './contracts.ts';
 import type { DomainCoverage, PlatformDataset, PlatformDomain, PlatformFeature, PlatformRelease, PlatformSearchIndex, PlatformVectorSource } from './contracts.ts';
+import { bindLivabilityIndex } from './engine.ts';
 
 const MAX_BYTES = 5_000_000;
 type Artifact = { sha256: string; bytes: number };
@@ -91,6 +92,7 @@ async function loadCatalog(catalog: CatalogContext, code: string | null, signal:
             const index = platformVectorIndexSchema.parse(raw);
             if (index.municipality_code !== code || index.spatial_resolution !== resolution) throw new Error('Vector index differs from declared coverage');
             const metadata = platformDatasetSchema.parse({ schema_version: 1, publication_state: index.publication_state, generated_at: index.generated_at, metrics: index.metrics, features: [], limitations: index.limitations, attribution: index.attribution });
+            if (catalog.manifest.livability_index) metadata.metrics = bindLivabilityIndex(metadata.metrics, catalog.manifest.livability_index, resolution);
             const names = Object.entries(index.names);
             payload = { ...metadata, features: index.rows.map(([id, center, observed]) => {
               const shortId = id.split(':').at(-1);

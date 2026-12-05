@@ -15,7 +15,7 @@ import { loadPlatformDataset, loadPlatformMunicipality, loadPlatformRowEvidence 
 import type { LoadedPlatformDataset, PlatformRow } from './data.ts';
 import type { PlatformMetric } from './contracts.ts';
 import { acquireVectorProtocol, vectorScoreExpression } from './vector.ts';
-import { normalizeMetric, qualityIndex } from './engine.ts';
+import { hasQualityIndex, normalizeMetric, qualityIndex, qualityIndexMetrics } from './engine.ts';
 import { DOMAINS, normalizePlatformState, writePlatformState } from './state.ts';
 import type { ElectionId, MapDomain, MapLayer, MapPin, PlatformState } from './state.ts';
 import { downloadEvidence } from './evidence.ts';
@@ -29,6 +29,7 @@ import { atlasCopy, atlasHighlights, atlasMetricGroups, exploreAllPostals, explo
 import { alandOverview, electionCopy, electionPercent, electionProfile, electionValue, partyName } from './elections.ts';
 import type { ElectionData } from './elections.ts';
 import type { SelectedPostalProfile } from './area-profile-panel.ts';
+import { renderLivabilityReadiness } from './livability-readiness.ts';
 
 const copy = {
   en: { title: 'Finland, in perspective', intro: 'Explore everyday access, neighbourhood statistics and livability in one map.', amenity: 'Everyday access', atlas: 'Neighbourhood atlas', livability: 'Livability', professional: 'Professional', playful: 'Playful', municipality: 'Municipality', search: 'Find a municipality or postal area', layer: 'Map measure', quality: 'Weighted quality index', overlays: 'Combine layers', weights: 'Adjust priorities', balanced: 'Reset priorities', year: 'Year', latest: 'Latest available', details: 'Area evidence', choose: 'Choose an area on the map or in the list.', noData: 'No data', noAreas: 'No areas available for this selection.', fixture: 'Atlas and livability use synthetic demonstration data and approximate geometry. These values do not describe real neighbourhoods.', provisional: 'Amenity scores are provisional walking estimates.', loading: 'Loading map data…', error: 'Some map data could not be loaded. Available layers and the text list remain usable.', retry: 'Retry data loading', mapError: 'The map could not start. Explore areas using the list.', sources: 'Sources and methods', areas: 'Areas', more: 'Show more areas', tierCore: 'Core open data', tierFull: 'Street vision and nighttime indicators', confidence: 'Street-level photos', lowConfidence: 'Limited visual evidence', resolution: 'Layers retain their own spatial resolution. Postal areas and neighbourhood cells are not interchangeable.', score: 'Score', neutral: 'Context only', unavailable: 'This layer has no data in this municipality.', fixtureShort: 'Synthetic demo', legend: 'Lower · 0', legendHigh: 'Higher · 100', native: 'Coloured layers overlap; use the switches to inspect each footprint.', covered: 'Coverage', noYear: 'No data for the selected year', compare: 'Selected data', units: 'Value', disabled: 'Unavailable in core coverage' },
@@ -53,6 +54,8 @@ const dashboardCopy = {
   fi: { title: 'Palvelukartta', fun: 'Leikkisä näkymä', light: 'Vaalea tila', address: 'Osoite', place: 'Paikka tai postinumero', choropleth: 'Aluekartta', indicators: 'Keskeiset indikaattorit', accessibility: 'Kävelysaavutettavuus' },
   sv: { title: 'Servicekartan', fun: 'Lekfull vy', light: 'Ljust läge', address: 'Adress', place: 'Plats eller postnummer', choropleth: 'Områdeskarta', indicators: 'Nyckeltal', accessibility: 'Gångtillgänglighet' },
 } as const;
+const livabilityGridCopy = { en: 'Livability grid', fi: 'Asuttavuusruudukko', sv: 'Livskvalitetsrutnät' };
+const livabilityBetaCopy = { en: 'Livability index (beta)', fi: 'Asuttavuusindeksi (beeta)', sv: 'Livskvalitetsindex (beta)' };
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag); node.className = cls; node.textContent = text; return node;
@@ -162,12 +165,15 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   const layout = el('div', 'mp-layout'), sidebar = el('aside', 'mp-sidebar'), controls = el('div', 'mp-sidebar-controls'), details = el('section', 'mp-details'), list = el('div', 'mp-list');
   const areaSearch = el('div', 'mp-area-search'), profile = el('section', 'mp-area-profile'), postalBrowser = el('section', 'mp-postal-browser');
   const indicators = el('section', 'mp-area-indicators'); indicators.hidden = true;
+  const livabilityStatus = el('div', 'mp-livability-status'); livabilityStatus.hidden = true;
+  const livabilityMeasure = el('div', 'mp-livability-measure'); livabilityMeasure.hidden = true;
   const electionControls = el('div', 'mp-election-controls');
   sidebar.id = `mp-settings-${++sidebarSequence}`;
   postalBrowser.id = `${sidebar.id}-postals`;
   const themeButton = el('button', 'mp-button mp-theme-toggle');
   const settingsButton = el('button', 'mp-button mp-mobile-settings');
-  const mapColumn = el('div', 'mp-map-column'), canvas = el('div', 'mp-map'), status = el('p', 'mp-status'); status.setAttribute('role', 'status');
+  const mapColumn = el('div', 'mp-map-column'), mapFrame = el('div', 'mp-map-frame');
+  const canvas = el('div', 'mp-map'), status = el('p', 'mp-status'); status.setAttribute('role', 'status');
   const mapTools = el('div', 'mp-map-tools'), atlasModes = el('div', 'mp-atlas-modes'), expandMap = el('button', 'mp-button mp-expand-map');
   const mapSearch = el('div', 'mp-map-search'), renderModes = el('div', 'mp-toolbar-render');
   const addressPopover = el('details', 'mp-address-popover'), addressSummary = el('summary', 'mp-button'), addressPanel = el('div', 'mp-address-panel');
@@ -182,22 +188,24 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   const wheelLabel = el('label', 'mp-wheel'), wheelToggle = el('input'), wheelText = el('span');
   const mapSlot = el('div'), expandedMap = el('dialog', 'mp-expanded-map');
   const compass = el('span', 'mp-compass'); compass.innerHTML = compassSvg; compass.setAttribute('aria-hidden', 'true');
-  const legend = el('div', 'mp-legend'), sources = el('details', 'mp-sources'), attribution = el('footer', 'mp-attribution');
+  const legend = el('section', 'mp-legend'), sources = el('details', 'mp-sources'), attribution = el('footer', 'mp-attribution');
   const live = el('span', 'mp-sr'); live.setAttribute('aria-live', 'polite');
   const atlasContainer = el('div', 'mp-atlas-workspace'); atlasContainer.hidden = true;
   expandMap.type = sidebarToggle.type = 'button'; expandMap.setAttribute('aria-haspopup', 'dialog');
   wheelToggle.type = 'checkbox'; wheelLabel.append(wheelToggle, wheelText);
   themeButton.type = settingsButton.type = 'button';
   settingsButton.setAttribute('aria-controls', sidebar.id);
+  sidebarToggle.setAttribute('aria-controls', sidebar.id);
   mapActions.append(homeMap, settingsButton, sidebarToggle, layerSettings, expandMap); mapTools.setAttribute('role', 'group'); mapTools.append(mapSearch, addressPopover, renderModes, mapActions, atlasModes);
   compareMaps.type = 'button'; compareMaps.setAttribute('aria-haspopup', 'dialog');
   inspectCentre.type = copyMap.type = 'button';
   moreActions.append(compareMaps, inspectCentre, copyMap, wheelLabel); moreTools.append(moreSummary, moreActions); mapActions.append(moreTools);
   inspector.hidden = mapLink.hidden = true; mapLinkValue.readOnly = true; mapLinkValue.type = 'url'; mapLink.append(mapLinkText, mapLinkValue);
-  mapColumn.append(mapTools, status, canvas, compass, legend, inspector, mapLink);
-  sidebar.append(areaSearch, electionControls, profile, postalBrowser, details, controls, list); layout.append(mapColumn, sidebar); mapSlot.append(layout);
+  mapFrame.append(mapTools, status, canvas, compass, inspector, mapLink);
+  mapColumn.append(mapFrame, legend);
+  sidebar.append(areaSearch, electionControls, profile, postalBrowser, livabilityMeasure, livabilityStatus, details, controls, list); layout.append(mapColumn, sidebar); mapSlot.append(layout);
   root.append(heading, playfulTabsSlot, mapSlot, notice, atlasContainer, attribution, sources, live, expandedMap); options.container.append(root);
-  const mapTooltip = el('div', 'mp-map-tooltip'); mapTooltip.hidden = true; mapTooltip.setAttribute('role', 'tooltip'); mapColumn.append(mapTooltip);
+  const mapTooltip = el('div', 'mp-map-tooltip'); mapTooltip.hidden = true; mapTooltip.setAttribute('role', 'tooltip'); mapFrame.append(mapTooltip);
   const t = () => copy[locale];
   const explorer = () => explorerCopy[locale];
   const vote = () => electionCopy[locale];
@@ -324,7 +332,9 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   }
   expandMap.addEventListener('click', () => {
     if (expandedMap.open) { expandedMap.close(); return; }
+    hideMapHover();
     mapSlot.style.minHeight = `${layout.offsetHeight}px`;
+    sidebar.hidden = true; layout.classList.toggle('mp-map-only', true);
     expandedMap.append(layout);
     expandedMap.showModal();
     drawMapTools();
@@ -333,6 +343,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   });
   expandedMap.addEventListener('close', () => {
     if (disposed) return;
+    hideMapHover();
     mapSlot.append(layout);
     mapSlot.style.minHeight = '';
     sidebar.hidden = false; layout.classList.toggle('mp-map-only', false);
@@ -457,6 +468,11 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   }
   function emit() { options.onStateChange?.(getState()); }
   function metrics(domain: MapDomain = state.domain): PlatformMetric[] { return platform?.metrics.filter(m => m.domain === domain) ?? []; }
+  function indexLabel(domain: MapDomain) {
+    if (domain !== 'livability') return t().quality;
+    if (platform?.catalog?.manifest.livability_index) return livabilityBetaCopy[locale];
+    return hasQualityIndex(metrics(domain)) ? t().quality : livabilityGridCopy[locale];
+  }
   function isFixture(domain: MapDomain) { return domain !== 'amenity' && (platform?.domainCoverage?.[domain]?.publication_state ?? platform?.publication_state) === 'fixture'; }
   function chooseObservedMetric() {
     if (state.election) return;
@@ -469,9 +485,11 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     const available = metrics();
     if (available.some(m => m.id === state.metricId)) return;
     const eligible = available.filter(m => !m.enriched_only || rows.some(row => row.tier !== 'core'));
-    state.metricId = eligible.some(m => m.direction !== 'neutral' && m.default_weight > 0)
+    state.metricId = hasQualityIndex(eligible)
       ? null
-      : eligible.find(m => rows.some(row => values(row)[m.id] != null))?.id ?? eligible[0]?.id ?? null;
+      : state.domain === 'livability'
+        ? eligible.find(metric => observedLivabilityMetrics().has(metric.id))?.id ?? null
+        : eligible.find(m => rows.some(row => values(row)[m.id] != null))?.id ?? eligible[0]?.id ?? null;
   }
   function municipalities() {
     const rows = new Map<string, { code: string; names: Parameters<typeof displayName>[0] }>(
@@ -514,6 +532,17 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     const resolution = mapResolution();
     return features(domain).filter(f => !f.spatial_resolution?.startsWith('h3_') || f.spatial_resolution === resolution);
   }
+  let observedLivability: { data: LoadedPlatformDataset | null; code: string | null; resolution: ReturnType<typeof mapResolution>; ids: ReadonlySet<string> } | undefined;
+  function observedLivabilityMetrics() {
+    const code = state.municipalityCode, resolution = mapResolution();
+    if (observedLivability?.data === platform && observedLivability.code === code && observedLivability.resolution === resolution) return observedLivability.ids;
+    const ids = new Set<string>();
+    for (const row of displayedRows('livability')) {
+      for (const [id, value] of Object.entries(row.metrics)) if (value != null) ids.add(id);
+    }
+    observedLivability = { data: platform, code, resolution, ids };
+    return ids;
+  }
   function currentAmenityRegion() {
     return !!amenity && (!amenity.catalog || !!amenity.manifest.pilot_codes?.includes(state.municipalityCode ?? ''));
   }
@@ -525,6 +554,10 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   }
   function mappedMetric(domain: MapDomain, domainMetrics: PlatformMetric[]) {
     if (domain === state.domain) return domainMetrics.find(m => m.id === state.metricId);
+    if (domain === 'livability' && !hasQualityIndex(domainMetrics)) {
+      const observed = observedLivabilityMetrics();
+      return domainMetrics.find(metric => observed.has(metric.id));
+    }
     return domainMetrics.every(m => m.direction === 'neutral') ? domainMetrics[0] : undefined;
   }
   function score(feature: PlatformRow, domainMetrics = metrics(feature.domain), metric: PlatformMetric | null | undefined = mappedMetric(feature.domain, domainMetrics), year = state.year, weights = state.weights): number | null {
@@ -886,7 +919,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     const value = metric ? values(feature)[metric.id] : score(feature);
     const units = metric ? metric.unit : '/ 100';
     const formatted = value == null ? t().noData : formatValue(value, units);
-    return { name: [feature.pno, displayName(feature.names, locale)].filter(Boolean).join(' '), data: `${metric?.labels[locale] ?? t().quality} · ${formatted}` };
+    return { name: [feature.pno, displayName(feature.names, locale)].filter(Boolean).join(' '), data: `${metric?.labels[locale] ?? indexLabel(layer)} · ${formatted}` };
   }
   function hideMapHover() {
     clearTimeout(hoverLeaveTimer);
@@ -996,12 +1029,12 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     const weights = reference.weights ?? state.weights;
     const normalized = metricId && !metric ? null : score(row, domainMetrics, metric ?? null, year, weights);
     const value = metricId ? metric && (row.tier !== 'core' || !metric.enriched_only) ? values(row, year)[metric.id] ?? null : null : normalized;
-    const selectedMetrics = metric ? [metric] : domainMetrics.filter(m => m.direction !== 'neutral' && (row.tier !== 'core' || !m.enriched_only) && (weights[m.id] ?? m.default_weight) > 0);
+    const selectedMetrics = metric ? [metric] : qualityIndexMetrics(domainMetrics).filter(m => m.direction !== 'neutral' && (row.tier !== 'core' || !m.enriched_only) && (m.index_required || (weights[m.id] ?? m.default_weight) > 0));
     const vintages = [...new Set(selectedMetrics.flatMap(m => m.vintage ? [m.vintage] : []))];
     const coverage = platform.domainCoverage?.[layer];
     const boundary = layer === 'atlas' ? platform.atlasWorkspace?.geometry_release_id : undefined;
     return { ...common, area_name: [row.pno, displayName(row.names, locale)].filter(Boolean).join(' '), municipality_code: row.municipality_code,
-      measure_name: metric?.labels[locale] ?? t().quality, observation_year: year ?? (layer === 'atlas' && metric?.vintage && /^\d{4}$/.test(metric.vintage) ? Number(metric.vintage) : null),
+      measure_name: metric?.labels[locale] ?? indexLabel(layer), observation_year: year ?? (layer === 'atlas' && metric?.vintage && /^\d{4}$/.test(metric.vintage) ? Number(metric.vintage) : null),
       value, unit: metric?.unit ?? 'score_0_100', normalized_score: normalized, coverage: value === null ? 'missing' : 'observed',
       spatial_resolution: row.spatial_resolution ?? metric?.resolution ?? null, source_vintages: vintages,
       release_id: platform.catalog?.manifest.release_id ?? null, release_date: platform.generated_at, publication_state: coverage?.publication_state ?? platform.publication_state,
@@ -1206,7 +1239,8 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     if (layer === 'places') { content.append(key(et().points, '#123d4b', true)); return content; }
     const metric = mappedMetric(layer, metrics(layer));
     const category = CATEGORIES.find(category => category === state.metricId);
-    const name = metric?.labels[locale] ?? (layer === 'amenity' ? category && state.domain === layer ? categoryNames[locale][category] : dt().accessibility : t().quality);
+    const name = metric?.labels[locale] ?? (layer === 'amenity' ? category && state.domain === layer ? categoryNames[locale][category] : dt().accessibility
+      : indexLabel(layer));
     if (layer === state.domain && usesScoreHeatmap()) {
       content.append(el('strong', '', `${name} · ${mt().heatmap}`));
       const palette = heatPalette();
@@ -1238,6 +1272,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     return content;
   }
   function drawLegend() {
+    legend.setAttribute('aria-label', et().legend);
     if (state.election) {
       legend.hidden = false;
       const election = selectedElection();
@@ -1541,6 +1576,18 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     } else selectedPostalProfile = undefined;
     indicatorPanel.drawAreaProfile(indicators, { locale, municipality: code, postal, extra: selectedPostalProfile?.data, amenity: currentAmenityRegion() && amenity?.manifest.kind !== 'fixture' ? amenity ?? undefined : undefined });
   }
+  function drawLivabilityStatus() {
+    livabilityStatus.hidden = state.domain !== 'livability' || !!state.election || !platform;
+    if (livabilityStatus.hidden || !platform) return;
+    const code = state.municipalityCode, resolution = mapResolution();
+    if (!sourceChanged('livability-status', [platform, code, resolution, locale, state.presentation])) return;
+    const preview = options.livabilityPreviewUrl;
+    const href = preview && ['https:', 'http:'].includes(preview.protocol) ? writePlatformState(preview, {
+      ...state, domain: 'livability', renderMode: 'cells', featureId: null, postalCode: undefined, metricId: null,
+      camera: undefined, pin: null, weights: {}, overlays: [], showPrimaryLayer: true,
+    }).href : undefined;
+    livabilityStatus.replaceChildren(renderLivabilityReadiness(platform, code, resolution, locale, href));
+  }
   function draw() {
     if (disposed) return;
     const focusKey = root.contains(document.activeElement) ? (document.activeElement as HTMLElement)?.dataset.focusKey : undefined;
@@ -1576,7 +1623,8 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     else if (state.domain !== 'amenity' && activeDomains.includes('amenity')) notes.push(t().provisional);
     notice.classList.toggle('mp-fixture', showFixture); notice.textContent = notes.join(' ');
     notice.hidden = !!state.election || !state.municipalityCode;
-    controls.replaceChildren(); areaSearch.replaceChildren(); mapSearch.replaceChildren(); renderModes.replaceChildren();
+    controls.replaceChildren(); areaSearch.replaceChildren(); mapSearch.replaceChildren(); renderModes.replaceChildren(); livabilityMeasure.replaceChildren();
+    livabilityMeasure.hidden = state.domain !== 'livability' || !!state.election || !state.municipalityCode;
     areaSearch.hidden = !!state.election;
     mapSearch.hidden = !professional || !!state.election;
     renderModes.hidden = !professional || !!state.election || sourceInventory;
@@ -1587,9 +1635,10 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       professionalLayout = professional;
       mapActions.replaceChildren(homeMap, settingsButton, sidebarToggle, layerSettings, expandMap, ...(professional ? [] : [compareMaps]), moreTools);
       moreActions.replaceChildren(...(professional ? [compareMaps] : []), inspectCentre, copyMap, wheelLabel);
-      sidebar.replaceChildren(...(professional ? [] : [areaSearch]), electionControls, profile, postalBrowser, details, indicators, controls, ...(professional ? [areaSearch] : []), list);
+      sidebar.replaceChildren(...(professional ? [] : [areaSearch]), electionControls, profile, postalBrowser, livabilityMeasure, livabilityStatus, details, indicators, controls, ...(professional ? [areaSearch] : []), list);
     }
     electionControls.replaceChildren(); electionControls.hidden = !state.election;
+    drawLivabilityStatus();
     drawAtlasMode();
     if (state.election) {
       loadElections(); loadMunicipalBoundaries(); drawElectionControls(); drawProfile(); drawPostalBrowser();
@@ -1622,20 +1671,30 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     settings.addEventListener('toggle', () => { if (root.contains(settings)) atlasLayersOpen = settings.open; });
     settings.append(settingSummary); controls.append(settings);
     const layerLabel = el('label', 'mp-label', t().layer), layer = el('select', 'mp-input'); layer.dataset.focusKey = 'metric';
-    const quality = el('option', '', state.domain === 'amenity' ? t().score : t().quality); quality.value = ''; quality.disabled = state.domain !== 'amenity' && !metrics().some(m => m.direction !== 'neutral' && m.default_weight > 0); layer.append(quality);
+    const availableMetrics = metrics();
+    const hasIndex = hasQualityIndex(availableMetrics);
+    const livabilityGrid = state.domain === 'livability' && !hasIndex;
+    const localMetricIds = state.domain === 'livability' && state.municipalityCode ? observedLivabilityMetrics() : undefined;
+    const quality = el('option', '', state.domain === 'amenity' ? t().score : indexLabel(state.domain));
+    quality.value = '';
+    quality.disabled = livabilityGrid ? !!localMetricIds?.size : state.domain !== 'amenity' && !hasIndex;
+    layer.append(quality);
     if (state.domain === 'amenity') for (const category of CATEGORIES) { const option = el('option', '', categoryNames[locale][category]); option.value = category; layer.append(option); }
     else {
+      const coreOnly = features().every(row => row.tier === 'core');
       const appendMetric = (target: HTMLSelectElement | HTMLOptGroupElement, m: PlatformMetric) => {
-        const option = el('option', '', `${m.labels[locale]}${m.unit ? ` (${m.unit})` : ''}`); option.value = m.id; option.disabled = !!m.enriched_only && features().every(f => f.tier === 'core'); target.append(option);
+        const option = el('option', '', `${m.labels[locale]}${m.unit ? ` (${m.unit})` : ''}`); option.value = m.id;
+        option.disabled = (localMetricIds !== undefined && !localMetricIds.has(m.id)) || (!!m.enriched_only && coreOnly); target.append(option);
       };
       if (state.domain === 'atlas') for (const group of atlasMetricGroups(metrics(), locale)) {
         const options = el('optgroup'); options.label = group.label;
         for (const metric of group.metrics) appendMetric(options, metric);
         layer.append(options);
       }
-      else for (const metric of metrics()) appendMetric(layer, metric);
+      else for (const metric of availableMetrics) appendMetric(layer, metric);
     }
-    layer.value = state.metricId ?? ''; layer.addEventListener('change', () => setState({ metricId: layer.value || null })); layerLabel.append(layer); settings.append(layerLabel);
+    layer.value = state.metricId ?? ''; layer.addEventListener('change', () => setState({ metricId: layer.value || null })); layerLabel.append(layer);
+    (livabilityMeasure.hidden ? settings : livabilityMeasure).append(layerLabel);
     if (!sourceInventory) {
       const views = el('div', 'mp-modes mp-render-modes'); views.setAttribute('role', 'group'); views.setAttribute('aria-label', mt().display);
       const canShowHeatmap = heatmapAvailable();
@@ -1659,10 +1718,10 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
         addressSearch.form.remove(); destination.append(addressSearch.form);
       }
     }
-    if (state.domain !== 'amenity' && metrics().some(m => m.direction !== 'neutral' && m.default_weight > 0)) {
+    if (state.domain !== 'amenity' && hasIndex) {
       const priorities = el('details', 'mp-priorities'), summary = el('summary', '', t().weights); summary.dataset.focusKey = 'priorities'; priorities.open = prioritiesOpen;
       priorities.addEventListener('toggle', () => { if (root.contains(priorities)) prioritiesOpen = priorities.open; }); priorities.append(summary);
-      for (const m of metrics().filter(m => m.direction !== 'neutral')) {
+      for (const m of qualityIndexMetrics(availableMetrics)) {
         const label = el('label', 'mp-weight'), name = el('span', '', m.labels[locale]), input = el('input'); input.type = 'range'; input.min = '0'; input.max = '100'; input.step = '1'; input.value = String(state.weights[m.id] ?? m.default_weight * 100); input.disabled = !!m.enriched_only && features().every(f => f.tier === 'core'); if (input.disabled) label.title = t().disabled;
         const value = el('output', '', input.value); input.addEventListener('input', () => { state = normalizePlatformState({ weights: { ...state.weights, [m.id]: Number(input.value) / 100 } }, state); value.textContent = input.value; updateMap(); drawDetails(); drawList(); emit(); });
         // Shared engine weights are relative; use the same 0..1 units as metadata defaults.

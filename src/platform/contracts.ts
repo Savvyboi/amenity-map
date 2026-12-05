@@ -21,6 +21,7 @@ export const platformMetricSchema = z.object({
   unit: z.string(),
   direction: z.enum(['higher_is_better', 'lower_is_better', 'neutral']),
   default_weight: z.number().finite().nonnegative(),
+  index_required: z.literal(true).optional(),
   p05: finiteNullable,
   p95: finiteNullable,
   source: z.object({ name: z.string().min(1), url: z.url().refine(url => /^https?:\/\//.test(url), 'Expected HTTP(S) source'), license: z.string().min(1) }).strict(),
@@ -124,6 +125,19 @@ export const platformSearchIndexSchema = z.object({
   if (data.municipalities && new Set(data.municipalities.map(m => m.code)).size !== data.municipalities.length) context.addIssue({ code: 'custom', message: 'Duplicate municipality identity' });
 });
 export type PlatformSearchIndex = z.infer<typeof platformSearchIndexSchema>;
+const livabilityIndexBounds = z.tuple([z.number().finite().nonnegative(), z.number().finite().positive()])
+  .refine(([lower, upper]) => lower < upper, 'Livability index bounds must span a positive range');
+export const livabilityIndexSchema = z.object({
+  version: z.literal('beta-1'),
+  inputs: z.array(z.object({
+    id: platformMetricSchema.shape.id,
+    weight: z.number().positive().max(1),
+    h3_r8: livabilityIndexBounds,
+    h3_r9: livabilityIndexBounds,
+  }).strict()).min(2).max(10),
+}).strict().refine(({ inputs }) => new Set(inputs.map(input => input.id)).size === inputs.length &&
+  Math.abs(inputs.reduce((sum, input) => sum + input.weight, 0) - 1) < 1e-8, 'Index inputs must be unique and weights must sum to one');
+export type LivabilityIndex = z.infer<typeof livabilityIndexSchema>;
 export const platformReleaseSchema = z.object({
   schema_version: z.literal(1), kind: z.literal('platform_release'),
   release_id: z.string().regex(/^[a-z0-9][a-z0-9-]{1,100}$/),
@@ -131,6 +145,7 @@ export const platformReleaseSchema = z.object({
   search_index: artifactReference.optional(),
   evidence: z.array(artifactReference).optional(),
   atlas_workspace: z.object({ manifest: artifactReference, geometry_release_id: z.string().min(1) }).strict().optional(),
+  livability_index: livabilityIndexSchema.optional(),
   domains: z.array(z.object({
     domain: z.enum(PLATFORM_DOMAINS),
     publication_state: z.enum(['fixture', 'development', 'published', 'unavailable']),
@@ -142,6 +157,9 @@ export const platformReleaseSchema = z.object({
   }).strict()).min(1).max(2),
 }).strict().superRefine((value, context) => {
   if (new Set(value.domains.map(d => d.domain)).size !== value.domains.length) context.addIssue({ code: 'custom', message: 'Duplicate platform domain' });
+  if (value.livability_index && !value.domains.some(d => d.domain === 'livability' && d.vector_tiles?.length === d.municipality_codes.length && d.vector_tiles.length > 0)) {
+    context.addIssue({ code: 'custom', message: 'A Livability index requires vector data for the full release footprint', path: ['livability_index'] });
+  }
   value.domains.forEach((domain, index) => {
     if (domain.vector_tiles?.length && (domain.domain !== 'livability' || new Set(domain.vector_tiles.map(v => v.municipality_code)).size !== domain.vector_tiles.length || domain.vector_tiles.some(v => !domain.municipality_codes.includes(v.municipality_code)))) context.addIssue({ code: 'custom', message: 'Invalid vector domain/municipality coverage', path: ['domains', index] });
     if (domain.publication_state === 'unavailable' && (domain.artifacts.length || domain.feature_count)) context.addIssue({ code: 'custom', message: 'Unavailable domains cannot have artifacts', path: ['domains', index] });

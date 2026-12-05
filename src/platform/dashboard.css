@@ -116,7 +116,7 @@
 }
 
 .map-platform[data-presentation=professional] .mp-sidebar,
-.map-platform[data-presentation=professional] .mp-map-column {
+.map-platform[data-presentation=professional] .mp-map-frame {
   border: 1px solid var(--mp-line);
   border-radius: .4rem;
 }
@@ -348,19 +348,13 @@
 .map-platform[data-presentation=professional] .mp-map-tooltip { background: var(--mp-panel); border-radius: .35rem; box-shadow: 0 4px 20px var(--mp-shadow); }
 .map-platform[data-presentation=professional] .mp-map-tooltip-layer { color: var(--mp-accent); }
 
-.map-platform[data-presentation=professional] .mp-legend:not(:has(.mp-election-legend)) {
-  z-index: 2;
-  grid-area: 3 / 1;
-  align-self: end;
-  justify-self: end;
-  width: min(17rem, calc(100% - 1.2rem));
-  margin: .6rem;
-  padding: .55rem .65rem;
+.map-platform[data-presentation=professional] .mp-map-column:has(.mp-legend:not([hidden])) { row-gap: .4rem; }
+.map-platform[data-presentation=professional] .mp-legend {
+  padding: .5rem .7rem;
   border: 1px solid var(--mp-line);
   border-radius: .35rem;
   background: var(--mp-panel);
-  box-shadow: 0 4px 18px var(--mp-shadow);
-  font-size: .68rem;
+  font-size: .75rem;
 }
 
 .map-platform[data-presentation=professional] .mp-legend strong { color: var(--mp-accent); font: 700 .71rem/1.4 var(--mp-heading-font); text-transform: uppercase; letter-spacing: .045em; }
@@ -370,7 +364,10 @@
 .map-platform[data-presentation=professional] .mp-attribution { gap: .25rem .75rem; color: var(--mp-muted); background: var(--mp-panel); }
 .map-platform[data-presentation=professional] .mp-sources summary { color: var(--mp-accent); }
 .map-platform[data-presentation=professional] .mp-expanded-map { color-scheme: inherit; }
-.map-platform[data-presentation=professional] .mp-expanded-map .mp-layout { height: 100%; }
+.map-platform[data-presentation=professional] .mp-expanded-map .mp-layout { height: 100%; padding: 0; }
+.map-platform[data-presentation=professional] .mp-expanded-map .mp-map-column { row-gap: 0; }
+.map-platform[data-presentation=professional] .mp-expanded-map .mp-map-frame { border: 0; border-radius: 0; }
+.map-platform[data-presentation=professional] .mp-expanded-map .mp-legend { border-width: 1px 0 0; border-radius: 0; }
 .map-platform[data-presentation=professional] .mp-expanded-map .mp-map-only { grid-template: minmax(0, 1fr) / minmax(0, 1fr); grid-template-areas: 'map'; }
 
 .map-platform[data-presentation=playful] .mp-heading .mp-modes .mp-button:not([aria-pressed=true]):hover { background: #4d3c28; color: #fff4d5; }
@@ -383,7 +380,8 @@
 @container (max-width: 700px) {
   .map-platform[data-presentation=professional] .mp-layout:not(.mp-expanded-map *) { display: flex; flex-direction: column; height: auto; }
   .map-platform[data-presentation=professional] .mp-layout .mp-sidebar { border: 1px solid var(--mp-line); }
-  .map-platform[data-presentation=professional] .mp-layout:not(.mp-expanded-map *) .mp-map-column { height: clamp(26rem, 62svh, 42rem); }
+  .map-platform[data-presentation=professional] .mp-layout:not(.mp-expanded-map *) .mp-map-column { height: auto; }
+  .map-platform[data-presentation=professional] .mp-layout:not(.mp-expanded-map *) .mp-map-frame { min-height: clamp(26rem, 66svh, 42rem); }
   .map-platform[data-presentation=professional] .mp-expanded-map .mp-layout:not(.mp-map-only) { grid-template: minmax(0, 7fr) minmax(8rem, 3fr) / minmax(0, 1fr); grid-template-areas: 'map' 'sidebar'; }
   .map-platform[data-presentation=professional] .mp-map-tools .mp-map-actions > .mp-mobile-settings { display: inline-flex; }
 }
@@ -398,5 +396,4 @@
   .map-platform[data-presentation=professional] .mp-map-actions { order: 2; width: 100%; margin-inline-start: 0; }
   .map-platform[data-presentation=professional] .mp-map-tools .mp-map-actions :is(.mp-button, summary.mp-button) { gap: .22rem; padding-inline: .38rem; }
   .map-platform[data-presentation=professional] .mp-map-tools .mp-map-actions > .mp-mobile-settings { display: none; }
-  .map-platform[data-presentation=professional] .mp-legend:not(:has(.mp-election-legend)) { width: min(14rem, calc(100% - 1rem)); }
 }

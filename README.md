@@ -25,11 +25,19 @@ npm.cmd run dev
 
 Open the local URL printed by Vite. Visitors make no public-source API calls and need no API credentials. The dark basemap, coast mask, road lines, neighbourhood labels and heat surfaces are served locally.
 
-In a fresh Git clone, open `?amenity.dataset=fixture&map.data=fixture` to use the included example data. To run the same real datasets as the GitHub Pages preview, download `pages-data.tar` from the pinned `pages-data-v2` release. Build with `npm.cmd exec -- vite build --mode pages --outDir dist/pages`, extract the archive into `dist/pages`, and run `npm.cmd exec -- vite preview --outDir dist/pages`.
+In a fresh Git clone, open `?amenity.dataset=fixture&map.data=fixture` to use the included example data. To run the same real datasets as the GitHub Pages preview, download `pages-data.tar` from the release pinned in `.github/workflows/pages.yml`. Build with `npm.cmd exec -- vite build --mode pages --outDir dist/pages`, extract the archive into `dist/pages`, and run `npm.cmd exec -- vite preview --outDir dist/pages`.
 
 The Pages workflow publishes the active regional cohort, the original pilot, the source inventory and the fixtures. It reads the current platform release. Candidate editions remain available through the query parameters in a full local workspace. To refresh hosted data, run `node scripts/package-pages-data.mjs <verified production inventory.json> <new staging directory>` from that workspace. Archive the staging directory's `data` tree as `pages-data.tar`, upload it to a new tagged GitHub release, and update the workflow's tag and archive checksum together.
 
 The professional city and postal profiles use the pinned Paavo and spatial sources in `config/area-profiles.v1.json`. The Pages packager includes the postal profile files when regenerating the data archive. Hosts embedding `createMapPlatform` can provide the same pins as absolute URLs through `atlasProfileSources`. A compatible map release must carry the matching Paavo geometry evidence hash.
+
+## Livability maps
+
+The [Livability index beta](https://savvyboi.github.io/amenity-map/?map.domain=livability&map.municipality=853&map.render=cells) scores 237,335 of 383,020 H3 cells across 20 municipalities. It covers mapped mobility using two equally weighted components. Mapped walkable-network density comes from OpenStreetMap. Scheduled transit departures come from the November 24, 2026 local timetables, split equally between the 07:00–09:00 and 19:00–23:00 windows. Each rate counts distinct boardable trips from stops within a 400 m network walk.
+
+Each input is scaled from zero to a cap. Walking density is capped at the 90th percentile among cells with all three inputs, calculated independently for r8 and r9. Transit is capped at 15 departures/hour per window. All three values are required, even when changing priorities. Recorded zero departures contribute a zero component. Compare scores at the same native resolution. Noise, land cover, vegetation and destination access remain separate map layers where available. [Source coverage and vintage](docs/workstreams/livability-core.md)
+
+In the full data workspace, run `node --experimental-strip-types scripts/stage-livability-index.mjs` and open `?map.domain=livability&map.municipality=853&map.data=livability-beta&map.render=cells`. The script verifies the measured candidate and builds a new pinned manifest with its calibration. To package it for Pages, use `buildInventory` from `scripts/package-production-data.mjs` with `candidate: 'data/platform-live/livability-beta.json'`. Save the returned `inventory` object as JSON, then run `node scripts/package-pages-data.mjs <inventory.json> <new staging directory> --publish-livability-index`. This stages the beta as the Pages current pointer. Serve PMTiles with exact HTTP 206 byte ranges and identity encoding.
 
 ```powershell
 # Rebuild fictional data, without network access

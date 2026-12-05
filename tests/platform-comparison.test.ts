@@ -41,6 +41,20 @@ test('map comparison uses raw historic observations and leaves missing years emp
   assert.equal(platformComparisonValue({ ...area, years: { '2020': { atlas_income: 0 } } }, income, 2020, metrics, {}), 0);
 });
 
+test('Livability comparison leaves observed standalone measures in native units without a composite', () => {
+  const area = fixture.features.find(feature => feature.tier === 'core')!;
+  const input = fixture.metrics.find(metric => metric.id === 'jj_mix')!;
+  const metrics = [
+    { ...input, id: 'walk_distance', default_weight: 0, unit: 'm' },
+    { ...input, coverage_pct: 0 },
+  ];
+  const row = { ...area, metrics: { walk_distance: 0, jj_mix: null } };
+  const measures = platformComparisonMeasures(metrics, [row], 'en', 'Quality');
+  assert.deepEqual(measures.map(measure => measure.id), ['walk_distance', 'jj_mix']);
+  assert.equal(platformComparisonValue(row, measures[0], null, metrics, {}), 0);
+  assert.equal(platformComparisonValue(row, { id: '', label: 'Quality', unit: '/100' }, null, metrics, { walk_distance: 1 }), null);
+});
+
 test('map comparison retains coverage tiers and distinguishes zero access from unmeasured land', () => {
   const metrics = fixture.metrics.filter(metric => metric.domain === 'livability');
   const core = fixture.features.find(feature => feature.tier === 'core')!;

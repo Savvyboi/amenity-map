@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { compareValues, normalizeMetric, qualityIndex } from '../src/platform/engine.ts';
+import { bindLivabilityIndex, compareValues, hasQualityIndex, normalizeMetric, qualityIndex } from '../src/platform/engine.ts';
 import { platformDatasetSchema } from '../src/platform/contracts.ts';
-import type { PlatformMetric } from '../src/platform/contracts.ts';
+import type { LivabilityIndex, PlatformMetric } from '../src/platform/contracts.ts';
 import { loadPlatformDataset } from '../src/platform/data.ts';
 
 const metric = (id: string, options: Partial<PlatformMetric> = {}): PlatformMetric => ({
@@ -39,6 +39,39 @@ test('enriched metrics are excluded before core-tier scoring, preserving compara
   assert.equal(qualityIndex({ aa: 72, bb: null }, active), 72);
 });
 
+test('Livability custom weights cannot activate standalone measures or grid placeholders', () => {
+  const observed = metric('observed', { domain: 'livability', default_weight: 0 });
+  const placeholder = metric('placeholder', { domain: 'livability', coverage_pct: 0 });
+  const uncalibrated = metric('uncalibrated', { domain: 'livability', p05: null, p95: null });
+  const measurements = [observed, placeholder, uncalibrated];
+  const values = { observed: 90, placeholder: 90, uncalibrated: 90 };
+  assert.equal(normalizeMetric(values.observed, observed), 100);
+  assert.equal(hasQualityIndex(measurements), false);
+  assert.equal(qualityIndex(values, measurements, { observed: .8, placeholder: .1, uncalibrated: .1 }), null);
+
+  const composite = metric('composite', { domain: 'livability', coverage_pct: 50 });
+  assert.equal(hasQualityIndex([...measurements, composite]), true);
+  assert.equal(qualityIndex({ ...values, composite: 50 }, [...measurements, composite], { observed: .8, composite: .2 }), 50);
+});
+
+test('Livability beta calibrates by native resolution and requires every input even after weight changes', () => {
+  const raw = ['walk_density', 'morning', 'evening', 'noise'].map(id => metric(id, { domain: 'livability', direction: 'neutral', coverage_pct: 100 }));
+  const model: LivabilityIndex = { version: 'beta-1', inputs: [
+    { id: 'walk_density', weight: .5, h3_r8: [0, 10], h3_r9: [0, 20] },
+    { id: 'morning', weight: .25, h3_r8: [0, 15], h3_r9: [0, 15] },
+    { id: 'evening', weight: .25, h3_r8: [0, 15], h3_r9: [0, 15] },
+  ] };
+  const r8 = bindLivabilityIndex(raw, model, 'h3_r8');
+  const r9 = bindLivabilityIndex(raw, model, 'h3_r9');
+  const observed = { walk_density: 10, morning: 30, evening: 0, noise: 90 };
+  assert.equal(qualityIndex(observed, r8), 75);
+  assert.equal(qualityIndex(observed, r9), 50);
+  assert.equal(qualityIndex(observed, r8, { noise: 1 }), 75);
+  assert.equal(qualityIndex({ ...observed, evening: null }, r8, { evening: 0 }), null);
+  assert.equal(qualityIndex({ walk_density: 0, morning: 0, evening: 0 }, r8), 0);
+  assert.throws(() => bindLivabilityIndex(raw.filter(item => item.id !== 'morning'), model, 'h3_r8'), /input is unavailable: morning/);
+});
+
 test('comparison respects 0.5% tolerance, missing data and metric direction', () => {
   assert.equal(compareValues(100, 100.4, 'higher_is_better'), 'tie');
   assert.equal(compareValues(100, 101, 'higher_is_better'), 'b');
@@ -53,6 +86,10 @@ test('generated fixture validates and preserves postal IDs, provenance and nulls
   assert.equal(data.publication_state, 'fixture');
   assert.equal(data.features.filter(f => f.domain === 'atlas').length, 50);
   assert.equal(data.features.filter(f => f.domain === 'livability').length, 60);
+  const livability = data.features.find(f => f.tier === 'enriched')!;
+  const livabilityMetrics = data.metrics.filter(m => m.domain === 'livability');
+  assert.equal(hasQualityIndex(livabilityMetrics), true);
+  assert.notEqual(qualityIndex(livability.metrics, livabilityMetrics), null);
   assert.equal(data.features.find(f => f.pno === '20100')?.names.sv, 'Åbo centrum');
   assert.equal(data.features.find(f => f.pno === '00002')?.metrics.atlas_population, null);
   assert.ok(data.features.filter(f => f.tier === 'core').every(f => data.metrics.filter(m => m.enriched_only).every(m => f.metrics[m.id] === null)));

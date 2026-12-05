@@ -3,7 +3,7 @@ import { CATEGORIES } from '../contracts.ts';
 import { categoryNames } from '../locales.ts';
 import type { PlatformMetric } from './contracts.ts';
 import type { PlatformRow } from './data.ts';
-import { qualityIndex } from './engine.ts';
+import { hasQualityIndex, qualityIndex } from './engine.ts';
 
 export type ComparisonMeasure = { id: string; label: string; unit: string; metric?: PlatformMetric };
 export type ComparisonRange = [number, number];
@@ -17,7 +17,7 @@ export function platformComparisonMeasures(metrics: readonly PlatformMetric[], r
   const enriched = rows.some(row => row.tier === 'enriched');
   const eligible = metrics.filter(metric => !metric.enriched_only || enriched);
   const measures = eligible.map(metric => ({ id: metric.id, label: metric.labels[locale], unit: metric.unit, metric }));
-  return eligible.some(metric => metric.direction !== 'neutral' && metric.default_weight > 0)
+  return hasQualityIndex(eligible)
     ? [{ id: '', label: qualityLabel, unit: '/100' }, ...measures]
     : measures;
 }

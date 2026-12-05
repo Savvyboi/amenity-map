@@ -31,15 +31,15 @@ jobs:
       - name: Install pinned map data
         env:
           GH_TOKEN: ${{ github.token }}
-          DATA_TAG: pages-data-v2
-          DATA_SHA256: af81151d0831f568afd1dc648ee97519835c0f1a61978684f2c7609c71c7f5b8
+          DATA_TAG: pages-data-v3
+          DATA_SHA256: f0c99458876be85ca9c2bbca77e5707b7407c8363bb94b32c1bd099bc859a8e4
         run: |
           archive="$RUNNER_TEMP/pages-data.tar"
           gh release download "$DATA_TAG" --repo "$GITHUB_REPOSITORY" --pattern pages-data.tar --output "$archive"
           printf '%s  %s\n' "$DATA_SHA256" "$archive" | sha256sum --check
           tar -xf "$archive" -C dist/pages
           test -f dist/pages/data/regions/current.json.gz
-          test -f dist/pages/data/platform-live/current.json.gz
+          cmp dist/pages/data/platform-live/current.json.gz dist/pages/data/platform-live/livability-beta.json.gz
           node -e 'const fs = require("node:fs"); const {workspace, spatial} = require("./config/area-profiles.v1.json"); for (const {url} of [workspace, spatial]) fs.accessSync(`dist/pages/data/${url}.gz`);'
           test "$(du -sb dist/pages | cut -f1)" -lt 1000000000
       - uses: actions/upload-pages-artifact@v4

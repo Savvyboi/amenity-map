@@ -4,20 +4,40 @@ import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
 import { resolveReference, safeSource, sha256 } from './package-production-data.mjs';
 
-const [inventoryPath, outputPath] = process.argv.slice(2);
-if (!inventoryPath || !outputPath) {
-  throw new Error('Usage: node scripts/package-pages-data.mjs <verified inventory.json> <new output directory>');
+const [inventoryPath, outputPath, ...options] = process.argv.slice(2);
+const previewFlag = '--include-livability-preview';
+const indexFlag = '--publish-livability-index';
+const includeLivabilityIndex = options[0] === indexFlag;
+if (!inventoryPath || !outputPath || options.length > 1 || (options.length && ![previewFlag, indexFlag].includes(options[0]))) {
+  throw new Error(`Usage: node scripts/package-pages-data.mjs <verified inventory.json> <new output directory> [${previewFlag}|${indexFlag}]`);
 }
 
 const publicRoot = resolve('public');
 const output = resolve(outputPath);
 const inventory = JSON.parse(await readFile(inventoryPath, 'utf8'));
 const groups = new Set(['amenity', 'platform_previous', 'legacy_pilot']);
+const currentPlatform = 'data/platform-live/current.json';
+const requiredKeys = ['data/regions/current.json', currentPlatform, 'data/walking-pilot/current.json'];
+const candidateKey = includeLivabilityIndex ? 'data/platform-live/livability-beta.json' : 'data/platform-live/candidate-noise-20261124.json';
+if (options.length) {
+  const previewGroup = 'platform_candidate';
+  const selection = inventory.selections.find(({ group }) => group === previewGroup);
+  if (selection?.key !== candidateKey) {
+    throw new Error(`Livability Pages data requires an inventory built with --candidate ${candidateKey}`);
+  }
+  const previewObjects = new Set(inventory.objects
+    .filter(({ groups }) => groups.includes(previewGroup))
+    .map(({ key }) => key));
+  for (const key of [candidateKey, selection.manifest_key]) {
+    if (!previewObjects.has(key)) throw new Error(`Inventory missing Livability object ${key}`);
+  }
+  groups.add(previewGroup);
+}
 const pins = new Map(inventory.objects
   .filter(object => object.groups.some(group => groups.has(group)))
   .map(object => [object.key, object.decoded]));
 
-for (const key of ['data/regions/current.json', 'data/platform-live/current.json', 'data/walking-pilot/current.json']) {
+for (const key of requiredKeys) {
   if (!pins.has(key)) throw new Error(`Inventory missing ${key}`);
 }
 
@@ -27,6 +47,17 @@ async function readSource(key, pin) {
     throw new Error(`Source changed since validation: ${key}`);
   }
   return body;
+}
+
+if (includeLivabilityIndex) {
+  const pointer = JSON.parse(await readSource(candidateKey, pins.get(candidateKey)));
+  const manifestKey = resolveReference(candidateKey, pointer.manifest_url);
+  const pinnedManifest = pins.get(manifestKey);
+  if (pinnedManifest?.sha256 !== pointer.sha256 || pinnedManifest?.bytes !== pointer.bytes) {
+    throw new Error('Livability pointer does not match the verified Pages manifest');
+  }
+  const manifest = JSON.parse(await readSource(manifestKey, pinnedManifest));
+  if (manifest.livability_index?.version !== 'beta-1') throw new Error('Pages current requires the scored Livability manifest');
 }
 
 for (const dataset of ['fixture', 'source-preview']) {
@@ -62,7 +93,9 @@ const entries = pins.entries();
 let storedBytes = 0;
 await Promise.all(Array.from({ length: 8 }, async () => {
   for (const [key, pin] of entries) {
-    const source = await readSource(key, pin);
+    const source = includeLivabilityIndex && key === currentPlatform
+      ? await readSource(candidateKey, pins.get(candidateKey))
+      : await readSource(key, pin);
     const text = /\.(?:json|geojson)$/.test(key);
     const body = text ? await compress(source) : source;
     const destination = resolve(output, text ? `${key}.gz` : key);

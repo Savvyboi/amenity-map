@@ -2,6 +2,7 @@ import { PMTiles, Protocol, ResolvedValueCache } from 'pmtiles';
 import type { RangeResponse, Source } from 'pmtiles';
 import type { ExpressionSpecification, AddProtocolAction, AddProtocolResponseData } from 'maplibre-gl';
 import type { PlatformMetric, PlatformVectorSource } from './contracts.ts';
+import { qualityIndexMetrics } from './engine.ts';
 
 /** Strict ranges: never buffer a 200 full-file fallback. The SHA is an offline pin,
  * not a claim that a partial browser range authenticates the entire archive. */
@@ -107,11 +108,13 @@ export function vectorScoreExpression(metrics: PlatformMetric[], metricId: strin
     return ['case', ['has', m.id], m.direction === 'lower_is_better' ? ['-', 100, score] : score, -1];
   }
   if (metricId) return (active.find(m => m.id === metricId) && normalized(active.find(m => m.id === metricId)!) || ['literal', -1]) as ExpressionSpecification;
-  const configured = active.filter(m => m.direction !== 'neutral' && (weights[m.id] ?? m.default_weight) > 0);
+  const eligible = qualityIndexMetrics(active);
+  const configured = eligible.filter(m => Number.isFinite(weights[m.id] ?? m.default_weight) && (weights[m.id] ?? m.default_weight) > 0);
   const total = configured.reduce((sum, m) => sum + (weights[m.id] ?? m.default_weight), 0);
   const valid = configured.filter(m => normalized(m));
   if (!total || !valid.length) return ['literal', -1];
   const available: unknown[] = ['+', 0, ...valid.map(m => ['case', ['has', m.id], weights[m.id] ?? m.default_weight, 0])];
   const sum: unknown[] = ['+', 0, ...valid.map(m => ['case', ['has', m.id], ['*', weights[m.id] ?? m.default_weight, normalized(m)![2]], 0])];
-  return ['case', ['>=', available, total * .5], ['/', ['round', ['*', 10, ['/', sum, ['max', available, 0.000001]]]], 10], -1] as unknown as ExpressionSpecification;
+  const required = eligible.filter(metric => metric.index_required).map(metric => ['has', metric.id]);
+  return ['case', ['all', ['>=', available, total * .5], ...required], ['/', ['round', ['*', 10, ['/', sum, ['max', available, 0.000001]]]], 10], -1] as unknown as ExpressionSpecification;
 }
