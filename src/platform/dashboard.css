@@ -380,6 +380,7 @@
 @container (max-width: 700px) {
   .map-platform[data-presentation=professional] .mp-layout:not(.mp-expanded-map *) { display: flex; flex-direction: column; height: auto; }
   .map-platform[data-presentation=professional] .mp-layout .mp-sidebar { border: 1px solid var(--mp-line); }
+  .map-platform[data-presentation=professional] .mp-layout:not(.mp-expanded-map *) .mp-sidebar { overflow: visible; }
   .map-platform[data-presentation=professional] .mp-layout:not(.mp-expanded-map *) .mp-map-column { height: auto; }
   .map-platform[data-presentation=professional] .mp-layout:not(.mp-expanded-map *) .mp-map-frame { min-height: clamp(26rem, 66svh, 42rem); }
   .map-platform[data-presentation=professional] .mp-expanded-map .mp-layout:not(.mp-map-only) { grid-template: minmax(0, 7fr) minmax(8rem, 3fr) / minmax(0, 1fr); grid-template-areas: 'map' 'sidebar'; }

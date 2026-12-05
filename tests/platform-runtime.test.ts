@@ -9,6 +9,7 @@ import ts from 'typescript';
 import { hasQualityIndex, normalizeMetric, qualityIndex, qualityIndexMetrics } from '../src/platform/engine.ts';
 import { vectorScoreExpression } from '../src/platform/vector.ts';
 import * as palette from '../src/platform/palette.ts';
+import { livabilityHeatSurface } from '../src/platform/livability-heat.ts';
 import * as atlasPresentation from '../src/platform/atlas-presentation.ts';
 import * as elections from '../src/platform/elections.ts';
 import { DOMAINS, normalizePlatformState, writePlatformState } from '../src/platform/state.ts';
@@ -110,6 +111,8 @@ function harness(options: {
   platformFetcher?: typeof fetch;
   initialState?: Partial<PlatformState>;
   mapFailure?: boolean;
+  coarsePointer?: boolean;
+  rasterCanvas?: boolean;
 } = {}) {
   const maps: MockMap[] = [];
   class MockMap {
@@ -175,10 +178,19 @@ function harness(options: {
   const container = new Element('div');
   const body = new Element('body');
   const documentEvents = new Map<string, (event: unknown) => void>();
+  const pointer = { matches: !!options.coarsePointer, addEventListener() {}, removeEventListener() {} };
   const document = {
     body, activeElement: body,
+    defaultView: options.coarsePointer ? { matchMedia: (query: string) => query === '(pointer: coarse)' ? pointer : undefined } : undefined,
     baseURI: 'https://test.invalid/',
-    createElement: (tag: string): Element => Object.assign(new Element(tag), { ownerDocument: document }),
+    createElement: (tag: string): Element => {
+      const element = Object.assign(new Element(tag), { ownerDocument: document });
+      if (tag === 'canvas' && options.rasterCanvas) Object.assign(element, { getContext: () => ({
+        createImageData: (width: number, height: number) => ({ data: new Uint8ClampedArray(width * height * 4) }),
+        putImageData: (image: { data: Uint8ClampedArray }) => Object.assign(element, { pixels: image.data }),
+      }) });
+      return element;
+    },
     createTextNode: (text: string) => { const node = new Element('#text'); node.textContent = text; return node; },
     addEventListener: (name: string, callback: (event: unknown) => void) => documentEvents.set(name, callback),
     removeEventListener: (name: string) => documentEvents.delete(name),
@@ -207,6 +219,7 @@ function harness(options: {
         return exports;
       }
       if (name === './palette.ts') return palette;
+      if (name === './livability-heat.ts') return { livabilityHeatSurface };
       if (name === './atlas-presentation.ts') return atlasPresentation;
       if (name === './elections.ts') return elections;
       if (name === './vector.ts') return { vectorScoreExpression, acquireVectorProtocol: () => ({ use() {}, destroy() {} }) };
@@ -336,6 +349,41 @@ test('expanded map uses the same canvas and below-map legend with the sidebar in
   assert.equal(sidebar.hidden, false);
   assert.equal(document.activeElement, expand);
   assert.equal(maps.length, 1);
+  instance.destroy();
+});
+
+test('touch devices scroll past the embedded map and pan directly after expansion', async () => {
+  const { instance, maps, container } = harness({ coarsePointer: true, initialState: { presentation: 'professional' } });
+  await instance.ready;
+  const expand = find(container, node => node.className === 'mp-button mp-expand-map')!;
+  assert.equal(maps[0].cooperative, true);
+  expand.dispatch('click');
+  assert.equal(maps[0].cooperative, false);
+  expand.dispatch('click');
+  assert.equal(maps[0].cooperative, true);
+  assert.equal(maps.length, 1);
+  instance.destroy();
+});
+
+test('Livability heatmap paints a local score surface and keeps the selected cells inspectable', async () => {
+  const { instance, maps, container } = harness({ rasterCanvas: true, initialState: { presentation: 'professional', domain: 'livability', renderMode: 'heatmap' } });
+  await instance.ready;
+  const map = maps[0];
+  const surface = map.getSource('mp-livability-heat')?.specification;
+  assert.equal(surface?.type, 'canvas');
+  assert.equal(surface.animate, false);
+  assert.equal(map.layout.get('mp-livability-heat:visibility'), 'visible');
+  assert.equal(map.layout.get('mp-score-heat:visibility'), 'none');
+  assert.equal(map.paint.get('mp-livability-fill:fill-opacity'), 0);
+  assert.equal(map.layout.get('mp-livability-fill:visibility'), 'visible');
+  const legend = find(container, node => node.className === 'mp-legend')!;
+  assert.match(legend.textContent, /0 · Lower.*100 · Higher.*smoothed local values/);
+  instance.setState({ layerOpacity: { livability: 0.4 } });
+  assert.equal(map.getSource('mp-livability-heat')?.specification, surface);
+  assert.equal(map.paint.get('mp-livability-heat:raster-opacity'), 0.4);
+  instance.setState({ renderMode: 'cells' });
+  assert.equal(map.getSource('mp-livability-heat'), undefined);
+  assert.equal(map.paint.get('mp-livability-fill:fill-opacity'), 0.4);
   instance.destroy();
 });
 

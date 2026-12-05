@@ -24,7 +24,9 @@ import type { MapPlatformInstance, MapPlatformOptions } from './index.ts';
 import { resolveAddressCoverage } from './walking.ts';
 import type { AddressMatch, WalkingProfile } from './walking.ts';
 import { mountAddressSearch, walkingCoveragePanel, walkingEvidence } from './walking-panel.ts';
-import { amenityHeatStops, darkBasemap, heatStops, lightBasemap, mapPixelRatio, playfulHeatStops, scoreStops } from './palette.ts';
+import { amenityHeatStops, darkBasemap, heatStops, lightBasemap, livabilityHeatStops, mapPixelRatio, playfulHeatStops, playfulLivabilityHeatStops, scoreStops } from './palette.ts';
+import { livabilityHeatSurface } from './livability-heat.ts';
+import type { HeatSample } from './livability-heat.ts';
 import { atlasCopy, atlasHighlights, atlasMetricGroups, exploreAllPostals, explorerCopy } from './atlas-presentation.ts';
 import { alandOverview, electionCopy, electionPercent, electionProfile, electionValue, partyName } from './elections.ts';
 import type { ElectionData } from './elections.ts';
@@ -56,6 +58,12 @@ const dashboardCopy = {
 } as const;
 const livabilityGridCopy = { en: 'Livability grid', fi: 'Asuttavuusruudukko', sv: 'Livskvalitetsrutnät' };
 const livabilityBetaCopy = { en: 'Livability index (beta)', fi: 'Asuttavuusindeksi (beeta)', sv: 'Livskvalitetsindex (beta)' };
+const livabilityHeatCopy = {
+  en: 'Colours show smoothed local values. Transparent areas have no estimate. Select a cell to see its exact value.',
+  fi: 'Värit kuvaavat tasoitettuja paikallisia arvoja. Läpinäkyvillä alueilla ei ole arviota. Valitse ruutu nähdäksesi sen tarkan arvon.',
+  sv: 'Färgerna visar utjämnade lokala värden. Genomskinliga områden saknar ett skattat värde. Välj en ruta för att se dess exakta värde.',
+};
+const livabilityHeatLayer = 'mp-livability-heat';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag); node.className = cls; node.textContent = text; return node;
@@ -106,6 +114,7 @@ function polygonPoint(geometry: GeoJSON.Polygon | GeoJSON.MultiPolygon, near?: [
 export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstance {
   const fetcher = options.fetch ?? fetch;
   const view = options.container.ownerDocument.defaultView;
+  const touchPointer = view?.matchMedia?.('(pointer: coarse)');
   let preferredTheme: 'light' | 'dark' | undefined;
   try {
     const stored = view?.localStorage.getItem(themePreferenceKey);
@@ -114,6 +123,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   const isDark = () => state.presentation === 'professional' && preferredTheme !== 'light';
   const basemap = () => state.presentation === 'playful' ? { ...mapTheme, outline: '#f3dfb0', selection: '#d9a521', missing: '#777866', unmeasured: '#c3ab91' } : isDark() ? darkBasemap : lightBasemap;
   const heatPalette = () => state.presentation === 'playful' ? playfulHeatStops : state.domain === 'amenity' ? amenityHeatStops : heatStops;
+  const livabilityHeatPalette = () => state.presentation === 'playful' ? playfulLivabilityHeatStops : livabilityHeatStops;
   let state = normalizePlatformState(options.initialState ?? {}), locale = options.locale;
   let platform: LoadedPlatformDataset | null = null, amenity: Dataset | null = null, map: LibreMap | null = null;
   let disposed = false, mapLoaded = false, dataError = false, platformDataFailed = false, amenityDataFailed = false, mapFailed = false;
@@ -187,6 +197,13 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   const inspector = el('section', 'mp-inspector'), mapLink = el('label', 'mp-map-link'), mapLinkText = el('span'), mapLinkValue = el('input');
   const wheelLabel = el('label', 'mp-wheel'), wheelToggle = el('input'), wheelText = el('span');
   const mapSlot = el('div'), expandedMap = el('dialog', 'mp-expanded-map');
+  const cooperativeGestures = () => touchPointer?.matches ? !expandedMap.open : !state.scrollZoom;
+  function syncMapGestures() {
+    if (!map || map.cooperativeGestures.isEnabled() === cooperativeGestures()) return;
+    if (cooperativeGestures()) map.cooperativeGestures.enable();
+    else map.cooperativeGestures.disable();
+  }
+  touchPointer?.addEventListener?.('change', syncMapGestures);
   const compass = el('span', 'mp-compass'); compass.innerHTML = compassSvg; compass.setAttribute('aria-hidden', 'true');
   const legend = el('section', 'mp-legend'), sources = el('details', 'mp-sources'), attribution = el('footer', 'mp-attribution');
   const live = el('span', 'mp-sr'); live.setAttribute('aria-live', 'polite');
@@ -337,6 +354,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     sidebar.hidden = true; layout.classList.toggle('mp-map-only', true);
     expandedMap.append(layout);
     expandedMap.showModal();
+    syncMapGestures();
     drawMapTools();
     map?.resize();
     expandMap.focus({ preventScroll: true });
@@ -347,6 +365,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     mapSlot.append(layout);
     mapSlot.style.minHeight = '';
     sidebar.hidden = false; layout.classList.toggle('mp-map-only', false);
+    syncMapGestures();
     drawMapTools();
     map?.resize();
     expandMap.focus({ preventScroll: true });
@@ -635,15 +654,22 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
   }
   function scoreHeatHasData() {
     if (state.domain === 'amenity') return displayedCells().some(f => (amenityScore(f) ?? 0) > 0 && heatPoint(f.geometry));
-    const domainMetrics = metrics();
-    return displayedRows(state.domain).some(f => (score(f, domainMetrics) ?? 0) > 0 && (f.center || f.geometry && heatPoint(f.geometry)));
+    const domainMetrics = metrics(), metric = mappedMetric(state.domain, domainMetrics);
+    return displayedRows(state.domain).some(f => {
+      const value = score(f, domainMetrics, metric);
+      return value !== null && (state.domain === 'livability' || value > 0) && (f.center || f.geometry && heatPoint(f.geometry));
+    });
   }
   function expectsRasterSurface() {
     const surface = rasterSurface();
     return !!surface && !(surface.key === surfaceKey && surfaceFailed);
   }
   function heatmapAvailable() { return expectsRasterSurface() || scoreHeatHasData(); }
-  function usesScoreHeatmap() { return state.renderMode === 'heatmap' && !expectsRasterSurface() && (mapLoaded ? scoreHeatAvailable : scoreHeatHasData()); }
+  function usesScoreHeatmap() {
+    return state.renderMode === 'heatmap' && !expectsRasterSurface() && (mapLoaded
+      ? state.domain === 'livability' ? !!map?.getLayer(livabilityHeatLayer) : scoreHeatAvailable
+      : scoreHeatHasData());
+  }
   function heatPoint(geometry: GeoJSON.Polygon | GeoJSON.MultiPolygon) {
     const cached = heatPoints.get(geometry);
     if (cached) return cached;
@@ -671,6 +697,34 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     if (previous?.length === inputs.length && inputs.every((value, index) => previous[index] === value)) return false;
     sourceInputs.set(id, inputs);
     return true;
+  }
+  function updateLivabilityHeat(useHeat: boolean) {
+    if (!map) return;
+    if (map.getLayer(livabilityHeatLayer)) {
+      map.removeLayer(livabilityHeatLayer);
+      map.removeSource(livabilityHeatLayer);
+      styleProperties.delete(`${livabilityHeatLayer}:visibility`);
+      styleProperties.delete(`${livabilityHeatLayer}:raster-opacity`);
+      layerOrderKey = '';
+    }
+    if (!useHeat) return;
+    const raster = canvas.ownerDocument.createElement('canvas'), context = raster.getContext?.('2d');
+    if (!context) return;
+    const domainMetrics = metrics('livability'), metric = mappedMetric('livability', domainMetrics);
+    const samples: HeatSample[] = [];
+    for (const row of rowLookup.livability.values()) {
+      const center = row.center ?? (row.geometry && heatPoint(row.geometry));
+      if (center) samples.push({ center, score: score(row, domainMetrics, metric) });
+    }
+    const surface = livabilityHeatSurface(samples, mapResolution(), livabilityHeatPalette());
+    if (!surface) return;
+    raster.width = surface.width; raster.height = surface.height;
+    const image = context.createImageData(surface.width, surface.height);
+    image.data.set(surface.pixels);
+    context.putImageData(image, 0, 0);
+    map.addSource(livabilityHeatLayer, { type: 'canvas', canvas: raster, coordinates: surface.coordinates, animate: false });
+    map.addLayer({ id: livabilityHeatLayer, type: 'raster', source: livabilityHeatLayer, paint: { 'raster-fade-duration': 0 } });
+    layerOrderKey = '';
   }
   function updateMap() {
     if (!mapLoaded || !map) return;
@@ -731,8 +785,10 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       const domainMetrics = metrics(domain), metric = mappedMetric(domain, domainMetrics);
       setGeoJSON(id, rows.flatMap(f => f.geometry ? [{ type: 'Feature', id: f.id, geometry: f.geometry, properties: { id: f.id, score: score(f, domainMetrics, metric) } }] : []));
     }
-    const useHeat = !!code && state.renderMode === 'heatmap' && state.showPrimaryLayer && !expectsRasterSurface();
-    const heatInputs = !useHeat ? [false] : (state.domain === 'amenity' ? [state.domain, amenity, code, amenityMetric] : [state.domain, ...domainInputs(state.domain)]);
+    const useHeat = !!code && !state.election && state.renderMode === 'heatmap' && state.showPrimaryLayer && !expectsRasterSurface();
+    const useLivabilityHeat = useHeat && state.domain === 'livability';
+    if (sourceChanged(livabilityHeatLayer, useLivabilityHeat ? [...domainInputs('livability'), state.presentation] : [false])) updateLivabilityHeat(useLivabilityHeat);
+    const heatInputs = !useHeat || useLivabilityHeat ? [false] : (state.domain === 'amenity' ? [state.domain, amenity, code, amenityMetric] : [state.domain, ...domainInputs(state.domain)]);
     if (sourceChanged('mp-score-heat', heatInputs)) {
       const selectedHeat: GeoJSON.Feature<GeoJSON.Point>[] = [];
       const addHeatPoint = (value: number | null, geometry?: GeoJSON.Polygon | GeoJSON.MultiPolygon, center?: GeoJSON.Position) => {
@@ -742,9 +798,9 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       };
       if (useHeat && state.domain === 'amenity') {
         for (const cell of cellLookup.values()) addHeatPoint(amenityScore(cell), cell.geometry);
-      } else if (useHeat && state.domain !== 'amenity') {
-        const domainMetrics = metrics(), metric = mappedMetric(state.domain, domainMetrics);
-        for (const row of rowLookup[state.domain].values()) addHeatPoint(score(row, domainMetrics, metric), row.geometry, row.center);
+      } else if (useHeat && state.domain === 'atlas') {
+        const domainMetrics = metrics('atlas'), metric = mappedMetric('atlas', domainMetrics);
+        for (const row of rowLookup.atlas.values()) addHeatPoint(score(row, domainMetrics, metric), row.geometry, row.center);
       }
       setGeoJSON('mp-score-heat', selectedHeat);
       scoreHeatAvailable = selectedHeat.length > 0;
@@ -758,7 +814,8 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     if (!map) return;
     const layers = orderedLayers(), raster = !!map.getLayer('mp-heat');
     const roadsOnTop = raster && state.showPrimaryLayer && state.renderMode === 'heatmap' && expectsRasterSurface();
-    const next = [state.domain, raster, roadsOnTop, ...layers].join(':');
+    const livabilityHeat = !!map.getLayer(livabilityHeatLayer);
+    const next = [state.domain, raster, roadsOnTop, livabilityHeat, ...layers].join(':');
     if (next === layerOrderKey) return;
     layerOrderKey = next;
     map.moveLayer('mp-roads', 'mp-amenity-fill');
@@ -770,6 +827,10 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
         if (roadsOnTop) map.moveLayer('mp-roads');
       }
       if (layer === state.domain) map.moveLayer('mp-score-heat');
+      if (layer === 'livability' && livabilityHeat) {
+        map.moveLayer(livabilityHeatLayer);
+        map.moveLayer('mp-roads');
+      }
       map.moveLayer(`mp-${layer}-outline`);
     }
     for (const layer of ['mp-municipality-line', 'mp-postal-fill', 'mp-postal-line', 'mp-election-fill', 'mp-election-outline']) map.moveLayer(layer);
@@ -794,7 +855,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     setStyle('mp-roads', 'line-color', colors.road);
     setStyle('mp-roads', 'line-opacity', state.presentation === 'playful' ? .55 : .52);
     setStyle('mp-score-heat', 'heatmap-color', ['interpolate', ['linear'], ['heatmap-density'], ...heatPalette().flat()]);
-    setStyle('mp-score-heat', 'visibility', showHeat ? 'visible' : 'none');
+    setStyle('mp-score-heat', 'visibility', showHeat && state.domain !== 'livability' ? 'visible' : 'none');
     setStyle('mp-score-heat', 'heatmap-opacity', layerOpacity(state.domain));
     // At low zoom, many amenity cells contribute to each pixel. Ease in intensity as they spread apart.
     const heatIntensity: number | ExpressionSpecification = state.domain !== 'amenity' ? 1 : state.presentation === 'playful' ? .55
@@ -803,6 +864,10 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     if (map.getLayer('mp-heat')) {
       setStyle('mp-heat', 'visibility', showRaster ? 'visible' : 'none');
       setStyle('mp-heat', 'raster-opacity', layerOpacity('amenity'));
+    }
+    if (map.getLayer(livabilityHeatLayer)) {
+      setStyle(livabilityHeatLayer, 'visibility', showHeat ? 'visible' : 'none');
+      setStyle(livabilityHeatLayer, 'raster-opacity', layerOpacity('livability'));
     }
     for (const domain of DOMAINS) {
       const active = state.domain === domain, opacity = layerOpacity(domain);
@@ -842,10 +907,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     setStyle('mp-postal-line', 'visibility', local && (postalBrowserOpen || state.postalCode) ? 'visible' : 'none');
     setStyle('mp-postal-line', 'line-color', ['case', ['==', ['get', 'pno'], state.postalCode ?? ''], colors.selection, colors.outline]);
     setStyle('mp-postal-line', 'line-width', ['case', ['==', ['get', 'pno'], state.postalCode ?? ''], 3, 1.1]);
-    if (map.cooperativeGestures.isEnabled() === state.scrollZoom) {
-      if (state.scrollZoom) map.cooperativeGestures.disable();
-      else map.cooperativeGestures.enable();
-    }
+    syncMapGestures();
     const nextMarkerStyle = [state.presentation, state.municipalityCode, state.domain, state.metricId, state.showPrimaryLayer, layerOpacity('amenity'), state.election].join(':');
     if (nextMarkerStyle !== markerStyle) {
       if (nextMarkerStyle.split(':', 1)[0] !== markerStyle.split(':', 1)[0]) for (const entry of mapMarkers) entry.width = undefined;
@@ -1243,6 +1305,13 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
       : indexLabel(layer));
     if (layer === state.domain && usesScoreHeatmap()) {
       content.append(el('strong', '', `${name} · ${mt().heatmap}`));
+      if (layer === 'livability') {
+        const [low, high] = metric?.direction === 'neutral' && metric.p05 !== null && metric.p95 !== null
+          ? [formatValue(metric.p05, metric.unit), formatValue(metric.p95, metric.unit)] : [at().low, at().high];
+        appendScale(livabilityHeatPalette(), low, high);
+        content.append(el('span', 'mp-legend-note', livabilityHeatCopy[locale]));
+        return content;
+      }
       const palette = heatPalette();
       const low = palette[1][0];
       appendScale(palette.slice(1).map(([value, color]) => [(value - low) / (1 - low) * 100, color] as const), mt().intensityLow, mt().intensityHigh);
@@ -2076,7 +2145,7 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     return new Promise(resolve => {
       settleMapReady = resolve;
       try {
-        map = new maplibregl.Map({ container: canvas, pixelRatio: mapPixelRatio(view), renderWorldCopies: false, style: { version: 8, transition: { duration: 0, delay: 0 }, sources: {}, layers: [{ id: 'mp-background', type: 'background', paint: { 'background-color': basemap().water } }] }, center: state.camera ? [state.camera[0], state.camera[1]] : [25.3, 65.3], zoom: state.camera?.[2] ?? 4, bearing: state.camera?.[3] ?? 0, pitch: state.camera?.[4] ?? 0, attributionControl: false, cooperativeGestures: !state.scrollZoom, maxTileCacheSize: 64, maxTileCacheZoomLevels: 2 });
+        map = new maplibregl.Map({ container: canvas, pixelRatio: mapPixelRatio(view), renderWorldCopies: false, style: { version: 8, transition: { duration: 0, delay: 0 }, sources: {}, layers: [{ id: 'mp-background', type: 'background', paint: { 'background-color': basemap().water } }] }, center: state.camera ? [state.camera[0], state.camera[1]] : [25.3, 65.3], zoom: state.camera?.[2] ?? 4, bearing: state.camera?.[3] ?? 0, pitch: state.camera?.[4] ?? 0, attributionControl: false, cooperativeGestures: cooperativeGestures(), maxTileCacheSize: 64, maxTileCacheZoomLevels: 2 });
         map.addControl(new maplibregl.NavigationControl(), 'top-right');
         map.once('load', () => {
           if (disposed || !map) { resolve(); return; }
@@ -2176,5 +2245,5 @@ export function mountMapPlatform(options: MapPlatformOptions): MapPlatformInstan
     if (!disposed) void ensureDetail();
   }
   draw(); const ready = loadInitial();
-  return { ready, getState, setState, setLocale(next) { if (!disposed && locale !== next && copy[next]) { locale = next; syncMapDecorations(); draw(); } }, setPresentation(presentation) { setState({ presentation }); }, destroy() { if (disposed) return; disposed = true; document.removeEventListener?.('keydown', dismissHoverOnEscape); hideMapHover(); comparison?.destroy(); addressSearch?.destroy(); addressMarker?.remove(); controller.abort(); regionController.abort(); surfaceController.abort(); atlasPanelAbort.abort(); atlasPanel?.destroy(); settleMapReady?.(); for (const { marker } of [...mapMarkers.splice(0), ...postalMarkers.splice(0)]) marker.remove(); map?.remove(); vectorProtocol?.destroy(); for (const url of surfaceUrls.values()) URL.revokeObjectURL(url); surfaceUrls.clear(); map = null; amenity = null; platform = null; root.remove(); } };
+  return { ready, getState, setState, setLocale(next) { if (!disposed && locale !== next && copy[next]) { locale = next; syncMapDecorations(); draw(); } }, setPresentation(presentation) { setState({ presentation }); }, destroy() { if (disposed) return; disposed = true; touchPointer?.removeEventListener?.('change', syncMapGestures); document.removeEventListener?.('keydown', dismissHoverOnEscape); hideMapHover(); comparison?.destroy(); addressSearch?.destroy(); addressMarker?.remove(); controller.abort(); regionController.abort(); surfaceController.abort(); atlasPanelAbort.abort(); atlasPanel?.destroy(); settleMapReady?.(); for (const { marker } of [...mapMarkers.splice(0), ...postalMarkers.splice(0)]) marker.remove(); map?.remove(); vectorProtocol?.destroy(); for (const url of surfaceUrls.values()) URL.revokeObjectURL(url); surfaceUrls.clear(); map = null; amenity = null; platform = null; root.remove(); } };
 }

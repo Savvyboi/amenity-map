@@ -142,7 +142,7 @@
 }
 @container (max-width: 650px) {
   .map-platform .mp-layout:not(.mp-expanded-map *) { display: flex; flex-direction: column; height: auto; }
-  .map-platform .mp-layout:not(.mp-expanded-map *) .mp-sidebar { border: 0; }
+  .map-platform .mp-layout:not(.mp-expanded-map *) .mp-sidebar { border: 0; overflow: visible; }
   .map-platform .mp-layout:not(.mp-expanded-map *) .mp-map-column { height: clamp(31rem, 70svh, 39rem); }
   .map-platform .mp-mobile-settings { display: inline-block; }
   .map-platform .mp-heading, .map-platform .mp-sidebar { padding: .75rem; }
